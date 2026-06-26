@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Step 9 — Sensor Fusion and the Unscented Kalman Filter</title>
+  <link rel="stylesheet" href="style.css">
+  <script>
+  window.MathJax = {
+    tex: {
+      inlineMath: [['$', '$']],
+      displayMath: [['$$', '$$']],
+      processEscapes: true,
+      macros: {
+        ket:    ['{\\left|#1\\right\\rangle}', 1],
+        bra:    ['{\\left\\langle#1\\right|}', 1],
+        braket: ['{\\left\\langle#1\\middle|#2\\right\\rangle}', 2],
+        ketbra: ['{\\left|#1\\right\\rangle\\!\\left\\langle#2\\right|}', 2],
+      }
+    },
+    options: {
+      skipHtmlTags: ['script','noscript','style','textarea','pre']
+    }
+  };
+  </script>
+  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+</head>
+<body>
+  <div class="layout">
+
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <span class="sidebar-atom">&#x269B;</span>
+        <div class="sidebar-title">QRPNS<br>Learning Programme</div>
+      </div>
+      <nav>
+        <ul>
+          <li><a href="index.html">Course Overview</a></li>
+          <li><a href="step_01.html">1. Quantum Spin</a></li>
+          <li><a href="step_02.html">2. Two-Spin Systems</a></li>
+          <li><a href="step_03.html">3. Hyperfine Interaction</a></li>
+          <li><a href="step_04.html">4. Radical Pair Mechanism</a></li>
+          <li><a href="step_05.html">5. Avian Compass</a></li>
+          <li><a href="step_06.html">6. NV-Centre Magnetometry</a></li>
+          <li><a href="step_07.html">7. Quantum Fisher Info</a></li>
+          <li><a href="step_08.html">8. Earth Field Nav</a></li>
+          <li><a href="step_09.html" class="active">9. Sensor Fusion & Kalman</a></li>
+          <li><a href="step_10.html">10. QRPNS Mastery</a></li>
+        </ul>
+      </nav>
+    </aside>
+
+    <main class="main">
+      <article class="content">
+<h1 id="step-9-sensor-fusion-and-the-unscented-kalman-filter">Step 9 — Sensor Fusion and the Unscented Kalman Filter</h1>
+<blockquote><p><strong>Prerequisites:</strong> Step 8 (magnetic navigation, state estimation). Linear algebra, probability theory (Gaussian distributions, conditional probability).</p>
+<p><strong>Goal:</strong> Derive the Kalman filter from Bayesian estimation, extend it to nonlinear systems via the UKF, and understand the navigation equations implemented in <code class="inline">src/navigation/kalman_filter.py</code>.</p></blockquote>
+<hr>
+<h2 id="91-the-navigation-state-estimation-problem">9.1 The Navigation State Estimation Problem</h2>
+<p>At each time step <span class="math-inline">$k$</span>, the navigator must estimate:</p>
+<div class="math-display">$$\mathbf{x}_k = [\phi_k,\; \lambda_k,\; h_k,\; v_{N,k},\; v_{E,k},\; v_{D,k},\;
+b_{a,k},\; b_{g,k}]^T$$</div>
+<p>where <span class="math-inline">$(\phi, \lambda, h)$</span> are geodetic coordinates, <span class="math-inline">$(v_N, v_E, v_D)$</span> are North-East-Down velocities, and <span class="math-inline">$(b_a, b_g)$</span> are accelerometer and gyroscope bias states.</p>
+<p>The navigator receives:</p>
+<ul><li><strong>NV magnetometer:</strong> <span class="math-inline">$\mathbf{z}_k = (B_N, B_E, B_D)^T + \boldsymbol{\eta}$</span> (measurement every <span class="math-inline">$\Delta t = 10$</span> s)</li><li><strong>MEMS IMU:</strong> velocity increment <span class="math-inline">$\Delta\mathbf{v} = \mathbf{a}\,\delta t + \mathbf{w}$</span> (between measurements)</li></ul>
+<p>The challenge: the measurement model <span class="math-inline">$h(\mathbf{x}) = \mathbf{B}_{WMM}(\phi,\lambda,h)$</span> is <strong>nonlinear</strong> (Earth's field is not linear in position). A standard Kalman filter cannot be applied directly.</p>
+<hr>
+<h2 id="92-bayesian-estimation-the-foundation">9.2 Bayesian Estimation — The Foundation</h2>
+<p>All state estimation follows Bayes' theorem:</p>
+<div class="math-display">$$p(\mathbf{x}_k | \mathbf{z}_{1:k}) \propto
+p(\mathbf{z}_k | \mathbf{x}_k)\;p(\mathbf{x}_k | \mathbf{z}_{1:k-1})$$</div>
+<p>The posterior at step <span class="math-inline">$k$</span> = likelihood × prior.</p>
+<p>For Gaussian distributions, this leads to the Kalman filter. The key insight: Gaussians are closed under linear operations and Bayesian conditioning, so the posterior remains Gaussian.</p>
+<hr>
+<h2 id="93-the-linear-kalman-filter">9.3 The Linear Kalman Filter</h2>
+<p>For the linear state-space model:</p>
+<div class="math-display">$$\mathbf{x}_k = F\mathbf{x}_{k-1} + \mathbf{w}_k, \quad
+\mathbf{w}_k \sim \mathcal{N}(0, Q)$$</div>
+<div class="math-display">$$\mathbf{z}_k = H\mathbf{x}_k + \boldsymbol{\eta}_k, \quad
+\boldsymbol{\eta}_k \sim \mathcal{N}(0, R)$$</div>
+<p>The Kalman filter propagates the <strong>Gaussian belief</strong> <span class="math-inline">$p(\mathbf{x}_k|\mathbf{z}_{1:k}) = \mathcal{N}(\hat{\mathbf{x}}_k, P_k)$</span>:</p>
+<h3 id="predict-step">Predict step</h3>
+<div class="math-display">$$\hat{\mathbf{x}}^-_k = F\hat{\mathbf{x}}_{k-1}$$</div>
+<div class="math-display">$$P^-_k = FP_{k-1}F^T + Q$$</div>
+<h3 id="update-step">Update step</h3>
+<div class="math-display">$$\mathbf{y}_k = \mathbf{z}_k - H\hat{\mathbf{x}}^-_k \quad \text{(innovation)}$$</div>
+<div class="math-display">$$S_k = HP^-_kH^T + R \quad \text{(innovation covariance)}$$</div>
+<div class="math-display">$$K_k = P^-_kH^TS_k^{-1} \quad \text{(Kalman gain)}$$</div>
+<div class="math-display">$$\hat{\mathbf{x}}_k = \hat{\mathbf{x}}^-_k + K_k\mathbf{y}_k$$</div>
+<div class="math-display">$$P_k = (I - K_kH)P^-_k$$</div>
+<p>The Kalman gain <span class="math-inline">$K_k$</span> balances <strong>prediction</strong> (based on model) against <strong>measurement</strong> (based on sensor):</p>
+<div class="math-display">$$K_k = P^- H^T (HP^-H^T + R)^{-1}$$</div>
+<p>If <span class="math-inline">$P^- \to 0$</span> (very confident prediction): <span class="math-inline">$K_k \to 0$</span> — ignore measurement. If <span class="math-inline">$R \to 0$</span> (perfect sensor): <span class="math-inline">$K_k \to H^{-1}$</span> — trust measurement fully.</p>
+<hr>
+<h2 id="94-extended-kalman-filter-ekf">9.4 Extended Kalman Filter (EKF)</h2>
+<p>For nonlinear models <span class="math-inline">$\mathbf{x}_k = f(\mathbf{x}_{k-1}) + \mathbf{w}$</span>, <span class="math-inline">$\mathbf{z}_k = h(\mathbf{x}_k) + \boldsymbol{\eta}$</span>, the EKF <strong>linearises</strong> around the current estimate:</p>
+<div class="math-display">$$F_k \approx \frac{\partial f}{\partial \mathbf{x}}\bigg|_{\hat{\mathbf{x}}_{k-1}},
+\qquad H_k \approx \frac{\partial h}{\partial \mathbf{x}}\bigg|_{\hat{\mathbf{x}}^-_k}$$</div>
+<p>Then applies the linear Kalman formulas.</p>
+<p><strong>Problem:</strong> Computing Jacobians <span class="math-inline">$\partial\mathbf{B}_{WMM}/\partial(\phi,\lambda,h)$</span> analytically is error-prone and the linearisation can be poor for large uncertainty or high nonlinearity.</p>
+<hr>
+<h2 id="95-the-unscented-kalman-filter-ukf">9.5 The Unscented Kalman Filter (UKF)</h2>
+<p>The UKF avoids Jacobians by propagating a carefully chosen set of <strong>deterministic sigma points</strong> through the nonlinear functions.</p>
+<h3 id="sigma-points">Sigma points</h3>
+<p>For state dimension <span class="math-inline">$n$</span> and covariance <span class="math-inline">$P$</span>, the <span class="math-inline">$2n+1$</span> sigma points are:</p>
+<div class="math-display">$$\boldsymbol{\chi}_0 = \hat{\mathbf{x}}$$</div>
+<div class="math-display">$$\boldsymbol{\chi}_i = \hat{\mathbf{x}} + (\sqrt{(n+\lambda)P})_i, \quad i=1,\ldots,n$$</div>
+<div class="math-display">$$\boldsymbol{\chi}_{n+i} = \hat{\mathbf{x}} - (\sqrt{(n+\lambda)P})_i, \quad i=1,\ldots,n$$</div>
+<p>where <span class="math-inline">$\lambda = \alpha^2(n+\kappa)-n$</span> is a scaling parameter (<span class="math-inline">$\alpha$</span> controls spread, <span class="math-inline">$\kappa$</span> usually 0).</p>
+<p>Each sigma point is a deterministic sample that captures the mean and covariance of the distribution exactly to <strong>third order</strong> (vs. first order for EKF).</p>
+<h3 id="weights">Weights</h3>
+<div class="math-display">$$W_0^{(m)} = \frac{\lambda}{n+\lambda}, \quad
+W_0^{(c)} = \frac{\lambda}{n+\lambda} + (1-\alpha^2+\beta)$$</div>
+<div class="math-display">$$W_i^{(m)} = W_i^{(c)} = \frac{1}{2(n+\lambda)}, \quad i=1,\ldots,2n$$</div>
+<p>(<span class="math-inline">$\beta=2$</span> is optimal for Gaussian distributions.)</p>
+<h3 id="predict-step">Predict step</h3>
+<ol><li>Form sigma points from <span class="math-inline">$\hat{\mathbf{x}}, P$</span></li><li>Propagate each through the process model: <span class="math-inline">$\boldsymbol{\chi}_i^- = f(\boldsymbol{\chi}_i)$</span></li><li>Weighted mean and covariance:</li></ol>
+<div class="math-display">$$\hat{\mathbf{x}}^- = \sum_i W_i^{(m)}\boldsymbol{\chi}_i^-$$</div>
+<div class="math-display">$$P^- = \sum_i W_i^{(c)}(\boldsymbol{\chi}_i^- - \hat{\mathbf{x}}^-)
+(\boldsymbol{\chi}_i^- - \hat{\mathbf{x}}^-)^T + Q$$</div>
+<h3 id="update-step">Update step</h3>
+<ol><li>Map sigma points through measurement model: <span class="math-inline">$\mathbf{Z}_i = h(\boldsymbol{\chi}_i^-)$</span></li><li>Predicted measurement:</li></ol>
+<div class="math-display">$$\hat{\mathbf{z}} = \sum_i W_i^{(m)}\mathbf{Z}_i$$</div>
+<ol><li>Innovation and cross-covariance:</li></ol>
+<div class="math-display">$$S = \sum_i W_i^{(c)}(\mathbf{Z}_i-\hat{\mathbf{z}})(\mathbf{Z}_i-\hat{\mathbf{z}})^T + R$$</div>
+<div class="math-display">$$P_{xz} = \sum_i W_i^{(c)}(\boldsymbol{\chi}_i^--\hat{\mathbf{x}}^-)(\mathbf{Z}_i-\hat{\mathbf{z}})^T$$</div>
+<ol><li>Kalman gain and update:</li></ol>
+<div class="math-display">$$K = P_{xz}S^{-1}, \quad
+\hat{\mathbf{x}} = \hat{\mathbf{x}}^- + K(\mathbf{z}-\hat{\mathbf{z}}), \quad
+P = P^- - KSK^T$$</div>
+<hr>
+<h2 id="96-process-model-for-navigation">9.6 Process Model for Navigation</h2>
+<p>The QRPNS process model is <strong>kinematic</strong> (constant velocity + bias):</p>
+<div class="math-display">$$f(\mathbf{x}) = \begin{bmatrix}
+\phi + \dot\phi\,\Delta t \\
+\lambda + \dot\lambda\,\Delta t \\
+h - v_D\,\Delta t \\
+v_N + b_a\,\Delta t \\
+v_E \\
+v_D \\
+b_a \\
+b_g
+\end{bmatrix}$$</div>
+<p>where:</p>
+<div class="math-display">$$\dot\phi = \frac{v_N}{R_\oplus}\,\frac{180°}{\pi}, \qquad
+\dot\lambda = \frac{v_E}{R_\oplus\cos\phi}\,\frac{180°}{\pi}$$</div>
+<p>These convert velocity (m/s) to angular rate (degrees/s) for the position state. The code in <code class="inline">src/navigation/kalman_filter.py</code>:</p>
+<pre><code class="language-python">def _f(self, x, dt):
+    lat, lon, alt, vN, vE, vD, ba, bg = x
+    new_lat = lat + np.degrees(vN / R_EARTH) * dt
+    new_lon = lon + np.degrees(vE / (R_EARTH*np.cos(np.radians(lat)))) * dt
+    ...
+</code></pre>
+<hr>
+<h2 id="97-measurement-model">9.7 Measurement Model</h2>
+<p>The observation function is:</p>
+<div class="math-display">$$h(\mathbf{x}) = \mathbf{B}_{WMM}(\phi, \lambda, h)
+= [B_N(\phi,h),\; B_E(\phi,h),\; B_D(\phi,h)]^T$$</div>
+<p>This is nonlinear in <span class="math-inline">$(\phi, \lambda, h)$</span> — exactly the motivation for the UKF. The Jacobian <span class="math-inline">$\partial\mathbf{B}_{WMM}/\partial\phi$</span> would require differentiating the WMM coefficients, which the UKF avoids.</p>
+<hr>
+<h2 id="98-understanding-the-error-budget">9.8 Understanding the Error Budget</h2>
+<p>From the simulation (Fig. 7), the UKF achieves bounded positioning error while dead reckoning diverges. Three contributions:</p>
+<table>
+<thead><tr><th>Error source</th><th>Magnitude</th><th>Time evolution</th></tr></thead>
+<tbody><tr><td>Magnetic measurement noise</td><td><span class="math-inline">$\sigma_B/|\nabla F|$</span></td><td>Constant (white noise)</td></tr>
+<tr><td>Map uncertainty (WMM)</td><td>~100–500 nT → ~50–250 km (dipole)</td><td>Constant (systematic)</td></tr>
+<tr><td>IMU dead-reckoning drift</td><td><span class="math-inline">$\sigma_a t^2/2$</span></td><td>Grows as <span class="math-inline">$t^2$</span></td></tr>
+<tr><td>Initial position uncertainty</td><td><span class="math-inline">$\sigma_{pos,0}$</span></td><td>Decays to steady-state</td></tr></tbody>
+</table>
+<p>The UKF <strong>converges</strong> when magnetic map information dominates over IMU drift. For the dipole-only map (<span class="math-inline">$|\nabla F| \sim 2\,\text{nT/km}$</span>) and <span class="math-inline">$\sigma_B = 3\,\text{nT}$</span>, the magnetic-limited accuracy is <span class="math-inline">$\sim$</span>1.5 km — this bounds the UKF error even as IMU drift would otherwise diverge.</p>
+<h3 id="steady-state-kalman-gain">Steady-state Kalman gain</h3>
+<p>After many iterations, the filter reaches a steady state where <span class="math-inline">$K$</span> and <span class="math-inline">$P$</span> converge. The steady-state error is:</p>
+<div class="math-display">$$\sigma_{pos,\infty}^2 \approx \frac{\sigma_B^2}{n_m |\nabla F|^2 \Delta t_{meas}}
+\cdot T_{decorr}$$</div>
+<p>where <span class="math-inline">$T_{decorr}$</span> is the spatial correlation length of the field anomaly (<span class="math-inline">$\sim$</span> km for EMAG2).</p>
+<hr>
+<h2 id="99-confidence-score-and-bayesian-position-posterior">9.9 Confidence Score and Bayesian Position Posterior</h2>
+<p>Beyond point estimates, the UKF provides the full Gaussian posterior <span class="math-inline">$p(\mathbf{x}|\mathbf{z}_{1:k}) = \mathcal{N}(\hat{\mathbf{x}}, P)$</span>.</p>
+<p>The <strong>position uncertainty ellipse</strong> (in lat/lon) is given by the <span class="math-inline">$2\times2$</span> upper-left block of <span class="math-inline">$P$</span>. The eigenvalues of this block give the semi-axes of the 1-<span class="math-inline">$\sigma$</span> error ellipse.</p>
+<p>For the <strong>confidence score</strong> (from <code class="inline">war_room/discussion.md</code>), compute the entropy of the posterior:</p>
+<div class="math-display">$$H = \frac{1}{2}\ln\!\left[(2\pi e)^n\det(P)\right]$$</div>
+<p>High determinant of <span class="math-inline">$P$</span> → high uncertainty → low confidence. Low <span class="math-inline">$P$</span> → tight Gaussian → high confidence.</p>
+<hr>
+<h2 id="summary">Summary</h2>
+<table>
+<thead><tr><th>Concept</th><th>Key formula</th></tr></thead>
+<tbody><tr><td>Kalman gain</td><td><span class="math-inline">$K = P^-H^T(HP^-H^T + R)^{-1}$</span></td></tr>
+<tr><td>State update</td><td><span class="math-inline">$\hat{\mathbf{x}} = \hat{\mathbf{x}}^- + K(\mathbf{z} - H\hat{\mathbf{x}}^-)$</span></td></tr>
+<tr><td>UKF sigma points</td><td><span class="math-inline">$2n+1$</span> deterministic samples capturing mean and covariance</td></tr>
+<tr><td>Process model</td><td>Kinematic: position from velocity, velocity from IMU</td></tr>
+<tr><td>Measurement model</td><td><span class="math-inline">$h(\mathbf{x}) = \mathbf{B}_{WMM}(\phi,\lambda,h)$</span> (nonlinear)</td></tr>
+<tr><td>UKF advantage</td><td>No Jacobians; 3rd-order accurate for nonlinear models</td></tr>
+<tr><td>Steady-state error</td><td><span class="math-inline">$\sigma_{pos} \approx \sigma_B / |\nabla F|$</span></td></tr></tbody>
+</table>
+<hr>
+<h2 id="check-your-understanding">✅ Check Your Understanding</h2>
+<ol><li>In the Kalman update, the Kalman gain <span class="math-inline">$K$</span> is a matrix. Show that in 1-D, <span class="math-inline">$K = \sigma_x^2 / (\sigma_x^2 + \sigma_z^2)$</span> where <span class="math-inline">$\sigma_x^2 = P^-$</span> and <span class="math-inline">$\sigma_z^2 = R$</span>. Verify the limiting cases <span class="math-inline">$K \to 0$</span> (infinite prior uncertainty) and <span class="math-inline">$K \to 1$</span> (perfect measurement).</li></ol>
+<ol><li>The UKF uses <span class="math-inline">$2n+1 = 17$</span> sigma points for an 8-D state. The EKF would use 1 linearisation point. Explain the computational cost difference, and identify the parameter space regions where the EKF and UKF give substantially different results.</li></ol>
+<ol><li><em>(Stability analysis)</em> If the magnetic field map has a zero gradient region (<span class="math-inline">$|\nabla F| = 0$</span>), what happens to the Kalman gain and the state covariance <span class="math-inline">$P$</span> over time? Does the filter remain stable? How does the QRPNS handle this (refer to <code class="inline">war_room/discussion.md</code>)?</li></ol>
+<ol><li>From the simulation <code class="inline">simulations/navigation_accuracy.py</code>: open the code and identify the value of <span class="math-inline">$Q$</span> (process noise). Increase <span class="math-inline">$\sigma_{acc}$</span> by 10× and re-run. Describe what happens to the navigation accuracy and explain why in terms of the Kalman filter equations.</li></ol>
+<hr>
+<p><em>Previous: <a href="step_08.html">Step 8</a> | Next: <a href="step_10.html">Step 10 — QRPNS System Mastery</a></em></p>
+      </article>
+      <nav class="step-nav">
+<a class="nav-prev" href="step_08.html">&larr; 8. Earth Field Nav</a>
+<a class="nav-next" href="step_10.html">10. QRPNS Mastery &rarr;</a>
+      </nav>
+    </main>
+
+  </div>
+</body>
+</html>

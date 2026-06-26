@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Step 3 — Hyperfine Interaction: The Quantum Compass Needle</title>
+  <link rel="stylesheet" href="style.css">
+  <script>
+  window.MathJax = {
+    tex: {
+      inlineMath: [['$', '$']],
+      displayMath: [['$$', '$$']],
+      processEscapes: true,
+      macros: {
+        ket:    ['{\\left|#1\\right\\rangle}', 1],
+        bra:    ['{\\left\\langle#1\\right|}', 1],
+        braket: ['{\\left\\langle#1\\middle|#2\\right\\rangle}', 2],
+        ketbra: ['{\\left|#1\\right\\rangle\\!\\left\\langle#2\\right|}', 2],
+      }
+    },
+    options: {
+      skipHtmlTags: ['script','noscript','style','textarea','pre']
+    }
+  };
+  </script>
+  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+</head>
+<body>
+  <div class="layout">
+
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <span class="sidebar-atom">&#x269B;</span>
+        <div class="sidebar-title">QRPNS<br>Learning Programme</div>
+      </div>
+      <nav>
+        <ul>
+          <li><a href="index.html">Course Overview</a></li>
+          <li><a href="step_01.html">1. Quantum Spin</a></li>
+          <li><a href="step_02.html">2. Two-Spin Systems</a></li>
+          <li><a href="step_03.html" class="active">3. Hyperfine Interaction</a></li>
+          <li><a href="step_04.html">4. Radical Pair Mechanism</a></li>
+          <li><a href="step_05.html">5. Avian Compass</a></li>
+          <li><a href="step_06.html">6. NV-Centre Magnetometry</a></li>
+          <li><a href="step_07.html">7. Quantum Fisher Info</a></li>
+          <li><a href="step_08.html">8. Earth Field Nav</a></li>
+          <li><a href="step_09.html">9. Sensor Fusion & Kalman</a></li>
+          <li><a href="step_10.html">10. QRPNS Mastery</a></li>
+        </ul>
+      </nav>
+    </aside>
+
+    <main class="main">
+      <article class="content">
+<h1 id="step-3-hyperfine-interaction-the-quantum-compass-needle">Step 3 — Hyperfine Interaction: The Quantum Compass Needle</h1>
+<blockquote><p><strong>Prerequisites:</strong> Steps 1–2 (spin operators, singlet/triplet states, density matrix).</p>
+<p><strong>Goal:</strong> Derive the hyperfine Hamiltonian, understand the critical difference between isotropic and anisotropic coupling, and prove why the anisotropic part is <em>necessary</em> for a directional compass.</p></blockquote>
+<hr>
+<h2 id="31-what-is-the-hyperfine-interaction">3.1 What Is the Hyperfine Interaction?</h2>
+<p>When an electron spin and a nuclear spin occupy the same molecule, they interact magnetically. This interaction has two physical origins:</p>
+<table>
+<thead><tr><th>Contribution</th><th>Origin</th><th>Range</th><th>Character</th></tr></thead>
+<tbody><tr><td><strong>Fermi contact</strong></td><td>Electron density at the nucleus <span class="math-inline">$|\psi(0)|^2$</span></td><td>Short-range (s-orbital character)</td><td>Isotropic</td></tr>
+<tr><td><strong>Dipole–dipole</strong></td><td>Classical magnetic dipole interaction between <span class="math-inline">$\boldsymbol{\mu}_e$</span> and <span class="math-inline">$\boldsymbol{\mu}_N$</span></td><td>Long-range (<span class="math-inline">$r^{-3}$</span>)</td><td>Anisotropic</td></tr></tbody>
+</table>
+<p>Both can be present simultaneously. Their sum defines the <strong>hyperfine coupling tensor</strong> <span class="math-inline">$\mathsf{A}$</span>.</p>
+<hr>
+<h2 id="32-the-fermi-contact-interaction">3.2 The Fermi Contact Interaction</h2>
+<p>The Fermi contact Hamiltonian is:</p>
+<div class="math-display">$$\hat{H}_{FC} = \frac{2\mu_0}{3}\,g_e\mu_B\,g_N\mu_N\,
+|\psi(\mathbf{0})|^2\;\hat{\mathbf{S}}\cdot\hat{\mathbf{I}}
+= A_{iso}\,\hat{\mathbf{S}}\cdot\hat{\mathbf{I}}$$</div>
+<p>where the isotropic hyperfine constant is:</p>
+<div class="math-display">$$A_{iso} = \frac{2\mu_0}{3\hbar^2}\,g_e\mu_B\,g_N\mu_N\,|\psi(\mathbf{0})|^2$$</div>
+<p><strong>Key properties:</strong></p>
+<ul><li>Proportional to the electron density <em>at the nucleus</em> — large for s-orbitals, zero for pure p/d-orbitals</li><li><strong>Fully isotropic</strong>: <span class="math-inline">$A_{iso}\hat{\mathbf{S}}\cdot\hat{\mathbf{I}}$</span> is invariant under simultaneous rotation of <span class="math-inline">$\hat{\mathbf{S}}$</span> and <span class="math-inline">$\hat{\mathbf{I}}$</span></li></ul>
+<p>For <span class="math-inline">$^{14}$</span>N in flavin (FAD), <span class="math-inline">$A_{iso}/\hbar \approx 0.5\,\text{mT}
+\times \gamma_e \approx 8.8\times10^7\,\text{rad/s}$</span>.</p>
+<hr>
+<h2 id="33-the-anisotropic-dipoledipole-interaction">3.3 The Anisotropic Dipole–Dipole Interaction</h2>
+<p>Two magnetic dipoles <span class="math-inline">$\boldsymbol{\mu}_e$</span> and <span class="math-inline">$\boldsymbol{\mu}_N$</span> separated by vector <span class="math-inline">$\mathbf{r}$</span> interact classically as:</p>
+<div class="math-display">$$U_{dip} = \frac{\mu_0}{4\pi r^3}\left[
+\boldsymbol{\mu}_e\cdot\boldsymbol{\mu}_N
+- 3(\boldsymbol{\mu}_e\cdot\hat{r})(\boldsymbol{\mu}_N\cdot\hat{r})
+\right]$$</div>
+<p>Quantising (<span class="math-inline">$\boldsymbol{\mu} \to -g\mu\hat{\mathbf{S}}/\hbar$</span>) and averaging over the electron orbital:</p>
+<div class="math-display">$$\hat{H}_{dip} = \frac{\mu_0}{4\pi\hbar^2}\,g_e\mu_B\,g_N\mu_N
+\left\langle\frac{1}{r^3}\right\rangle
+\hat{S}_i\,T_{ij}\,\hat{I}_j$$</div>
+<p>where the traceless <strong>dipolar tensor</strong> <span class="math-inline">$T_{ij}$</span> (in the principal frame with symmetry axis <span class="math-inline">$\hat{z}_{mol}$</span>) is:</p>
+<div class="math-display">$$\mathsf{T} = T_{ax}\begin{pmatrix}-1/2&0&0\\0&-1/2&0\\0&0&1\end{pmatrix}$$</div>
+<p>with <span class="math-inline">$T_{ax} = 3\langle\cos^2\theta - 1/3\rangle\langle\mu_0 g_e\mu_B
+g_N\mu_N/4\pi r^3\rangle$</span>.</p>
+<p>This is <strong>axially symmetric</strong> (equal <span class="math-inline">$x$</span> and <span class="math-inline">$y$</span> components) and <strong>traceless</strong> (<span class="math-inline">$T_{xx}+T_{yy}+T_{zz} = 0$</span>).</p>
+<hr>
+<h2 id="34-the-full-hyperfine-hamiltonian">3.4 The Full Hyperfine Hamiltonian</h2>
+<p>Combining both contributions, the general hyperfine Hamiltonian is:</p>
+<div class="math-display">$$\hat{H}_{HF} = \hat{\mathbf{S}}\cdot\mathsf{A}\cdot\hat{\mathbf{I}}
+= \sum_{i,j} \hat{S}_i\,A_{ij}\,\hat{I}_j$$</div>
+<p>where the <strong>hyperfine tensor</strong> decomposes as:</p>
+<div class="math-display">$$\mathsf{A} = A_{iso}\,\mathbb{1} + \mathsf{T}$$</div>
+<table>
+<thead><tr><th>Component</th><th>Expression</th><th>Symmetry</th><th>Trace</th></tr></thead>
+<tbody><tr><td>Isotropic</td><td><span class="math-inline">$A_{iso}\,\hat{\mathbf{S}}\cdot\hat{\mathbf{I}}$</span></td><td>Full spherical</td><td><span class="math-inline">$3A_{iso}$</span></td></tr>
+<tr><td>Anisotropic</td><td><span class="math-inline">$\hat{\mathbf{S}}\cdot\mathsf{T}\cdot\hat{\mathbf{I}}$</span></td><td>Molecular symmetry</td><td>0</td></tr></tbody>
+</table>
+<p>For an <strong>axially symmetric</strong> molecule (like BODIPY):</p>
+<div class="math-display">$$A_{zz} \equiv A_{\parallel} = A_{iso} + \frac{2}{3}T_{ax}$$</div>
+<div class="math-display">$$A_{xx} = A_{yy} \equiv A_{\perp} = A_{iso} - \frac{1}{3}T_{ax}$$</div>
+<p>So the Hamiltonian becomes:</p>
+<div class="math-display">$$\boxed{\hat{H}_{HF}/\hbar = A_{\parallel}\hat{S}_z\hat{I}_z
++ A_{\perp}(\hat{S}_x\hat{I}_x + \hat{S}_y\hat{I}_y)}$$</div>
+<p>In the BODIPY–C<span class="math-inline">$_{60}$</span> system used in QRPNS: <span class="math-inline">$A_{\parallel} \approx 1.0\times10^8\,\text{rad/s}$</span>, <span class="math-inline">$A_{\perp} \approx 5.5\times10^7\,\text{rad/s}$</span>.</p>
+<hr>
+<h2 id="35-why-isotropy-kills-the-compass-a-symmetry-proof">3.5 Why Isotropy Kills the Compass — A Symmetry Proof</h2>
+<p><strong>Claim:</strong> If <span class="math-inline">$\hat{H}_{HF} = A_{iso}\hat{\mathbf{S}}_1\cdot\hat{\mathbf{I}}_1$</span> (fully isotropic) and <span class="math-inline">$\hat{H}_Z = \gamma_e\mathbf{B}\cdot(\hat{\mathbf{S}}_1
++ \hat{\mathbf{S}}_2)$</span>, then <span class="math-inline">$\Phi_S$</span> is independent of the direction of <span class="math-inline">$\mathbf{B}$</span>.</p>
+<p><strong>Proof:</strong> Let <span class="math-inline">$\hat{R}(\hat{n},\theta)$</span> be a rotation operator rotating all spins simultaneously (electrons 1, 2 and nuclear 1) by angle <span class="math-inline">$\theta$</span> around <span class="math-inline">$\hat{n}$</span>.</p>
+<ol><li><strong>The initial state is invariant:</strong></li></ol>
+<span class="math-inline">$\hat{R}\hat{\rho}_0\hat{R}^\dagger = \hat{\rho}_0$</span>
+<p>because <span class="math-inline">$|S\rangle\langle S|$</span> is a scalar (<span class="math-inline">$J=0$</span>) and <span class="math-inline">$\hat{I}_3/3$</span>    is isotropic.</p>
+<ol><li><strong>The isotropic Hamiltonian transforms covariantly:</strong> <span class="math-inline">$\hat{R}[A_{iso}\hat{\mathbf{S}}_1\cdot\hat{\mathbf{I}}_1]\hat{R}^\dagger
+   = A_{iso}\hat{\mathbf{S}}_1\cdot\hat{\mathbf{I}}_1$</span> (dot product is rotationally invariant).</li></ol>
+<ol><li><strong>The Zeeman term transforms as:</strong> <span class="math-inline">$\hat{R}[\gamma_e\mathbf{B}\cdot(\hat{\mathbf{S}}_1+\hat{\mathbf{S}}_2)]
+   \hat{R}^\dagger = \gamma_e(R\mathbf{B})\cdot(\hat{\mathbf{S}}_1+\hat{\mathbf{S}}_2)$</span>.</li></ol>
+<ol><li>Therefore: <span class="math-inline">$\Phi_S(\mathbf{B}) = \Phi_S(R\mathbf{B})$</span> for any rotation <span class="math-inline">$R$</span>. Since we can rotate <span class="math-inline">$\mathbf{B}$</span> to any direction, <span class="math-inline">$\Phi_S$</span> depends only on <span class="math-inline">$|\mathbf{B}|$</span>. ∎</li></ol>
+<p><strong>Consequence:</strong> A quantum compass requires <strong>anisotropic</strong> hyperfine coupling to break the rotational symmetry of the singlet state.</p>
+<hr>
+<h2 id="36-how-anisotropy-creates-a-compass">3.6 How Anisotropy Creates a Compass</h2>
+<p>With the axially symmetric Hamiltonian, the molecular <span class="math-inline">$z$</span>-axis defines a preferred direction. Consider two orientations of <span class="math-inline">$\mathbf{B} = B_0\hat{n}$</span>:</p>
+<p><strong>Case 1: <span class="math-inline">$\mathbf{B} \parallel \hat{z}_{mol}$</span></strong> (field along molecular axis)</p>
+<div class="math-display">$$\hat{H}/\hbar = A_{\parallel}\hat{S}_{1z}\hat{I}_{1z}
++ A_{\perp}(\hat{S}_{1x}\hat{I}_{1x}+\hat{S}_{1y}\hat{I}_{1y})
++ \gamma_e B_0(\hat{S}_{1z}+\hat{S}_{2z})$$</div>
+<p>The Zeeman term <span class="math-inline">$\gamma_e B_0\hat{S}_{1z}$</span> commutes with <span class="math-inline">$A_{\parallel}\hat{S}_{1z}\hat{I}_{1z}$</span> but competes with <span class="math-inline">$A_{\perp}\hat{S}_{1x}\hat{I}_{1x}$</span> terms.</p>
+<p><strong>Case 2: <span class="math-inline">$\mathbf{B} \perp \hat{z}_{mol}$</span></strong> (say <span class="math-inline">$\mathbf{B} = B_0\hat{x}$</span>)</p>
+<div class="math-display">$$\hat{H}/\hbar = A_{\parallel}\hat{S}_{1z}\hat{I}_{1z}
++ A_{\perp}(\hat{S}_{1x}\hat{I}_{1x}+\hat{S}_{1y}\hat{I}_{1y})
++ \gamma_e B_0(\hat{S}_{1x}+\hat{S}_{2x})$$</div>
+<p>Now the Zeeman term acts along <span class="math-inline">$x$</span>, mixing level structure differently relative to the <span class="math-inline">$A_{\parallel}$</span> term along <span class="math-inline">$z$</span>.</p>
+<p>These two cases are <strong>not related by a rotation that leaves <span class="math-inline">$\hat{\rho}_0$</span> invariant</strong> because the anisotropic <span class="math-inline">$A_{\parallel}\hat{S}_{1z}\hat{I}_{1z}$</span> term breaks 3-D rotational symmetry. Therefore <span class="math-inline">$\Phi_S \neq \Phi_S^{\perp}$</span>.</p>
+<blockquote><p><strong>Intuitive picture:</strong> The anisotropic A-tensor acts like an orientational "gear" that couples the external field direction to the internal spin dynamics, producing a field-direction-sensitive chemical yield. This is exactly what the bird exploits.</p></blockquote>
+<hr>
+<h2 id="37-typical-parameter-values">3.7 Typical Parameter Values</h2>
+<table>
+<thead><tr><th>System</th><th><span class="math-inline">$A_{\parallel}$</span> (rad/s)</th><th><span class="math-inline">$A_{\perp}$</span> (rad/s)</th><th><span class="math-inline">$T_{ax}$</span> (mT equivalent)</th></tr></thead>
+<tbody><tr><td>FAD <span class="math-inline">$^{14}$</span>N (flavin)</td><td><span class="math-inline">$\sim 1.0\times10^8$</span></td><td><span class="math-inline">$\sim 7.0\times10^7$</span></td><td><span class="math-inline">$\sim 0.1$</span></td></tr>
+<tr><td>BODIPY <span class="math-inline">$^{14}$</span>N (QRPNS)</td><td><span class="math-inline">$1.0\times10^8$</span></td><td><span class="math-inline">$5.5\times10^7$</span></td><td><span class="math-inline">$\sim 0.26$</span></td></tr>
+<tr><td><span class="math-inline">$^{1}$</span>H in flavin</td><td><span class="math-inline">$\sim 10^8$</span></td><td>varies</td><td>varies</td></tr>
+<tr><td><span class="math-inline">$^{31}$</span>P in model compound</td><td><span class="math-inline">$\sim 3\times10^8$</span></td><td><span class="math-inline">$\sim 10^8$</span></td><td>larger</td></tr></tbody>
+</table>
+<p>The QRPNS system uses molecular engineering (BODIPY instead of FAD) to enhance <span class="math-inline">$T_{ax}$</span> relative to the natural system, increasing compass sensitivity.</p>
+<hr>
+<h2 id="38-the-spin-hamiltonian-of-the-qrpns-model">3.8 The Spin Hamiltonian of the QRPNS Model</h2>
+<p>Combining the anisotropic HF coupling with the Zeeman term for both electrons:</p>
+<div class="math-display">$$\boxed{\hat{H}/\hbar = A_{\parallel}\hat{S}_{1z}\hat{I}_{1z}
++ A_{\perp}(\hat{S}_{1x}\hat{I}_{1x}+\hat{S}_{1y}\hat{I}_{1y})
++ \gamma_e\mathbf{B}\cdot(\hat{\mathbf{S}}_1+\hat{\mathbf{S}}_2)}$$</div>
+<p>This is a <span class="math-inline">$12\times12$</span> matrix (dim of <span class="math-inline">$\mathcal{H}$</span>), diagonalised numerically for each <span class="math-inline">$\mathbf{B}$</span> direction to compute <span class="math-inline">$\Phi_S$</span>.</p>
+<p>The source code in <code class="inline">src/radical_pair/hamiltonian.py</code> implements this exactly:</p>
+<pre><code class="language-python">H_hf = A_par  * (S1z @ I1z) + A_perp * (S1x @ I1x + S1y @ I1y)
+H_Z  = GAMMA_E * (Bx*(S1x+S2x) + By*(S1y+S2y) + Bz*(S1z+S2z))
+return H_hf + H_Z
+</code></pre>
+<hr>
+<h2 id="summary">Summary</h2>
+<table>
+<thead><tr><th>Concept</th><th>Key formula</th><th>Physical role</th></tr></thead>
+<tbody><tr><td>Fermi contact</td><td><span class="math-inline">$A_{iso}\hat{\mathbf{S}}\cdot\hat{\mathbf{I}}$</span></td><td>Isotropic, no compass</td></tr>
+<tr><td>Dipole–dipole</td><td><span class="math-inline">$\hat{\mathbf{S}}\cdot\mathsf{T}\cdot\hat{\mathbf{I}}$</span>, traceless</td><td>Anisotropic, provides compass</td></tr>
+<tr><td>A-tensor</td><td><span class="math-inline">$\mathsf{A} = A_{iso}\mathbb{1}+\mathsf{T}$</span></td><td>Full HF interaction</td></tr>
+<tr><td>Axial symmetry</td><td><span class="math-inline">$A_{\parallel}\hat{S}_z\hat{I}_z + A_{\perp}(\hat{S}_x\hat{I}_x+\hat{S}_y\hat{I}_y)$</span></td><td>QRPNS working Hamiltonian</td></tr>
+<tr><td>Compass condition</td><td><span class="math-inline">$A_{\parallel}\neq A_{\perp}$</span></td><td>Necessary and sufficient</td></tr></tbody>
+</table>
+<hr>
+<h2 id="check-your-understanding">✅ Check Your Understanding</h2>
+<ol><li>For the axially symmetric A-tensor: verify that <span class="math-inline">$A_{iso} = (A_{\parallel}+2A_{\perp})/3$</span> and <span class="math-inline">$T_{ax} = A_{\parallel}-A_{iso} = (2/3)(A_{\parallel}-A_{\perp})$</span>.</li></ol>
+<ol><li>If <span class="math-inline">$A_{\parallel} = A_{\perp} = A$</span> (isotropic), show that the Hamiltonian reduces to <span class="math-inline">$A\hat{\mathbf{S}}_1\cdot\hat{\mathbf{I}}_1$</span> and that this commutes with all components of the total angular momentum <span class="math-inline">$\hat{\mathbf{J}} = \hat{\mathbf{S}}_1+\hat{\mathbf{I}}_1$</span>.</li></ol>
+<ol><li>For BODIPY with <span class="math-inline">$A_{\parallel}=10^8$</span> and <span class="math-inline">$A_{\perp}=5.5\times10^7$</span> rad/s, calculate <span class="math-inline">$A_{iso}$</span> and <span class="math-inline">$T_{ax}$</span> in rad/s. Express <span class="math-inline">$T_{ax}$</span> in units of mT-equivalent (divide by <span class="math-inline">$\gamma_e$</span>).</li></ol>
+<ol><li><em>(Conceptual)</em> The bird's magnetic compass is an "inclination compass" — it responds to the angle between <span class="math-inline">$\mathbf{B}$</span> and the body axis, not to the North–South polarity. Given the axial symmetry of the A-tensor, explain why <span class="math-inline">$\Phi_S(\theta) = \Phi_S(180°-\theta)$</span>, consistent with the bird's inability to distinguish <span class="math-inline">$+B_z$</span> from <span class="math-inline">$-B_z$</span>.</li></ol>
+<hr>
+<p><em>Previous: <a href="step_02.html">Step 2</a> | Next: <a href="step_04.html">Step 4 — Radical Pair Mechanism</a></em></p>
+      </article>
+      <nav class="step-nav">
+<a class="nav-prev" href="step_02.html">&larr; 2. Two-Spin Systems</a>
+<a class="nav-next" href="step_04.html">4. Radical Pair Mechanism &rarr;</a>
+      </nav>
+    </main>
+
+  </div>
+</body>
+</html>

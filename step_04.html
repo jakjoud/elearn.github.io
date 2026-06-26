@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Step 4 — Radical Pair Mechanism: Computing the Singlet Yield</title>
+  <link rel="stylesheet" href="style.css">
+  <script>
+  window.MathJax = {
+    tex: {
+      inlineMath: [['$', '$']],
+      displayMath: [['$$', '$$']],
+      processEscapes: true,
+      macros: {
+        ket:    ['{\\left|#1\\right\\rangle}', 1],
+        bra:    ['{\\left\\langle#1\\right|}', 1],
+        braket: ['{\\left\\langle#1\\middle|#2\\right\\rangle}', 2],
+        ketbra: ['{\\left|#1\\right\\rangle\\!\\left\\langle#2\\right|}', 2],
+      }
+    },
+    options: {
+      skipHtmlTags: ['script','noscript','style','textarea','pre']
+    }
+  };
+  </script>
+  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+</head>
+<body>
+  <div class="layout">
+
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <span class="sidebar-atom">&#x269B;</span>
+        <div class="sidebar-title">QRPNS<br>Learning Programme</div>
+      </div>
+      <nav>
+        <ul>
+          <li><a href="index.html">Course Overview</a></li>
+          <li><a href="step_01.html">1. Quantum Spin</a></li>
+          <li><a href="step_02.html">2. Two-Spin Systems</a></li>
+          <li><a href="step_03.html">3. Hyperfine Interaction</a></li>
+          <li><a href="step_04.html" class="active">4. Radical Pair Mechanism</a></li>
+          <li><a href="step_05.html">5. Avian Compass</a></li>
+          <li><a href="step_06.html">6. NV-Centre Magnetometry</a></li>
+          <li><a href="step_07.html">7. Quantum Fisher Info</a></li>
+          <li><a href="step_08.html">8. Earth Field Nav</a></li>
+          <li><a href="step_09.html">9. Sensor Fusion & Kalman</a></li>
+          <li><a href="step_10.html">10. QRPNS Mastery</a></li>
+        </ul>
+      </nav>
+    </aside>
+
+    <main class="main">
+      <article class="content">
+<h1 id="step-4-radical-pair-mechanism-computing-the-singlet-yield">Step 4 — Radical Pair Mechanism: Computing the Singlet Yield</h1>
+<blockquote><p><strong>Prerequisites:</strong> Steps 1–3 (spin dynamics, singlet/triplet states, hyperfine Hamiltonian).</p>
+<p><strong>Goal:</strong> Derive the Haberkorn recombination model, compute the singlet yield analytically via Laplace transform, and reproduce the core formula implemented in <code class="inline">src/radical_pair/singlet_yield.py</code>.</p></blockquote>
+<hr>
+<h2 id="41-the-radical-pair-lifecycle">4.1 The Radical Pair Lifecycle</h2>
+<p>A radical pair is formed by <strong>photoinduced electron transfer</strong>:</p>
+<pre><code>           hν (450 nm)
+FAD  ──────────────▶  ¹FAD*  ──electron transfer──▶  [FAD•⁻ ‖ TrpH•⁺]
+                                                         Singlet RP
+</code></pre>
+<p>The radical pair passes through four phases:</p>
+<table>
+<thead><tr><th>Phase</th><th>Duration</th><th>Physics</th></tr></thead>
+<tbody><tr><td><strong>Formation</strong></td><td>< 1 ps</td><td>Electron transfer, singlet spin state born</td></tr>
+<tr><td><strong>Spin evolution</strong></td><td>0.1–10 μs</td><td>Coherent S–T mixing under <span class="math-inline">$\hat{H}$</span></td></tr>
+<tr><td><strong>Recombination</strong></td><td>~1 μs</td><td>Irreversible reaction to products</td></tr>
+<tr><td><strong>Signalling</strong></td><td>ms–s</td><td>Downstream chemical/neurological signal</td></tr></tbody>
+</table>
+<p>The observable is the <strong>singlet yield</strong> <span class="math-inline">$\Phi_S$</span> — the fraction of radical pairs that recombine via the singlet channel.</p>
+<hr>
+<h2 id="42-haberkorn-recombination-model">4.2 Haberkorn Recombination Model</h2>
+<p>The most widely used model for radical pair recombination is the <strong>Haberkorn operator</strong>, which adds irreversible decay terms to the von Neumann equation:</p>
+<div class="math-display">$$\frac{d\hat{\rho}}{dt} = -\frac{i}{\hbar}[\hat{H}, \hat{\rho}]
+- \frac{k_S}{2}\{\hat{P}_S, \hat{\rho}\}
+- \frac{k_T}{2}\{\hat{P}_T, \hat{\rho}\}$$</div>
+<p>where <span class="math-inline">$\{A,B\} = AB + BA$</span> is the anti-commutator, and:</p>
+<ul><li><span class="math-inline">$k_S$</span> = singlet recombination rate (s<span class="math-inline">$^{-1}$</span>)</li><li><span class="math-inline">$k_T$</span> = triplet recombination rate (s<span class="math-inline">$^{-1}$</span>)</li><li><span class="math-inline">$\hat{P}_T = \hat{I} - \hat{P}_S$</span> = triplet projector</li></ul>
+<h3 id="physical-interpretation">Physical interpretation</h3>
+<p>The anti-commutator term <span class="math-inline">$-\frac{k_S}{2}\{\hat{P}_S, \hat{\rho}\}$</span> removes population from the singlet manifold at rate <span class="math-inline">$k_S$</span>. It is not simply <span class="math-inline">$-k_S\hat{P}_S\hat{\rho}\hat{P}_S$</span> because that would violate Hermiticity and positivity. The anti-commutator form preserves both.</p>
+<h3 id="simplification-prot26endprot">Simplification: <span class="math-inline">$k_S = k_T = k$</span></h3>
+<p>For equal rates, <span class="math-inline">$\hat{P}_S + \hat{P}_T = \hat{I}$</span>, so:</p>
+<div class="math-display">$$\frac{k_S}{2}\{\hat{P}_S,\hat{\rho}\} + \frac{k_T}{2}\{\hat{P}_T,\hat{\rho}\}
+= \frac{k}{2}\{\hat{I},\hat{\rho}\} = k\hat{\rho}$$</div>
+<p>The master equation becomes:</p>
+<div class="math-display">$$\frac{d\hat{\rho}}{dt} = -\frac{i}{\hbar}[\hat{H},\hat{\rho}] - k\hat{\rho}$$</div>
+<p>This has the exact solution:</p>
+<div class="math-display">$$\hat{\rho}(t) = e^{-kt}\,e^{-i\hat{H}t/\hbar}\,\hat{\rho}_0\,e^{+i\hat{H}t/\hbar}$$</div>
+<p>A decaying density matrix that evolves coherently under <span class="math-inline">$\hat{H}$</span>.</p>
+<hr>
+<h2 id="43-the-singlet-yield-integral">4.3 The Singlet Yield Integral</h2>
+<p>The singlet yield is the rate-weighted integral of the instantaneous singlet population:</p>
+<div class="math-display">$$\Phi_S = k_S \int_0^\infty \text{Tr}[\hat{P}_S\,\hat{\rho}(t)]\,dt$$</div>
+<p>With the <span class="math-inline">$k_S = k_T = k$</span> solution:</p>
+<div class="math-display">$$\Phi_S = k\int_0^\infty e^{-kt}\,
+\text{Tr}\!\left[\hat{P}_S\,e^{-i\hat{H}t/\hbar}\,\hat{\rho}_0\,
+e^{+i\hat{H}t/\hbar}\right] dt$$</div>
+<h3 id="step-1-eigendecompose-prot30endprot">Step 1: Eigendecompose <span class="math-inline">$\hat{H}$</span></h3>
+<p>Let <span class="math-inline">$\hat{H}|n\rangle = E_n|n\rangle$</span>, so:</p>
+<div class="math-display">$$e^{\pm i\hat{H}t/\hbar} = \sum_n e^{\pm iE_n t/\hbar}\,|n\rangle\langle n|$$</div>
+<h3 id="step-2-expand-the-trace">Step 2: Expand the trace</h3>
+<div class="math-display">$$\text{Tr}[\hat{P}_S e^{-i\hat{H}t}\hat{\rho}_0 e^{i\hat{H}t}]
+= \sum_{m,n} e^{-i(E_n - E_m)t/\hbar}\,
+\langle m|\hat{P}_S|n\rangle\,\langle n|\hat{\rho}_0|m\rangle$$</div>
+<p>(dropping <span class="math-inline">$\hbar$</span> by working in angular frequency units).</p>
+<h3 id="step-3-laplace-transform">Step 3: Laplace transform</h3>
+<div class="math-display">$$\Phi_S = k\sum_{m,n}
+\langle m|\hat{P}_S|n\rangle\,\langle n|\hat{\rho}_0|m\rangle
+\int_0^\infty e^{-[k+i(E_n-E_m)]t}\,dt$$</div>
+<div class="math-display">$$= k\sum_{m,n}
+\frac{\langle m|\hat{P}_S|n\rangle\,\langle n|\hat{\rho}_0|m\rangle}
+     {k + i(E_n - E_m)}$$</div>
+<p>Taking the real part (since <span class="math-inline">$\Phi_S$</span> must be real):</p>
+<div class="math-display">$$\boxed{\Phi_S(\mathbf{B}) = k\,\Re\left\{
+\sum_{m,n} \frac{(V^\dagger\hat{P}_S V)_{mn}\,(V^\dagger\hat{\rho}_0 V)_{nm}}
+                {k + i(E_n - E_m)}
+\right\}}$$</div>
+<p>where <span class="math-inline">$V$</span> is the unitary matrix of eigenvectors of <span class="math-inline">$\hat{H}$</span>.</p>
+<p>This is the <strong>exact closed-form result</strong> for the singlet yield, evaluated via a single eigendecomposition of the <span class="math-inline">$12\times12$</span> Hamiltonian.</p>
+<hr>
+<h2 id="44-vectorised-implementation">4.4 Vectorised Implementation</h2>
+<p>In matrix notation, let:</p>
+<ul><li><span class="math-inline">$\mathsf{PS}_{eig} = V^\dagger \hat{P}_S V$</span></li><li><span class="math-inline">$\mathsf{rho0}_{eig} = V^\dagger \hat{\rho}_0 V$</span></li></ul>
+<p>Then:</p>
+<div class="math-display">$$\Phi_S = k\,\Re\!\left\{
+\sum_{m,n} \frac{[\mathsf{PS}_{eig}]_{mn}\,[\mathsf{rho0}_{eig}]_{nm}}
+                {k + i(E_n - E_m)}
+\right\}$$</div>
+<p>Note that <span class="math-inline">$[\mathsf{rho0}_{eig}]_{nm} = [\mathsf{rho0}_{eig}^T]_{mn}$</span>, so the numerator is element-wise product of <span class="math-inline">$\mathsf{PS}_{eig}$</span> and <span class="math-inline">$\mathsf{rho0}_{eig}^T$</span>.</p>
+<pre><code class="language-python"># From src/radical_pair/singlet_yield.py
+E  = eigenvalues
+dE = E[np.newaxis, :] - E[:, np.newaxis]   # dE[m,n] = E_n - E_m
+denom     = k_eff + 1j * dE
+integrand = PS_eig * rho0_eig.T / denom
+Phi_S     = k_S * np.real(np.sum(integrand))
+</code></pre>
+<p>This runs in <1 ms for the 12-dimensional system.</p>
+<hr>
+<h2 id="45-physical-interpretation-of-the-formula">4.5 Physical Interpretation of the Formula</h2>
+<h3 id="zero-field-prot42endprot">Zero field: <span class="math-inline">$\mathbf{B} = 0$</span></h3>
+<p>The Hamiltonian <span class="math-inline">$\hat{H}_{HF}$</span> has cylindrical symmetry around <span class="math-inline">$\hat{z}_{mol}$</span>. <span class="math-inline">$\Phi_S$</span> is determined purely by HF dynamics: the field cannot be inferred from <span class="math-inline">$\Phi_S(0)$</span> alone.</p>
+<h3 id="high-field-prot47endprot">High field: <span class="math-inline">$\gamma_e B_0 \gg A$</span></h3>
+<p>The Zeeman term dominates; nuclear spins are decoupled from electron spins (secular approximation). S–T mixing is quenched: <span class="math-inline">$\Phi_S \to 1/2$</span> (triplet and singlet are degenerate and fully mixed in the <span class="math-inline">$|T_0\rangle$</span>–<span class="math-inline">$|S\rangle$</span> manifold). The compass <em>loses sensitivity</em> at high fields.</p>
+<h3 id="earths-field-regime-prot51endprot">Earth's field regime: <span class="math-inline">$\gamma_e B_0 \sim 0.1 A$</span></h3>
+<p>The Zeeman and HF terms are comparable. Their interplay produces the <strong>maximum compass sensitivity</strong>. Earth's field at 50 μT gives <span class="math-inline">$\omega_L \approx 8.8\,\text{MHz}$</span>, while <span class="math-inline">$A_{\parallel}/2\pi \approx 15\,\text{MHz}$</span>, placing us in the intermediate regime.</p>
+<hr>
+<h2 id="46-the-singlet-yield-anisotropy">4.6 The Singlet Yield Anisotropy</h2>
+<p>From <code class="inline">simulations/radical_pair_dynamics.py</code>, running with the BODIPY parameters:</p>
+<div class="math-display">$$\Delta\Phi_S = \Phi_S(\mathbf{B}\parallel\hat{z}) - \Phi_S(\mathbf{B}\perp\hat{z})
+\approx 18.9\%$$</div>
+<p>This large anisotropy (compared to ~1–5% in natural cryptochrome) occurs because BODIPY has a more anisotropic A-tensor than FAD and we only model <strong>one</strong> nuclear spin. With the full flavin nuclear spin bath (multiple H and N nuclei), the ensemble averaging would reduce this to ~5%.</p>
+<p>For the QRPNS device, the key metric is the <strong>angular resolution</strong>:</p>
+<div class="math-display">$$\delta\theta \approx \frac{\sigma_{\Phi_S}}{|d\Phi_S/d\theta|}$$</div>
+<p>With <span class="math-inline">$N = 10^{12}$</span> molecules and shot noise <span class="math-inline">$\sigma_{\Phi_S} = \sqrt{\Phi_S(1-\Phi_S)/N}$</span>:</p>
+<div class="math-display">$$\delta\theta \approx \frac{\sqrt{\Phi_S(1-\Phi_S)/N}}{|d\Phi_S/d\theta|}$$</div>
+<p>At <span class="math-inline">$\theta = 45°$</span> where <span class="math-inline">$|d\Phi_S/d\theta|$</span> is maximum, <span class="math-inline">$\delta\theta
+\sim 0.01°$</span> — far exceeding the bird's resolution.</p>
+<hr>
+<h2 id="47-the-low-field-effect-and-rf-interference">4.7 The Low-Field Effect and RF Interference</h2>
+<p>A critical prediction of the RPM is the <strong>low-field effect</strong>: at very small fields (<span class="math-inline">$B \ll A/\gamma_e$</span>), the singlet yield changes dramatically because <span class="math-inline">$|T_\pm\rangle = |\!\uparrow\uparrow\rangle, |\!\downarrow\downarrow\rangle$</span> become degenerate with <span class="math-inline">$|T_0\rangle$</span> and <span class="math-inline">$|S\rangle$</span>, enabling additional mixing pathways.</p>
+<p>This predicts a characteristic signature: application of a <strong>resonant RF field</strong> at <span class="math-inline">$\nu = \omega_L/(2\pi)$</span> should disrupt the compass by driving spin flips. This was demonstrated by Ritz et al. (2004) in robins — RF at the Larmor frequency disrupted orientation, providing strong evidence for the RPM. This experiment is discussed further in Step 5.</p>
+<hr>
+<h2 id="summary">Summary</h2>
+<table>
+<thead><tr><th>Concept</th><th>Key formula</th></tr></thead>
+<tbody><tr><td>Haberkorn master equation</td><td><span class="math-inline">$\dot{\hat{\rho}} = -i[\hat{H},\hat{\rho}] - k\hat{\rho}$</span></td></tr>
+<tr><td>Solution</td><td><span class="math-inline">$\hat{\rho}(t) = e^{-kt} e^{-i\hat{H}t}\hat{\rho}_0 e^{i\hat{H}t}$</span></td></tr>
+<tr><td>Singlet yield</td><td><span class="math-inline">$\Phi_S = k\,\Re\{\sum_{mn}(\mathsf{PS}_{eig})_{mn}(\mathsf{rho0}_{eig})_{nm}/[k+i(E_n-E_m)]\}$</span></td></tr>
+<tr><td>Earth-field regime</td><td><span class="math-inline">$\omega_L \sim 0.1 A_{\parallel}$</span> — maximum compass sensitivity</td></tr>
+<tr><td>Anisotropy</td><td><span class="math-inline">$\Delta\Phi_S = \Phi_S^{\parallel} - \Phi_S^{\perp} > 0$</span> iff <span class="math-inline">$A_{\parallel} \neq A_{\perp}$</span></td></tr></tbody>
+</table>
+<hr>
+<h2 id="check-your-understanding">✅ Check Your Understanding</h2>
+<ol><li>From the formula <span class="math-inline">$\Phi_S = k\,\Re\{\sum_{mn}\ldots\}$</span>: what is <span class="math-inline">$\Phi_S$</span> in the special case <span class="math-inline">$\hat{H} = 0$</span>? (Hint: compute eigenvalues, then use <span class="math-inline">$\hat{\rho}_0 = \hat{P}_S/3$</span>.) Is your answer physically expected?</li></ol>
+<ol><li>In the decaying density matrix <span class="math-inline">$\hat{\rho}(t) = e^{-kt}e^{-i\hat{H}t}
+   \hat{\rho}_0 e^{i\hat{H}t}$</span>, verify that <span class="math-inline">$\text{Tr}[\hat{\rho}(t)]$</span> is not conserved. What happens to the "missing" probability?</li></ol>
+<ol><li>The singlet yield formula has a denominator <span class="math-inline">$k+i(E_n-E_m)$</span>. What happens in the limit <span class="math-inline">$k \to \infty$</span> (very fast recombination)? What about <span class="math-inline">$k \to 0$</span> (no recombination)?</li></ol>
+<ol><li><em>(Code exercise)</em> Open <code class="inline">simulations/radical_pair_dynamics.py</code> and change <span class="math-inline">$A_{\perp} = A_{\parallel}$</span> (isotropic coupling). Run the simulation and verify that <span class="math-inline">$\Delta\Phi_S = 0$</span>. Then restore the original values and observe the anisotropy return.</li></ol>
+<hr>
+<p><em>Previous: <a href="step_03.html">Step 3</a> | Next: <a href="step_05.html">Step 5 — The Avian Compass</a></em></p>
+      </article>
+      <nav class="step-nav">
+<a class="nav-prev" href="step_03.html">&larr; 3. Hyperfine Interaction</a>
+<a class="nav-next" href="step_05.html">5. Avian Compass &rarr;</a>
+      </nav>
+    </main>
+
+  </div>
+</body>
+</html>

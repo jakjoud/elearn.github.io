@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Step 6 — NV-Centre Magnetometry: Solid-State Quantum Sensing</title>
+  <link rel="stylesheet" href="style.css">
+  <script>
+  window.MathJax = {
+    tex: {
+      inlineMath: [['$', '$']],
+      displayMath: [['$$', '$$']],
+      processEscapes: true,
+      macros: {
+        ket:    ['{\\left|#1\\right\\rangle}', 1],
+        bra:    ['{\\left\\langle#1\\right|}', 1],
+        braket: ['{\\left\\langle#1\\middle|#2\\right\\rangle}', 2],
+        ketbra: ['{\\left|#1\\right\\rangle\\!\\left\\langle#2\\right|}', 2],
+      }
+    },
+    options: {
+      skipHtmlTags: ['script','noscript','style','textarea','pre']
+    }
+  };
+  </script>
+  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+</head>
+<body>
+  <div class="layout">
+
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <span class="sidebar-atom">&#x269B;</span>
+        <div class="sidebar-title">QRPNS<br>Learning Programme</div>
+      </div>
+      <nav>
+        <ul>
+          <li><a href="index.html">Course Overview</a></li>
+          <li><a href="step_01.html">1. Quantum Spin</a></li>
+          <li><a href="step_02.html">2. Two-Spin Systems</a></li>
+          <li><a href="step_03.html">3. Hyperfine Interaction</a></li>
+          <li><a href="step_04.html">4. Radical Pair Mechanism</a></li>
+          <li><a href="step_05.html">5. Avian Compass</a></li>
+          <li><a href="step_06.html" class="active">6. NV-Centre Magnetometry</a></li>
+          <li><a href="step_07.html">7. Quantum Fisher Info</a></li>
+          <li><a href="step_08.html">8. Earth Field Nav</a></li>
+          <li><a href="step_09.html">9. Sensor Fusion & Kalman</a></li>
+          <li><a href="step_10.html">10. QRPNS Mastery</a></li>
+        </ul>
+      </nav>
+    </aside>
+
+    <main class="main">
+      <article class="content">
+<h1 id="step-6-nv-centre-magnetometry-solid-state-quantum-sensing">Step 6 — NV-Centre Magnetometry: Solid-State Quantum Sensing</h1>
+<blockquote><p><strong>Prerequisites:</strong> Steps 1–2 (spin operators, Zeeman effect, density matrix). Steps 4–5 helpful but not required.</p>
+<p><strong>Goal:</strong> Understand the NV-centre spin Hamiltonian, derive the ODMR measurement principle, and arrive at the sensitivity formula used in <code class="inline">src/magnetometry/nv_sensor.py</code>.</p></blockquote>
+<hr>
+<h2 id="61-the-nitrogen-vacancy-centre-in-diamond">6.1 The Nitrogen-Vacancy Centre in Diamond</h2>
+<p>The NV centre is a point defect in diamond consisting of a substitutional nitrogen atom adjacent to a lattice vacancy. It is currently the most sensitive room-temperature quantum magnetometer known.</p>
+<pre><code>       C   C   C
+        \ | /
+    C — [N—V] — C        V = vacancy
+        / | \             N = nitrogen
+       C   C   C
+</code></pre>
+<h3 id="why-diamond">Why diamond?</h3>
+<p>Diamond's rigid covalent lattice provides:</p>
+<ul><li><strong>Low phonon density</strong> at the NV frequency → long <span class="math-inline">$T_1 \sim$</span> ms at RT</li><li><strong>Low nuclear spin bath</strong> in <span class="math-inline">$^{12}$</span>C diamond (<span class="math-inline">$I=0$</span>) → long <span class="math-inline">$T_2 \sim$</span> ms</li><li><strong>Wide bandgap</strong> (5.5 eV) → spin state read optically at room temperature</li><li><strong>Chemical inertness</strong> → stable in biological/environmental conditions</li></ul>
+<hr>
+<h2 id="62-electronic-structure-and-spin-1-ground-state">6.2 Electronic Structure and Spin-1 Ground State</h2>
+<p>The NV<span class="math-inline">$^-$</span> charge state has 6 electrons. The ground state is a <strong>spin-1 triplet</strong> <span class="math-inline">$^3A_2$</span> with three sublevels:</p>
+<div class="math-display">$$m_s \in \{-1,\; 0,\; +1\}$$</div>
+<p><strong>Zero-field splitting:</strong> Even at <span class="math-inline">$B = 0$</span>, the <span class="math-inline">$|m_s=\pm1\rangle$</span> states are separated from <span class="math-inline">$|m_s=0\rangle$</span> by <span class="math-inline">$D = 2.870\,\text{GHz}$</span> due to spin–spin dipole interaction between the two unpaired electrons:</p>
+<div class="math-display">$$\hat{H}_{NV}/h = D\hat{S}_z^2 + \gamma_e\mathbf{B}\cdot\hat{\mathbf{S}}$$</div>
+<p>In angular frequency units (absorbing <span class="math-inline">$2\pi$</span>):</p>
+<div class="math-display">$$\hat{H}_{NV}/\hbar = \omega_D\hat{S}_z^2 + \gamma_e\mathbf{B}\cdot\hat{\mathbf{S}}$$</div>
+<p>where <span class="math-inline">$\omega_D = 2\pi \times 2.870\,\text{GHz} \approx 1.804\times10^{10}\,\text{rad/s}$</span>.</p>
+<p>The spin-1 matrices are:</p>
+<div class="math-display">$$S_z = \hbar\begin{pmatrix}1&0&0\\0&0&0\\0&0&-1\end{pmatrix}, \quad
+S_x = \frac{\hbar}{\sqrt{2}}\begin{pmatrix}0&1&0\\1&0&1\\0&1&0\end{pmatrix}$$</div>
+<hr>
+<h2 id="63-zeeman-effect-and-odmr-frequencies">6.3 Zeeman Effect and ODMR Frequencies</h2>
+<p>For <strong>axial field</strong> <span class="math-inline">$\mathbf{B} = B_z\hat{z}$</span> (along the NV axis):</p>
+<div class="math-display">$$E_{m_s}/h = D\,m_s^2 - \gamma_e B_z\,m_s/(2\pi)$$</div>
+<table>
+<thead><tr><th>State</th><th>Energy</th></tr></thead>
+<tbody><tr><td><span class="math-inline">$|+1\rangle$</span></td><td><span class="math-inline">$D - \gamma_e B_z/(2\pi)$</span></td></tr>
+<tr><td><span class="math-inline">$|0\rangle$</span></td><td><span class="math-inline">$0$</span></td></tr>
+<tr><td><span class="math-inline">$|-1\rangle$</span></td><td><span class="math-inline">$D + \gamma_e B_z/(2\pi)$</span></td></tr></tbody>
+</table>
+<p>The two microwave transition frequencies are:</p>
+<div class="math-display">$$\nu_{\pm} = D \mp \frac{\gamma_e B_z}{2\pi}$$</div>
+<p>The <strong>field splitting</strong> is:</p>
+<div class="math-display">$$\Delta\nu = \nu_- - \nu_+ = \frac{\gamma_e B_z}{\pi} = 2\times\frac{\gamma_e}{2\pi}B_z
+\approx 56\,\text{MHz/mT} \times B_z[\text{mT}]$$</div>
+<blockquote><p><strong>Earth's field:</strong> <span class="math-inline">$B_0 = 50\,\mu\text{T}$</span>, <span class="math-inline">$B_z = B_0\cos\alpha$</span> (where <span class="math-inline">$\alpha$</span> is the angle between NV axis and <span class="math-inline">$\mathbf{B}$</span>).</p>
+<span class="math-inline">$\Delta\nu = 56\,\text{MHz/mT} \times 0.05\,\text{mT} \approx 2.8\,\text{kHz}$</span></blockquote>
+<hr>
+<h2 id="64-optically-detected-magnetic-resonance-odmr">6.4 Optically Detected Magnetic Resonance (ODMR)</h2>
+<p>The NV centre can be read out <strong>optically</strong> through a remarkable mechanism:</p>
+<h3 id="spin-selective-photoluminescence">Spin-selective photoluminescence</h3>
+<ol><li><strong>Optical pumping</strong> (532 nm laser): Regardless of initial state, repeated optical excitation pumps the NV into <span class="math-inline">$|m_s=0\rangle$</span> via a spin-selective intersystem crossing (ISC):</li></ol>
+<ul><li><span class="math-inline">$|m_s=0\rangle \to$</span> bright (photoluminescence, PL at 637–800 nm)</li><li><span class="math-inline">$|m_s=\pm1\rangle \to$</span> dim (ISC to dark singlet state)</li></ul>
+<ol><li><strong>Spin initialisation</strong> into <span class="math-inline">$|m_s=0\rangle$</span> after ~<span class="math-inline">$10^4$</span> photon cycles.</li></ol>
+<ol><li><strong>Microwave drive</strong>: Sweeping microwave frequency through <span class="math-inline">$\nu_\pm$</span> drives transitions <span class="math-inline">$|0\rangle \leftrightarrow |\pm1\rangle$</span>.</li></ol>
+<ol><li><strong>PL readout</strong>: When the MW is on resonance, population is transferred to <span class="math-inline">$|m_s=\pm1\rangle$</span> → PL drops by contrast <span class="math-inline">$C \sim 3\%$</span> (for ensembles) to <span class="math-inline">$\sim30\%$</span> (for single NVs).</li></ol>
+<ol><li><strong>ODMR spectrum</strong>: Sweep MW frequency → two dips at <span class="math-inline">$\nu_+$</span> and <span class="math-inline">$\nu_-$</span> → their separation gives <span class="math-inline">$\Delta\nu = \gamma_e |B_z| / \pi$</span>.</li></ol>
+<hr>
+<h2 id="65-sensitivity-from-shot-noise-to-the-cramérrao-bound">6.5 Sensitivity: From Shot Noise to the Cramér–Rao Bound</h2>
+<h3 id="dc-magnetometry-sensitivity">DC magnetometry sensitivity</h3>
+<p>The photon shot-noise-limited sensitivity for DC field measurement is:</p>
+<div class="math-display">$$\delta B = \frac{1}{\gamma_e C\sqrt{N_{ph}/t}}$$</div>
+<p>where:</p>
+<ul><li><span class="math-inline">$C$</span> = ODMR contrast (typically 0.01–0.03 for ensembles)</li><li><span class="math-inline">$N_{ph}/t$</span> = photon count rate (photons per second)</li><li><span class="math-inline">$t$</span> = integration time</li></ul>
+<p>For an NV ensemble in a <span class="math-inline">$1\,\text{mm}^3$</span> diamond volume:</p>
+<ul><li><span class="math-inline">$N_{NV} \sim 10^{13}$</span> centres, each contributing <span class="math-inline">$\sim 10^5$</span> photons/s</li><li><span class="math-inline">$C \sim 0.03$</span></li><li><span class="math-inline">$\delta B \sim 1\,\text{pT}/\sqrt{\text{Hz}}$</span></li></ul>
+<h3 id="spin-echo-ac-magnetometry">Spin-echo (AC) magnetometry</h3>
+<p>Pulsed sequences remove low-frequency noise:</p>
+<p><strong>Hahn echo:</strong> <span class="math-inline">$\pi/2 - \tau - \pi - \tau - \pi/2$</span> (refocuses static inhomogeneity, sensitive to fields oscillating at <span class="math-inline">$\nu \sim 1/2\tau$</span>).</p>
+<p>The echo sensitivity is:</p>
+<div class="math-display">$$\delta B_{echo} = \frac{1}{\gamma_e C\sqrt{N_{NV} T_2}}$$</div>
+<p>where <span class="math-inline">$T_2$</span> is the Hahn-echo coherence time. For microdiamond powder: <span class="math-inline">$T_2 \sim 1\,\mu\text{s}$</span>, giving:</p>
+<div class="math-display">$$\delta B_{echo} = \frac{1}{1.76\times10^{11} \times 0.015 \times
+\sqrt{10^{12} \times 10^{-6}}}
+= \frac{1}{1.76\times10^{11} \times 0.015 \times 31.6}
+\approx 12\,\text{nT/}\sqrt{\text{Hz}}$$</div>
+<p>This matches the <span class="math-inline">$\sim 3$</span>–<span class="math-inline">$15\,\text{nT}/\sqrt{\text{Hz}}$</span> quoted in <code class="inline">src/magnetometry/nv_sensor.py</code>.</p>
+<hr>
+<h2 id="66-vector-magnetometry">6.6 Vector Magnetometry</h2>
+<p>A single NV centre measures only the <strong>projection</strong> of <span class="math-inline">$\mathbf{B}$</span> onto its axis: <span class="math-inline">$B_\parallel = \mathbf{B}\cdot\hat{n}_{NV}$</span>.</p>
+<p>To measure the full vector <span class="math-inline">$\mathbf{B} = (B_x, B_y, B_z)$</span>, use <strong>three NV centres</strong> oriented along orthogonal axes (or three separate sensor modules):</p>
+<div class="math-display">$$\begin{pmatrix}B_x\\B_y\\B_z\end{pmatrix}
+= \mathsf{M}^{-1}\begin{pmatrix}B_1\\B_2\\B_3\end{pmatrix}$$</div>
+<p>where <span class="math-inline">$\mathsf{M}_{ij} = \cos\alpha_{ij}$</span> is the projection matrix (<span class="math-inline">$\alpha_{ij}$</span> = angle between axis <span class="math-inline">$j$</span> and measurement direction <span class="math-inline">$i$</span>).</p>
+<p>For the QRPNS NV module, three sensors are oriented along <span class="math-inline">$\pm\hat{x},
+\pm\hat{y}, \pm\hat{z}$</span>, implemented in <code class="inline">src/magnetometry/nv_sensor.py</code>:</p>
+<pre><code class="language-python">class NVVectorMagnetometer:
+    def __init__(self, **kwargs):
+        axes = [np.array([1,0,0]), np.array([0,1,0]), np.array([0,0,1])]
+        self.sensors = [NVSensor(orientation=ax, **kwargs) for ax in axes]
+</code></pre>
+<hr>
+<h2 id="67-nanodiamonds-economic-compromise">6.7 Nanodiamonds: Economic Compromise</h2>
+<p>The QRPNS uses <strong>nanodiamond particles</strong> (25 nm) rather than bulk diamond to reduce cost:</p>
+<table>
+<thead><tr><th>Property</th><th>Bulk diamond (HPHT)</th><th>Nanodiamond powder</th></tr></thead>
+<tbody><tr><td>Cost</td><td><span class="math-inline">$500–5000/chip | $</span>200/mg ≈ <span class="math-inline">$1/mm³ |
+| NV density | $</span>10^{16}<span class="math-inline">$ cm$</span>^{-3}<span class="math-inline">$ (engineered) | $</span>10^{16}<span class="math-inline">$ cm$</span>^{-3}<span class="math-inline">$ (irradiation) |
+| $</span>T_2<span class="math-inline">$ | 1–100 μs | 0.5–2 μs (surface effects) |
+| $</span>T_1<span class="math-inline">$ | 1–6 ms | 0.1–1 ms |
+| Orientation | Crystallographic control | Random (partial PDMS alignment) |
+| Sensitivity | 1–10 nT/√Hz | 3–15 nT/√Hz |
+| BOM cost | $</span>500–2000</td><td>$30–100</td></tr></tbody>
+</table>
+<p>Partial orientation in magnetic-field-aligned PDMS during cure recovers ~50% of bulk sensitivity.</p>
+<hr>
+<h2 id="68-qrpns-sensor-integration">6.8 QRPNS Sensor Integration</h2>
+<p>The NV module in QRPNS serves as the <strong>field magnitude sensor</strong>:</p>
+<ul><li>The radical pair module provides direction (anisotropic, low SNR per molecule but large ensemble)</li><li>The NV module provides magnitude (absolute, 3 nT precision)</li></ul>
+<p>Together they provide the full field vector <span class="math-inline">$\mathbf{B} = (|\mathbf{B}|,\theta,\phi)$</span> with:</p>
+<ul><li><span class="math-inline">$\delta|\mathbf{B}| \approx 3\,\text{nT}$</span> (NV module, 1 s)</li><li><span class="math-inline">$\delta\theta \approx 0.1°$</span> (radical pair module, <span class="math-inline">$10^{12}$</span> molecules)</li></ul>
+<hr>
+<h2 id="summary">Summary</h2>
+<table>
+<thead><tr><th>Concept</th><th>Key formula</th></tr></thead>
+<tbody><tr><td>NV Hamiltonian</td><td><span class="math-inline">$\hat{H}/\hbar = \omega_D S_z^2 + \gamma_e\mathbf{B}\cdot\hat{\mathbf{S}}$</span></td></tr>
+<tr><td>ODMR splitting</td><td><span class="math-inline">$\Delta\nu = \gamma_e B_\parallel / \pi \approx 56\,\text{kHz/\mu T}$</span></td></tr>
+<tr><td>Spin-echo sensitivity</td><td><span class="math-inline">$\delta B = 1/(\gamma_e C\sqrt{N_{NV} T_2})$</span></td></tr>
+<tr><td>QRPNS NV performance</td><td><span class="math-inline">$\delta B \approx 3$</span>–<span class="math-inline">$15\,\text{nT}/\sqrt{\text{Hz}}$</span> (microdiamond)</td></tr>
+<tr><td>Vector measurement</td><td>3 oriented NV axes → full <span class="math-inline">$\mathbf{B}$</span> reconstruction</td></tr></tbody>
+</table>
+<hr>
+<h2 id="check-your-understanding">✅ Check Your Understanding</h2>
+<ol><li>Compute the ODMR splitting <span class="math-inline">$\Delta\nu$</span> (in kHz) for an NV centre with its axis parallel to Earth's field (<span class="math-inline">$B_0 = 50\,\mu\text{T}$</span>). If you sweep microwave frequency from 2.869 GHz to 2.871 GHz, at what frequencies will you see the two ODMR dips?</li></ol>
+<ol><li>The NV sensitivity formula <span class="math-inline">$\delta B = 1/(\gamma_e C\sqrt{N_{NV}T_2})$</span> comes from the Cramér–Rao bound. Show that doubling <span class="math-inline">$N_{NV}$</span> (e.g., by using a thicker diamond) improves <span class="math-inline">$\delta B$</span> by <span class="math-inline">$\sqrt{2}$</span>, while doubling <span class="math-inline">$T_2$</span> also improves <span class="math-inline">$\delta B$</span> by <span class="math-inline">$\sqrt{2}$</span>. Which is easier to engineer?</li></ol>
+<ol><li>An NV sensor has contrast <span class="math-inline">$C = 0.02$</span>, photon rate <span class="math-inline">$\dot{N}_{ph} = 10^8\,\text{s}^{-1}$</span>, and measurement time <span class="math-inline">$\tau = 1\,\text{s}$</span>. Calculate the DC sensitivity <span class="math-inline">$\delta B$</span> in nT. Now apply a Hahn-echo sequence with <span class="math-inline">$T_2 = 1\,\mu\text{s}$</span> and <span class="math-inline">$N_{NV} = 10^{12}$</span>. Which is more sensitive?</li></ol>
+<ol><li><em>(Conceptual)</em> Why does the NV centre need a microwave source while the radical pair compass does not? What does this imply for the power budget of the QRPNS device?</li></ol>
+<hr>
+<p><em>Previous: <a href="step_05.html">Step 5</a> | Next: <a href="step_07.html">Step 7 — Quantum Fisher Information</a></em></p>
+      </article>
+      <nav class="step-nav">
+<a class="nav-prev" href="step_05.html">&larr; 5. Avian Compass</a>
+<a class="nav-next" href="step_07.html">7. Quantum Fisher Info &rarr;</a>
+      </nav>
+    </main>
+
+  </div>
+</body>
+</html>

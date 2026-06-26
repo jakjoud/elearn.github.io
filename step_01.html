@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Step 1 — From Classical Magnetism to Quantum Spin</title>
+  <link rel="stylesheet" href="style.css">
+  <script>
+  window.MathJax = {
+    tex: {
+      inlineMath: [['$', '$']],
+      displayMath: [['$$', '$$']],
+      processEscapes: true,
+      macros: {
+        ket:    ['{\\left|#1\\right\\rangle}', 1],
+        bra:    ['{\\left\\langle#1\\right|}', 1],
+        braket: ['{\\left\\langle#1\\middle|#2\\right\\rangle}', 2],
+        ketbra: ['{\\left|#1\\right\\rangle\\!\\left\\langle#2\\right|}', 2],
+      }
+    },
+    options: {
+      skipHtmlTags: ['script','noscript','style','textarea','pre']
+    }
+  };
+  </script>
+  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+</head>
+<body>
+  <div class="layout">
+
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <span class="sidebar-atom">&#x269B;</span>
+        <div class="sidebar-title">QRPNS<br>Learning Programme</div>
+      </div>
+      <nav>
+        <ul>
+          <li><a href="index.html">Course Overview</a></li>
+          <li><a href="step_01.html" class="active">1. Quantum Spin</a></li>
+          <li><a href="step_02.html">2. Two-Spin Systems</a></li>
+          <li><a href="step_03.html">3. Hyperfine Interaction</a></li>
+          <li><a href="step_04.html">4. Radical Pair Mechanism</a></li>
+          <li><a href="step_05.html">5. Avian Compass</a></li>
+          <li><a href="step_06.html">6. NV-Centre Magnetometry</a></li>
+          <li><a href="step_07.html">7. Quantum Fisher Info</a></li>
+          <li><a href="step_08.html">8. Earth Field Nav</a></li>
+          <li><a href="step_09.html">9. Sensor Fusion & Kalman</a></li>
+          <li><a href="step_10.html">10. QRPNS Mastery</a></li>
+        </ul>
+      </nav>
+    </aside>
+
+    <main class="main">
+      <article class="content">
+<h1 id="step-1-from-classical-magnetism-to-quantum-spin">Step 1 — From Classical Magnetism to Quantum Spin</h1>
+<blockquote><p><strong>Prerequisites:</strong> Maxwell's equations, classical magnetic dipoles, introductory quantum mechanics (wavefunctions, operators, eigenvalues).</p>
+<p><strong>Goal:</strong> Build the quantum mechanical description of a magnetic moment from first principles and introduce the density matrix — the central mathematical object of the entire course.</p></blockquote>
+<hr>
+<h2 id="11-classical-magnetic-dipole-a-quick-recap">1.1 Classical Magnetic Dipole — A Quick Recap</h2>
+<p>A charge <span class="math-inline">$q$</span> moving in a closed orbit of angular momentum <span class="math-inline">$\mathbf{L}$</span> carries a magnetic dipole moment:</p>
+<div class="math-display">$$\boldsymbol{\mu} = \frac{q}{2m}\,\mathbf{L}$$</div>
+<p>For an electron (<span class="math-inline">$q = -e$</span>, <span class="math-inline">$m = m_e$</span>):</p>
+<div class="math-display">$$\boldsymbol{\mu}_L = -\frac{e}{2m_e}\,\mathbf{L} = -\mu_B\,\frac{\mathbf{L}}{\hbar}$$</div>
+<p>where <span class="math-inline">$\mu_B = e\hbar/(2m_e) = 9.274 \times 10^{-24}$</span> J/T is the <strong>Bohr magneton</strong>.</p>
+<p>In a field <span class="math-inline">$\mathbf{B}$</span>, the potential energy is <span class="math-inline">$U = -\boldsymbol{\mu}\cdot\mathbf{B}$</span>, and the torque <span class="math-inline">$\boldsymbol{\tau} = \boldsymbol{\mu}\times\mathbf{B}$</span> drives <strong>Larmor precession</strong> at <span class="math-inline">$\omega_L = eB/2m_e$</span>.</p>
+<blockquote><p><strong>Key insight:</strong> Classical physics predicts a <em>continuous</em> range of <span class="math-inline">$\mu_z$</span> values. Quantum mechanics quantises these into <span class="math-inline">$2\ell+1$</span> discrete levels. But orbital angular momentum does not explain everything — there is an additional, intrinsic angular momentum with no classical analogue: <strong>spin</strong>.</p></blockquote>
+<hr>
+<h2 id="12-electron-spin-an-intrinsic-quantum-property">1.2 Electron Spin — An Intrinsic Quantum Property</h2>
+<p>The Stern–Gerlach experiment (1922) showed silver atoms split into <strong>exactly two</strong> beams in an inhomogeneous magnetic field. Orbital angular momentum (<span class="math-inline">$\ell = 0, 1, 2, \ldots$</span>) always gives an <em>odd</em> number of projections (<span class="math-inline">$2\ell+1$</span>). Two beams require a half-integer quantum number: <span class="math-inline">$s = \tfrac{1}{2}$</span>.</p>
+<h3 id="spin-operators">Spin Operators</h3>
+<p>The spin-<span class="math-inline">$\tfrac{1}{2}$</span> operators are:</p>
+<div class="math-display">$$\hat{S}_i = \frac{\hbar}{2}\,\sigma_i, \qquad i \in \{x, y, z\}$$</div>
+<p>where <span class="math-inline">$\sigma_i$</span> are the <strong>Pauli matrices</strong>:</p>
+<div class="math-display">$$\sigma_x = \begin{pmatrix}0 & 1\\1 & 0\end{pmatrix}, \quad
+\sigma_y = \begin{pmatrix}0 & -i\\i & 0\end{pmatrix}, \quad
+\sigma_z = \begin{pmatrix}1 & 0\\0 & -1\end{pmatrix}$$</div>
+<p>They satisfy the commutation relations <span class="math-inline">$[\hat{S}_i, \hat{S}_j] =
+i\hbar\,\varepsilon_{ijk}\hat{S}_k$</span> — the defining algebra of angular momentum.</p>
+<p>The eigenstates of <span class="math-inline">$\hat{S}_z$</span> are:</p>
+<div class="math-display">$$\hat{S}_z\,|\!\uparrow\rangle = +\frac{\hbar}{2}\,|\!\uparrow\rangle,
+\qquad
+\hat{S}_z\,|\!\downarrow\rangle = -\frac{\hbar}{2}\,|\!\downarrow\rangle$$</div>
+<h3 id="the-gyromagnetic-ratio">The Gyromagnetic Ratio</h3>
+<p>For an electron the spin magnetic moment is:</p>
+<div class="math-display">$$\boldsymbol{\mu}_s = -g_e\,\mu_B\,\frac{\hat{\mathbf{S}}}{\hbar},
+\qquad g_e \approx 2.002$$</div>
+<p>The factor <span class="math-inline">$g_e \approx 2$</span> (predicted by Dirac theory, corrected by QED) distinguishes spin from orbital angular momentum (<span class="math-inline">$g_\ell = 1$</span>).</p>
+<p>The electron <strong>gyromagnetic ratio</strong> is:</p>
+<div class="math-display">$$\gamma_e = \frac{g_e\,\mu_B}{\hbar} = 1.761 \times 10^{11}\ \text{rad s}^{-1}\text{T}^{-1}$$</div>
+<hr>
+<h2 id="13-zeeman-hamiltonian">1.3 Zeeman Hamiltonian</h2>
+<p>In an external field <span class="math-inline">$\mathbf{B}$</span>, the spin Hamiltonian is:</p>
+<div class="math-display">$$\hat{H}_Z = -\boldsymbol{\mu}_s \cdot \mathbf{B}
+= g_e\,\mu_B\,\frac{\hat{\mathbf{S}}}{\hbar}\cdot\mathbf{B}
+= \gamma_e\,\hbar\,\hat{\mathbf{S}}\cdot\mathbf{B}/\hbar
+$$</div>
+<p>Working in units <span class="math-inline">$\hbar = 1$</span> (angular frequency):</p>
+<div class="math-display">$$\hat{H}_Z/\hbar = \gamma_e\,\mathbf{B}\cdot\hat{\mathbf{S}}$$</div>
+<p>For <span class="math-inline">$\mathbf{B} = B_0\hat{z}$</span>:</p>
+<div class="math-display">$$\hat{H}_Z/\hbar = \gamma_e B_0\,\hat{S}_z
+\implies E_\pm = \pm\frac{\gamma_e B_0}{2}$$</div>
+<p>The splitting between levels is <span class="math-inline">$\Delta E/\hbar = \gamma_e B_0 = \omega_L$</span>, the <strong>Larmor frequency</strong>.</p>
+<blockquote><p><strong>Numerical example:</strong> At Earth's field <span class="math-inline">$B_0 = 50\,\mu\text{T}$</span>:</p>
+<div class="math-display">$$\omega_L = 1.761\times10^{11} \times 50\times10^{-6}
+> \approx 8.8\times10^6\ \text{rad/s} \approx 1.4\ \text{MHz}$$</div></blockquote>
+<hr>
+<h2 id="14-spin-dynamics-rabi-oscillations-and-larmor-precession">1.4 Spin Dynamics — Rabi Oscillations and Larmor Precession</h2>
+<p>The time-evolution of a spin state <span class="math-inline">$|\psi(t)\rangle$</span> follows the Schrödinger equation. For an initial state <span class="math-inline">$|\psi_0\rangle = \cos(\theta/2)
+|\!\uparrow\rangle + \sin(\theta/2)|\!\downarrow\rangle$</span> in field <span class="math-inline">$B_0\hat{z}$</span>:</p>
+<div class="math-display">$$|\psi(t)\rangle = \cos\frac{\theta}{2}\,e^{-i\omega_L t/2}|\!\uparrow\rangle
++ \sin\frac{\theta}{2}\,e^{+i\omega_L t/2}|\!\downarrow\rangle$$</div>
+<p>The expectation value <span class="math-inline">$\langle\hat{\mathbf{S}}\rangle(t)$</span> precesses around <span class="math-inline">$\hat{z}$</span> at frequency <span class="math-inline">$\omega_L$</span> — quantum Larmor precession.</p>
+<p><strong>Bloch vector representation:</strong> Any spin-<span class="math-inline">$\tfrac{1}{2}$</span> state lives on the surface of the Bloch sphere. Pure states are on the surface (<span class="math-inline">$|\mathbf{n}| = 1$</span>); mixed states are inside (<span class="math-inline">$|\mathbf{n}| < 1$</span>).</p>
+<hr>
+<h2 id="15-the-density-matrix-essential-for-open-quantum-systems">1.5 The Density Matrix — Essential for Open Quantum Systems</h2>
+<p>A pure state <span class="math-inline">$|\psi\rangle$</span> is described by a wavefunction. But in the radical pair system:</p>
+<ul><li>The initial spin state is <strong>entangled</strong> between two electrons</li><li>Nuclear spins form an <strong>incoherent mixture</strong></li><li>The system undergoes <strong>irreversible chemical reactions</strong></li></ul>
+<p>All of these require the <strong>density matrix</strong> <span class="math-inline">$\hat{\rho}$</span>.</p>
+<h3 id="definition">Definition</h3>
+<p>For a pure state: <span class="math-inline">$\hat{\rho} = |\psi\rangle\langle\psi|$</span></p>
+<p>For a statistical mixture of states <span class="math-inline">$|\psi_k\rangle$</span> with probabilities <span class="math-inline">$p_k$</span>:</p>
+<div class="math-display">$$\hat{\rho} = \sum_k p_k\,|\psi_k\rangle\langle\psi_k|$$</div>
+<h3 id="properties">Properties</h3>
+<table>
+<thead><tr><th>Property</th><th>Expression</th><th>Physical meaning</th></tr></thead>
+<tbody><tr><td>Hermitian</td><td><span class="math-inline">$\hat{\rho}^\dagger = \hat{\rho}$</span></td><td>Observable probabilities are real</td></tr>
+<tr><td>Unit trace</td><td><span class="math-inline">$\text{Tr}[\hat{\rho}] = 1$</span></td><td>Probabilities sum to 1</td></tr>
+<tr><td>Positive semidefinite</td><td><span class="math-inline">$\langle\phi|\hat{\rho}|\phi\rangle \geq 0$</span></td><td>Non-negative probabilities</td></tr>
+<tr><td>Pure state</td><td><span class="math-inline">$\hat{\rho}^2 = \hat{\rho}$</span>, <span class="math-inline">$\text{Tr}[\hat{\rho}^2] = 1$</span></td><td>Perfect coherence</td></tr>
+<tr><td>Mixed state</td><td><span class="math-inline">$\text{Tr}[\hat{\rho}^2] < 1$</span></td><td>Classical uncertainty present</td></tr></tbody>
+</table>
+<h3 id="expectation-values">Expectation values</h3>
+<div class="math-display">$$\langle\hat{O}\rangle = \text{Tr}[\hat{O}\hat{\rho}]$$</div>
+<h3 id="von-neumann-equation-coherent-evolution">Von Neumann equation (coherent evolution)</h3>
+<div class="math-display">$$i\hbar\,\frac{d\hat{\rho}}{dt} = [\hat{H}, \hat{\rho}]$$</div>
+<hr>
+<h2 id="16-nuclear-spin-same-formalism-different-scale">1.6 Nuclear Spin — Same Formalism, Different Scale</h2>
+<p>Nuclei also carry intrinsic spin. The <span class="math-inline">$^{14}$</span>N nucleus has <span class="math-inline">$I = 1$</span> (spin-1), giving three states <span class="math-inline">$|m_I = +1, 0, -1\rangle$</span>.</p>
+<p>The spin-1 operators <span class="math-inline">$\hat{I}_x, \hat{I}_y, \hat{I}_z$</span> are <span class="math-inline">$3\times3$</span> matrices satisfying the same commutation relations.</p>
+<p>The nuclear gyromagnetic ratio <span class="math-inline">$\gamma_N$</span> is ~1000× smaller than <span class="math-inline">$\gamma_e$</span> (nuclear magneton vs. Bohr magneton), so nuclear Zeeman energy at Earth's field is negligible. However, nuclear spins interact with <em>electron</em> spins via the <strong>hyperfine interaction</strong> — the subject of Step 3.</p>
+<hr>
+<h2 id="summary">Summary</h2>
+<table>
+<thead><tr><th>Concept</th><th>Key equation</th><th>Physical role</th></tr></thead>
+<tbody><tr><td>Spin-<span class="math-inline">$\tfrac{1}{2}$</span> operators</td><td><span class="math-inline">$\hat{S}_i = \hbar\sigma_i/2$</span></td><td>Intrinsic angular momentum</td></tr>
+<tr><td>Zeeman splitting</td><td><span class="math-inline">$\Delta E = \hbar\gamma_e B_0$</span></td><td>Field-dependent energy levels</td></tr>
+<tr><td>Larmor frequency</td><td><span class="math-inline">$\omega_L = \gamma_e B_0$</span></td><td>Precession rate in field</td></tr>
+<tr><td>Density matrix</td><td><span class="math-inline">$\hat{\rho} = \sum_k p_k\ket{\psi_k}\bra{\psi_k}$</span></td><td>Mixed/entangled state description</td></tr>
+<tr><td>Von Neumann eq.</td><td><span class="math-inline">$\dot{\hat{\rho}} = -i[\hat{H},\hat{\rho}]/\hbar$</span></td><td>Coherent dynamics</td></tr></tbody>
+</table>
+<hr>
+<h2 id="check-your-understanding">✅ Check Your Understanding</h2>
+<ol><li>An electron is in field <span class="math-inline">$B_0 = 1\,\text{T}$</span>. Calculate <span class="math-inline">$\omega_L$</span> in GHz. At what microwave frequency would you drive transitions between the two Zeeman levels?</li></ol>
+<ol><li>Write down the density matrix for a spin-<span class="math-inline">$\tfrac{1}{2}$</span> in the state <span class="math-inline">$|\!\rightarrow\rangle = (|\!\uparrow\rangle + |\!\downarrow\rangle)/\sqrt{2}$</span>. Compute <span class="math-inline">$\text{Tr}[\hat{\rho}^2]$</span>. Is this a pure or mixed state?</li></ol>
+<ol><li>Write the density matrix for a 50/50 <em>classical</em> mixture of <span class="math-inline">$|\!\uparrow\rangle$</span> and <span class="math-inline">$|\!\downarrow\rangle$</span>. Why does this differ from <span class="math-inline">$|\!\rightarrow\rangle$</span> even though both have <span class="math-inline">$\langle\hat{S}_z\rangle = 0$</span>?</li></ol>
+<ol><li>At Earth's field <span class="math-inline">$B_0 = 50\,\mu\text{T}$</span>, calculate the thermal energy <span class="math-inline">$k_B T$</span> at room temperature and compare it to the Zeeman splitting <span class="math-inline">$\hbar\omega_L$</span>. What does this imply for the spin polarisation at thermal equilibrium?</li></ol>
+<blockquote><p><strong>Answer to Q4 hint:</strong> <span class="math-inline">$k_BT \approx 4\times10^{-21}$</span> J at 300 K; <span class="math-inline">$\hbar\omega_L \approx 9\times10^{-27}$</span> J. The ratio is <span class="math-inline">$\sim10^{-6}$</span> — thermal polarisation is negligible. This is why we need <em>optical pumping</em> (in NV centres) or <em>photochemical initialisation</em> (in radical pairs) to create a useful spin state.</p></blockquote>
+<hr>
+<p><em>Next: <a href="step_02.html">Step 2 — Two-Spin Systems and Quantum Entanglement</a></em></p>
+      </article>
+      <nav class="step-nav">
+<a class="nav-prev" href="index.html">&larr; Course Overview</a>
+<a class="nav-next" href="step_02.html">2. Two-Spin Systems &rarr;</a>
+      </nav>
+    </main>
+
+  </div>
+</body>
+</html>

@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Step 2 — Two-Spin Systems and Quantum Entanglement</title>
+  <link rel="stylesheet" href="style.css">
+  <script>
+  window.MathJax = {
+    tex: {
+      inlineMath: [['$', '$']],
+      displayMath: [['$$', '$$']],
+      processEscapes: true,
+      macros: {
+        ket:    ['{\\left|#1\\right\\rangle}', 1],
+        bra:    ['{\\left\\langle#1\\right|}', 1],
+        braket: ['{\\left\\langle#1\\middle|#2\\right\\rangle}', 2],
+        ketbra: ['{\\left|#1\\right\\rangle\\!\\left\\langle#2\\right|}', 2],
+      }
+    },
+    options: {
+      skipHtmlTags: ['script','noscript','style','textarea','pre']
+    }
+  };
+  </script>
+  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+</head>
+<body>
+  <div class="layout">
+
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <span class="sidebar-atom">&#x269B;</span>
+        <div class="sidebar-title">QRPNS<br>Learning Programme</div>
+      </div>
+      <nav>
+        <ul>
+          <li><a href="index.html">Course Overview</a></li>
+          <li><a href="step_01.html">1. Quantum Spin</a></li>
+          <li><a href="step_02.html" class="active">2. Two-Spin Systems</a></li>
+          <li><a href="step_03.html">3. Hyperfine Interaction</a></li>
+          <li><a href="step_04.html">4. Radical Pair Mechanism</a></li>
+          <li><a href="step_05.html">5. Avian Compass</a></li>
+          <li><a href="step_06.html">6. NV-Centre Magnetometry</a></li>
+          <li><a href="step_07.html">7. Quantum Fisher Info</a></li>
+          <li><a href="step_08.html">8. Earth Field Nav</a></li>
+          <li><a href="step_09.html">9. Sensor Fusion & Kalman</a></li>
+          <li><a href="step_10.html">10. QRPNS Mastery</a></li>
+        </ul>
+      </nav>
+    </aside>
+
+    <main class="main">
+      <article class="content">
+<h1 id="step-2-two-spin-systems-and-quantum-entanglement">Step 2 — Two-Spin Systems and Quantum Entanglement</h1>
+<blockquote><p><strong>Prerequisites:</strong> Step 1 (spin operators, density matrix).</p>
+<p><strong>Goal:</strong> Construct the Hilbert space for two coupled electron spins, identify the singlet and triplet states, and understand why the singlet is the special initial state of the radical pair compass.</p></blockquote>
+<hr>
+<h2 id="21-the-tensor-product-space">2.1 The Tensor Product Space</h2>
+<p>When a quantum system is composed of two subsystems A and B, its Hilbert space is the <strong>tensor product</strong>:</p>
+<div class="math-display">$$\mathcal{H} = \mathcal{H}_A \otimes \mathcal{H}_B$$</div>
+<p>For two spin-<span class="math-inline">$\tfrac{1}{2}$</span> particles (radicals 1 and 2), <span class="math-inline">$\dim(\mathcal{H}) = 2 \times 2 = 4$</span>.</p>
+<h3 id="basis-states">Basis states</h3>
+<p>The four computational basis states are:</p>
+<div class="math-display">$$|\!\uparrow\uparrow\rangle,\quad|\!\uparrow\downarrow\rangle,\quad
+|\!\downarrow\uparrow\rangle,\quad|\!\downarrow\downarrow\rangle$$</div>
+<p>where the first arrow labels spin 1 and the second labels spin 2.</p>
+<h3 id="operators-in-the-tensor-product-space">Operators in the tensor product space</h3>
+<p>An operator <span class="math-inline">$\hat{A}$</span> acting only on spin 1 is embedded as <span class="math-inline">$\hat{A}\otimes\hat{I}_2$</span>; one acting on spin 2 is <span class="math-inline">$\hat{I}_1\otimes\hat{B}$</span>.</p>
+<p>In matrix form (using the ordering <span class="math-inline">$|\!\uparrow\uparrow\rangle,
+|\!\uparrow\downarrow\rangle, |\!\downarrow\uparrow\rangle,
+|\!\downarrow\downarrow\rangle$</span>):</p>
+<div class="math-display">$$\hat{S}_{1z} = \hat{S}_z\otimes\hat{I}_2 =
+\frac{\hbar}{2}\begin{pmatrix}1&0&0&0\\0&1&0&0\\0&0&-1&0\\0&0&0&-1\end{pmatrix}$$</div>
+<div class="math-display">$$\hat{S}_{2z} = \hat{I}_1\otimes\hat{S}_z =
+\frac{\hbar}{2}\begin{pmatrix}1&0&0&0\\0&-1&0&0\\0&0&1&0\\0&0&0&-1\end{pmatrix}$$</div>
+<hr>
+<h2 id="22-total-angular-momentum-and-the-singlettriplet-basis">2.2 Total Angular Momentum and the Singlet/Triplet Basis</h2>
+<p>The <strong>total spin</strong> is <span class="math-inline">$\hat{\mathbf{J}} = \hat{\mathbf{S}}_1 + \hat{\mathbf{S}}_2$</span>. From angular momentum addition rules, two spin-<span class="math-inline">$\tfrac{1}{2}$</span> particles combine to give:</p>
+<div class="math-display">$$\frac{1}{2}\otimes\frac{1}{2} = 1\oplus 0$$</div>
+<p>i.e., a triplet manifold (<span class="math-inline">$J=1$</span>, three states) and a singlet (<span class="math-inline">$J=0$</span>, one state).</p>
+<h3 id="triplet-states-prot28endprot">Triplet states (<span class="math-inline">$J = 1$</span>)</h3>
+<div class="math-display">$$|T_+\rangle = |\!\uparrow\uparrow\rangle, \qquad m_J = +1$$</div>
+<div class="math-display">$$|T_0\rangle = \frac{1}{\sqrt{2}}\bigl(|\!\uparrow\downarrow\rangle
++ |\!\downarrow\uparrow\rangle\bigr), \qquad m_J = 0$$</div>
+<div class="math-display">$$|T_-\rangle = |\!\downarrow\downarrow\rangle, \qquad m_J = -1$$</div>
+<h3 id="singlet-state-prot29endprot">Singlet state (<span class="math-inline">$J = 0$</span>)</h3>
+<div class="math-display">$$\boxed{|S\rangle = \frac{1}{\sqrt{2}}\bigl(|\!\uparrow\downarrow\rangle
+- |\!\downarrow\uparrow\rangle\bigr), \qquad m_J = 0}$$</div>
+<p>The minus sign is not a convention — it is fixed by the requirement <span class="math-inline">$\hat{J}^2|S\rangle = 0$</span> and <span class="math-inline">$\hat{J}_z|S\rangle = 0$</span>.</p>
+<hr>
+<h2 id="23-why-the-singlet-is-special">2.3 Why the Singlet Is Special</h2>
+<h3 id="rotational-invariance">Rotational invariance</h3>
+<p>The singlet is the <strong>only</strong> spin state with <span class="math-inline">$J = 0$</span>. It is invariant under simultaneous rotation of both spins:</p>
+<div class="math-display">$$\bigl(\hat{R}_1(\mathbf{n},\theta)\otimes\hat{R}_2(\mathbf{n},\theta)\bigr)
+|S\rangle = |S\rangle \quad \forall\ \mathbf{n}, \theta$$</div>
+<p>This means: <em>if you can only measure the singlet yield, you cannot determine the field direction using an isotropic spin Hamiltonian.</em> (We will exploit the <strong>breaking</strong> of this symmetry in Step 3.)</p>
+<h3 id="entanglement">Entanglement</h3>
+<p><span class="math-inline">$|S\rangle$</span> cannot be written as <span class="math-inline">$|\alpha\rangle\otimes|\beta\rangle$</span> for any single-spin states <span class="math-inline">$|\alpha\rangle, |\beta\rangle$</span>. This is <strong>quantum entanglement</strong>.</p>
+<p>Proof by contradiction: if <span class="math-inline">$|S\rangle = (a|\!\uparrow\rangle +
+b|\!\downarrow\rangle)\otimes(c|\!\uparrow\rangle + d|\!\downarrow\rangle)$</span>, then expanding gives coefficients <span class="math-inline">$ac, ad, bc, bd$</span> for the four basis states. For <span class="math-inline">$|S\rangle$</span> we need <span class="math-inline">$ac = 0$</span>, <span class="math-inline">$bd = 0$</span>, <span class="math-inline">$ad = 1/\sqrt{2}$</span>, <span class="math-inline">$bc = -1/\sqrt{2}$</span>. The last two give <span class="math-inline">$|ad| = |bc|$</span>, but also <span class="math-inline">$(ac)(bd) = (ad)(bc) \Rightarrow 0 = -1/2$</span> — contradiction. ∎</p>
+<h3 id="singlet-projector">Singlet projector</h3>
+<div class="math-display">$$\hat{P}_S = |S\rangle\langle S| = \frac{1}{4}\hat{I}_4
+- \hat{\mathbf{S}}_1\cdot\hat{\mathbf{S}}_2$$</div>
+<p>where <span class="math-inline">$\hat{I}_4$</span> is the <span class="math-inline">$4\times4$</span> identity. You can verify this using <span class="math-inline">$\hat{\mathbf{S}}_1\cdot\hat{\mathbf{S}}_2 = \hat{S}_{1x}\hat{S}_{2x}
++ \hat{S}_{1y}\hat{S}_{2y} + \hat{S}_{1z}\hat{S}_{2z}$</span>.</p>
+<p>The complementary <strong>triplet projector</strong> is <span class="math-inline">$\hat{P}_T = \hat{I}_4 - \hat{P}_S$</span>.</p>
+<hr>
+<h2 id="24-singlettriplet-interconversion">2.4 Singlet–Triplet Interconversion</h2>
+<p>In the radical pair mechanism, the system starts in <span class="math-inline">$|S\rangle$</span> and evolves under a Hamiltonian that does not commute with <span class="math-inline">$\hat{P}_S$</span>. This drives coherent mixing between <span class="math-inline">$|S\rangle$</span> and <span class="math-inline">$|T_0\rangle$</span>.</p>
+<p>Consider the simplest case: a single-spin interaction on radical 1, <span class="math-inline">$\hat{H} = \omega\,\hat{S}_{1z}$</span> (e.g., a local field or hyperfine coupling).</p>
+<div class="math-display">$$e^{-i\hat{H}t}\,|S\rangle
+= \frac{1}{\sqrt{2}}\bigl(
+  e^{-i\omega t/2}|\!\uparrow\downarrow\rangle
+- e^{+i\omega t/2}|\!\downarrow\uparrow\rangle\bigr)$$</div>
+<p>The singlet probability at time <span class="math-inline">$t$</span> is:</p>
+<div class="math-display">$$P_S(t) = |\langle S|e^{-i\hat{H}t}|S\rangle|^2
+= \cos^2\!\left(\frac{\omega t}{2}\right)$$</div>
+<p>The system oscillates between <span class="math-inline">$|S\rangle$</span> and <span class="math-inline">$|T_0\rangle$</span> at frequency <span class="math-inline">$\omega/2$</span>. Adding a Zeeman term on radical 2 (<span class="math-inline">$\hat{H} = \omega_1\hat{S}_{1z} + \omega_2\hat{S}_{2z}$</span>) gives oscillations at frequency <span class="math-inline">$(\omega_1 - \omega_2)/2$</span> — the <strong>difference</strong> in Larmor frequencies.</p>
+<blockquote><p><strong>Key physical insight:</strong> If both radicals experience identical fields, <span class="math-inline">$\omega_1 = \omega_2$</span>, there is no S–T mixing from Zeeman terms alone. It is the <em>difference</em> in local fields — provided by the hyperfine interaction — that drives mixing.</p></blockquote>
+<hr>
+<h2 id="25-the-three-party-system-adding-nuclear-spin">2.5 The Three-Party System: Adding Nuclear Spin</h2>
+<p>In the QRPNS model, radical 1 carries a <span class="math-inline">$^{14}$</span>N nuclear spin (<span class="math-inline">$I=1$</span>), giving a three-party Hilbert space:</p>
+<div class="math-display">$$\mathcal{H} = \mathcal{H}_{e_1}\otimes\mathcal{H}_{n_1}\otimes\mathcal{H}_{e_2},
+\qquad \dim = 2\times3\times2 = 12$$</div>
+<p>The singlet projector now sums over all nuclear spin states:</p>
+<div class="math-display">$$\hat{P}_S = \sum_{m=-1}^{+1} |S, m\rangle\langle S, m|$$</div>
+<p>where <span class="math-inline">$|S,m\rangle = |S\rangle_{e_1 e_2}\otimes|m\rangle_{n_1}$</span>.</p>
+<p>This is a <strong>rank-3 projector</strong> with <span class="math-inline">$\text{Tr}[\hat{P}_S] = 3$</span>.</p>
+<h3 id="initial-density-matrix">Initial density matrix</h3>
+<p>The radical pair is born in the <strong>singlet electronic state</strong> by photoinduced electron transfer. The nuclear spin is at thermal equilibrium — an equal mixture of all <span class="math-inline">$m_I$</span> states:</p>
+<div class="math-display">$$\hat{\rho}_0 = |S\rangle\langle S|_{e}\otimes\frac{\hat{I}_3}{3}
+= \frac{\hat{P}_S}{3}$$</div>
+<p>Verify: <span class="math-inline">$\text{Tr}[\hat{\rho}_0] = \text{Tr}[\hat{P}_S]/3 = 3/3 = 1$</span> ✓</p>
+<hr>
+<h2 id="26-worked-example-2-spin-st-oscillation-spectrum">2.6 Worked Example: 2-Spin S–T Oscillation Spectrum</h2>
+<p>For the two-electron spin system with Hamiltonian <span class="math-inline">$\hat{H}/\hbar = \omega_a\hat{S}_{1z} + \omega_b\hat{S}_{2z}$</span>:</p>
+<p>The four eigenenergies are:</p>
+<div class="math-display">$$E_1 = (\omega_a+\omega_b)/2, \quad E_2 = (\omega_a-\omega_b)/2,
+\quad E_3 = (-\omega_a+\omega_b)/2, \quad E_4 = -(\omega_a+\omega_b)/2$$</div>
+<p>The singlet yield (with decay rate <span class="math-inline">$k$</span>) via the Laplace method is:</p>
+<div class="math-display">$$\Phi_S = \frac{1}{2} + \frac{1}{2}\cdot\frac{k^2}{k^2+(\omega_a-\omega_b)^2}$$</div>
+<p>At <span class="math-inline">$\omega_a = \omega_b$</span>: <span class="math-inline">$\Phi_S = 1$</span> (no mixing, pure singlet product). At <span class="math-inline">$|\omega_a - \omega_b| \gg k$</span>: <span class="math-inline">$\Phi_S \to 1/2$</span> (full mixing).</p>
+<p>This is the <strong>high-field limit</strong> of the radical pair effect — Earth's field is in the intermediate regime.</p>
+<hr>
+<h2 id="summary">Summary</h2>
+<table>
+<thead><tr><th>Concept</th><th>Key result</th></tr></thead>
+<tbody><tr><td>Two-spin Hilbert space</td><td><span class="math-inline">$\mathcal{H} = 4$</span>-D, basis <span class="math-inline">$\{\ket{\uparrow\uparrow}, \ket{\uparrow\downarrow}, \ket{\downarrow\uparrow}, \ket{\downarrow\downarrow}\}$</span></td></tr>
+<tr><td>Singlet state</td><td><span class="math-inline">$\ket{S} = (\ket{\uparrow\downarrow}-\ket{\downarrow\uparrow})/\sqrt{2}$</span>, <span class="math-inline">$J=0$</span>, entangled</td></tr>
+<tr><td>Rotationally invariant</td><td><span class="math-inline">$\ket{S}$</span> is unchanged by simultaneous rotation of both spins</td></tr>
+<tr><td>Singlet projector</td><td><span class="math-inline">$\hat{P}_S = \frac{1}{4}\hat{I} - \hat{\mathbf{S}}_1\cdot\hat{\mathbf{S}}_2$</span></td></tr>
+<tr><td>S–T mixing</td><td>Driven by <em>differences</em> in local spin environment</td></tr>
+<tr><td>Initial state for RPM</td><td><span class="math-inline">$\hat{\rho}_0 = \hat{P}_S/3$</span> (singlet e-state, mixed nuclear)</td></tr></tbody>
+</table>
+<hr>
+<h2 id="check-your-understanding">✅ Check Your Understanding</h2>
+<ol><li>Compute <span class="math-inline">$\hat{\mathbf{S}}_1\cdot\hat{\mathbf{S}}_2 =
+   \hat{S}_{1x}\hat{S}_{2x}+\hat{S}_{1y}\hat{S}_{2y}+\hat{S}_{1z}\hat{S}_{2z}$</span> as a <span class="math-inline">$4\times4$</span> matrix. Verify that its eigenvalues are <span class="math-inline">$-3\hbar^2/4$</span> (singlet) and <span class="math-inline">$+\hbar^2/4$</span> (triplet, 3-fold degenerate).</li></ol>
+<ol><li>Show that the singlet state <span class="math-inline">$|S\rangle$</span> is an eigenstate of the total <span class="math-inline">$z$</span>-angular momentum operator <span class="math-inline">$\hat{J}_z = \hat{S}_{1z}+\hat{S}_{2z}$</span> with eigenvalue zero. Is <span class="math-inline">$|T_0\rangle$</span> also an eigenstate of <span class="math-inline">$\hat{J}_z$</span>? What is the difference between <span class="math-inline">$|S\rangle$</span> and <span class="math-inline">$|T_0\rangle$</span>?</li></ol>
+<ol><li>A radical pair is in the initial state <span class="math-inline">$\hat{\rho}_0 = \hat{P}_S/3$</span>. Compute <span class="math-inline">$\text{Tr}[\hat{P}_S\,\hat{\rho}_0]$</span>, the initial singlet probability. Is your answer physically expected?</li></ol>
+<ol><li><em>(Challenge)</em> In the two-spin model with <span class="math-inline">$\hat{H}/\hbar = \omega\hat{S}_{1z}$</span> (radical 1 only), show analytically that <span class="math-inline">$P_S(t) = \cos^2(\omega t/2)$</span> starting from <span class="math-inline">$|S\rangle$</span>.</li></ol>
+<hr>
+<p><em>Previous: <a href="step_01.html">Step 1</a> | Next: <a href="step_03.html">Step 3 — Hyperfine Interaction</a></em></p>
+      </article>
+      <nav class="step-nav">
+<a class="nav-prev" href="step_01.html">&larr; 1. Quantum Spin</a>
+<a class="nav-next" href="step_03.html">3. Hyperfine Interaction &rarr;</a>
+      </nav>
+    </main>
+
+  </div>
+</body>
+</html>

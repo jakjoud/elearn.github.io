@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Step 7 — Quantum Fisher Information: The Limits of Quantum Sensing</title>
+  <link rel="stylesheet" href="style.css">
+  <script>
+  window.MathJax = {
+    tex: {
+      inlineMath: [['$', '$']],
+      displayMath: [['$$', '$$']],
+      processEscapes: true,
+      macros: {
+        ket:    ['{\\left|#1\\right\\rangle}', 1],
+        bra:    ['{\\left\\langle#1\\right|}', 1],
+        braket: ['{\\left\\langle#1\\middle|#2\\right\\rangle}', 2],
+        ketbra: ['{\\left|#1\\right\\rangle\\!\\left\\langle#2\\right|}', 2],
+      }
+    },
+    options: {
+      skipHtmlTags: ['script','noscript','style','textarea','pre']
+    }
+  };
+  </script>
+  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+</head>
+<body>
+  <div class="layout">
+
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <span class="sidebar-atom">&#x269B;</span>
+        <div class="sidebar-title">QRPNS<br>Learning Programme</div>
+      </div>
+      <nav>
+        <ul>
+          <li><a href="index.html">Course Overview</a></li>
+          <li><a href="step_01.html">1. Quantum Spin</a></li>
+          <li><a href="step_02.html">2. Two-Spin Systems</a></li>
+          <li><a href="step_03.html">3. Hyperfine Interaction</a></li>
+          <li><a href="step_04.html">4. Radical Pair Mechanism</a></li>
+          <li><a href="step_05.html">5. Avian Compass</a></li>
+          <li><a href="step_06.html">6. NV-Centre Magnetometry</a></li>
+          <li><a href="step_07.html" class="active">7. Quantum Fisher Info</a></li>
+          <li><a href="step_08.html">8. Earth Field Nav</a></li>
+          <li><a href="step_09.html">9. Sensor Fusion & Kalman</a></li>
+          <li><a href="step_10.html">10. QRPNS Mastery</a></li>
+        </ul>
+      </nav>
+    </aside>
+
+    <main class="main">
+      <article class="content">
+<h1 id="step-7-quantum-fisher-information-the-limits-of-quantum-sensing">Step 7 — Quantum Fisher Information: The Limits of Quantum Sensing</h1>
+<blockquote><p><strong>Prerequisites:</strong> Steps 1–2 (density matrix, expectation values), basic probability and statistics (variance, likelihood).</p>
+<p><strong>Goal:</strong> Understand the quantum Cramér–Rao bound, derive the Fisher information for radical pair and NV sensing, and interpret the simulation results in <code class="inline">simulations/radical_pair_dynamics.py</code> (Fig. 4).</p></blockquote>
+<hr>
+<h2 id="71-classical-estimation-theory-a-brief-review">7.1 Classical Estimation Theory — A Brief Review</h2>
+<h3 id="the-estimation-problem">The estimation problem</h3>
+<p>You want to estimate a parameter <span class="math-inline">$\theta$</span> (e.g., magnetic field <span class="math-inline">$B$</span>). You perform <span class="math-inline">$n$</span> independent measurements <span class="math-inline">$\{x_1, \ldots, x_n\}$</span>, each drawn from probability distribution <span class="math-inline">$p(x|\theta)$</span>. An <strong>estimator</strong> <span class="math-inline">$\hat{\theta}(x_1,\ldots,x_n)$</span> is any function of the data that approximates <span class="math-inline">$\theta$</span>.</p>
+<h3 id="fisher-information">Fisher Information</h3>
+<p>The <strong>classical Fisher information</strong> quantifies how much information a single measurement carries about <span class="math-inline">$\theta$</span>:</p>
+<div class="math-display">$$\mathcal{I}_F(\theta) = \mathbb{E}\!\left[\left(\frac{\partial}{\partial\theta}
+\ln p(x|\theta)\right)^2\right]
+= -\mathbb{E}\!\left[\frac{\partial^2}{\partial\theta^2}\ln p(x|\theta)\right]$$</div>
+<h3 id="cramérrao-bound-crb">Cramér–Rao Bound (CRB)</h3>
+<p>For any <strong>unbiased</strong> estimator <span class="math-inline">$\hat{\theta}$</span>:</p>
+<div class="math-display">$$\text{Var}(\hat{\theta}) \geq \frac{1}{n\,\mathcal{I}_F(\theta)}$$</div>
+<p>This is the <strong>fundamental limit</strong> on estimation precision regardless of how you process the data. More Fisher information → smaller variance.</p>
+<h3 id="example-gaussian-measurement">Example: Gaussian measurement</h3>
+<p>If <span class="math-inline">$x \sim \mathcal{N}(\mu(\theta), \sigma^2)$</span> with <span class="math-inline">$\sigma$</span> independent of <span class="math-inline">$\theta$</span>:</p>
+<div class="math-display">$$\mathcal{I}_F = \frac{1}{\sigma^2}\left(\frac{d\mu}{d\theta}\right)^2$$</div>
+<p>The CRB gives <span class="math-inline">$\text{Var}(\hat{\theta}) \geq \sigma^2/(d\mu/d\theta)^2$</span> — large slope and small noise give high precision.</p>
+<hr>
+<h2 id="72-fisher-information-for-binomial-measurement">7.2 Fisher Information for Binomial Measurement</h2>
+<p>The singlet yield <span class="math-inline">$\Phi_S$</span> is measured by counting: each radical pair gives a singlet product (probability <span class="math-inline">$\Phi_S$</span>) or a triplet product (probability <span class="math-inline">$1-\Phi_S$</span>). After <span class="math-inline">$N$</span> trials, the sample fraction <span class="math-inline">$\hat{\Phi}_S = n_S/N$</span> satisfies <span class="math-inline">$\text{Var}(\hat{\Phi}_S) = \Phi_S(1-\Phi_S)/N$</span>.</p>
+<p>For estimating <span class="math-inline">$\theta$</span> (e.g., field direction) from <span class="math-inline">$\Phi_S(\theta)$</span>, the Fisher information is:</p>
+<div class="math-display">$$\mathcal{I}_F(\theta) = \frac{N}{\ \Phi_S(1-\Phi_S)\ }
+\left(\frac{d\Phi_S}{d\theta}\right)^2$$</div>
+<p>The CRB gives:</p>
+<div class="math-display">$$\delta\theta \geq \frac{1}{\sqrt{\mathcal{I}_F}}
+= \frac{\sqrt{\Phi_S(1-\Phi_S)}}{\sqrt{N}\,|d\Phi_S/d\theta|}$$</div>
+<p>This is the <strong>classical</strong> Fisher information for the radical pair compass.</p>
+<hr>
+<h2 id="73-quantum-fisher-information">7.3 Quantum Fisher Information</h2>
+<p>In quantum mechanics, the measurement basis can be optimised. The <strong>quantum Fisher information</strong> <span class="math-inline">$\mathcal{I}_Q$</span> gives the Fisher information achievable with the <em>optimal</em> measurement:</p>
+<div class="math-display">$$\mathcal{I}_Q(\theta) = \max_{\{\hat{E}_x\}} \mathcal{I}_F(\theta)$$</div>
+<p>where the maximum is over all positive-operator-valued measures (POVMs).</p>
+<h3 id="for-pure-states">For pure states</h3>
+<p>If <span class="math-inline">$|\psi(\theta)\rangle$</span> depends on <span class="math-inline">$\theta$</span> through a Hermitian generator <span class="math-inline">$\hat{H}$</span>:</p>
+<div class="math-display">$$|\psi(\theta)\rangle = e^{-i\hat{H}\theta}|\psi_0\rangle$$</div>
+<p>then:</p>
+<div class="math-display">$$\mathcal{I}_Q = 4\left[\langle\hat{H}^2\rangle - \langle\hat{H}\rangle^2\right]
+= 4\,\text{Var}(\hat{H})$$</div>
+<p>This is simply <strong>four times the variance of the generator</strong> in the initial state.</p>
+<h3 id="the-quantum-cramérrao-bound-qcrb">The quantum Cramér–Rao bound (QCRB)</h3>
+<div class="math-display">$$\text{Var}(\hat{\theta}) \geq \frac{1}{N\,\mathcal{I}_Q(\theta)}$$</div>
+<hr>
+<h2 id="74-standard-quantum-limit-vs-heisenberg-limit">7.4 Standard Quantum Limit vs. Heisenberg Limit</h2>
+<p>For <span class="math-inline">$N$</span> <strong>independent</strong> (separable) quantum probes, Fisher information is additive:</p>
+<div class="math-display">$$\mathcal{I}_Q^{(N)} = N\,\mathcal{I}_Q^{(1)} \implies
+\delta\theta_{SQL} \geq \frac{1}{\sqrt{N}\,\delta_Q^{(1)}}$$</div>
+<p>This is the <strong>Standard Quantum Limit (SQL)</strong> or shot-noise limit.</p>
+<p>For <span class="math-inline">$N$</span> <strong>entangled</strong> probes, one can achieve:</p>
+<div class="math-display">$$\delta\theta_{HL} \geq \frac{1}{N\,\delta_Q^{(1)}}$$</div>
+<p>This is the <strong>Heisenberg limit</strong> — <span class="math-inline">$\sqrt{N}$</span> better than SQL.</p>
+<table>
+<thead><tr><th>Strategy</th><th><span class="math-inline">$\delta\theta$</span> scaling</th><th>Technology</th></tr></thead>
+<tbody><tr><td>Classical</td><td><span class="math-inline">$\sim 1/\sqrt{N}$</span></td><td>All classical sensors</td></tr>
+<tr><td>SQL (separable quantum)</td><td><span class="math-inline">$1/\sqrt{N}$</span></td><td>NV ensembles, radical pairs</td></tr>
+<tr><td>Heisenberg limit</td><td><span class="math-inline">$1/N$</span></td><td>Entangled state sensors (NOON states)</td></tr></tbody>
+</table>
+<p>For QRPNS with <span class="math-inline">$N = 10^{12}$</span>, even the SQL gives extraordinary precision.</p>
+<hr>
+<h2 id="75-fisher-information-for-the-nv-centre">7.5 Fisher Information for the NV Centre</h2>
+<p>The NV magnetometer measures <span class="math-inline">$B_z$</span> via the ODMR frequency shift. For the binary spin-echo measurement (spin up/down), <span class="math-inline">$p(0|\omega_L) =
+\frac{1}{2}[1 + C\cos(\omega_L\tau)]$</span> (Ramsey/echo fringe).</p>
+<p>The Fisher information per echo sequence is:</p>
+<div class="math-display">$$\mathcal{I}_F(B_z) = \frac{(C\gamma_e T_2)^2}{1 - (C\cos(\omega_L T_2))^2}$$</div>
+<p>At the optimal working point (<span class="math-inline">$\omega_L T_2 = \pi/2$</span>):</p>
+<div class="math-display">$$\mathcal{I}_F^{opt} = (C\gamma_e T_2)^2$$</div>
+<p>The CRB gives:</p>
+<div class="math-display">$$\delta B_z \geq \frac{1}{\sqrt{N_{seq}\,\mathcal{I}_F^{opt}}}
+= \frac{1}{C\gamma_e\sqrt{N_{seq}}\,T_2}$$</div>
+<p>where <span class="math-inline">$N_{seq} = t_{meas}/T_2$</span> is the number of echo sequences in total measurement time <span class="math-inline">$t_{meas}$</span>:</p>
+<div class="math-display">$$\delta B_z \geq \frac{1}{C\gamma_e T_2\sqrt{t_{meas}/T_2}}
+= \frac{1}{C\gamma_e\sqrt{T_2\,t_{meas}}}$$</div>
+<p>Per sensor: multiply by <span class="math-inline">$1/\sqrt{N_{NV}}$</span> for ensemble. This is the sensitivity formula in <code class="inline">src/magnetometry/nv_sensor.py</code>.</p>
+<hr>
+<h2 id="76-fisher-information-for-the-radical-pair-compass">7.6 Fisher Information for the Radical Pair Compass</h2>
+<p>For field magnitude estimation from <span class="math-inline">$\Phi_S(B)$</span>:</p>
+<div class="math-display">$$\mathcal{I}_F(B) = \frac{(d\Phi_S/dB)^2}{\Phi_S(1-\Phi_S)}$$</div>
+<p>The code in <code class="inline">src/radical_pair/singlet_yield.py</code>:</p>
+<pre><code class="language-python">def quantum_fisher_information(B0, theta_deg, phi_deg, k_S, k_T, ...):
+    Phi_p = compass_response([B0 + dB], ...)
+    Phi_m = compass_response([B0 - dB], ...)
+    Phi_0 = compass_response([B0], ...)
+    dPhi_dB = (Phi_p - Phi_m) / (2 * dB)
+    return dPhi_dB**2 / (Phi_0 * (1 - Phi_0))
+</code></pre>
+<p>From the simulation (Fig. 4), <span class="math-inline">$\mathcal{I}_F \sim 10^{13}$</span> T<span class="math-inline">$^{-2}$</span> at Earth's field. For <span class="math-inline">$N = 10^{12}$</span> molecules:</p>
+<div class="math-display">$$\delta B \geq \frac{1}{\sqrt{N\,\mathcal{I}_F}}
+= \frac{1}{\sqrt{10^{12}\times10^{13}}} \approx 10^{-13}\,\text{T} = 0.1\,\text{pT}$$</div>
+<p>The radical pair ensemble could in principle detect sub-pT fields — far beyond the NV module. The practical limit is not the quantum mechanics but the <strong>optical readout noise</strong> and <strong>molecular decoherence</strong>.</p>
+<hr>
+<h2 id="77-comparing-sensors-via-fisher-information">7.7 Comparing Sensors via Fisher Information</h2>
+<p>This framework allows rigorous comparison of all sensor technologies:</p>
+<table>
+<thead><tr><th>Sensor</th><th><span class="math-inline">$\mathcal{I}_F$</span> per molecule/probe</th><th>Practical limit</th><th>Actual <span class="math-inline">$\delta B$</span></th></tr></thead>
+<tbody><tr><td>Radical pair (ideal)</td><td><span class="math-inline">$\sim10^{13}$</span> T<span class="math-inline">$^{-2}$</span></td><td>Readout noise, decoherence</td><td>~1 nT/√Hz</td></tr>
+<tr><td>NV centre (ideal)</td><td><span class="math-inline">$\sim10^{14}$</span> T<span class="math-inline">$^{-2}$</span> at optimal bias</td><td><span class="math-inline">$T_2$</span> decoherence</td><td>~1 pT/√Hz (bulk)</td></tr>
+<tr><td>NV microdiamond</td><td><span class="math-inline">$\sim10^{11}$</span> T<span class="math-inline">$^{-2}$</span></td><td>Short <span class="math-inline">$T_2$</span>, partial orientation</td><td>~3 nT/√Hz</td></tr>
+<tr><td>MEMS magnetometer</td><td>Classical</td><td>Johnson noise, flicker noise</td><td>~100 nT/√Hz</td></tr></tbody>
+</table>
+<hr>
+<h2 id="78-the-informationcost-tradeoff">7.8 The Information–Cost Tradeoff</h2>
+<p>The quantum advantage of NV and radical pair sensing comes at a cost:</p>
+<div class="math-display">$$\text{(quantum advantage)} \propto \frac{1}{\text{(system complexity)}}$$</div>
+<p>The QRPNS war room (see <code class="inline">war_room/discussion.md</code>) concluded that the <strong>economically optimal</strong> operating point is:</p>
+<ul><li>Use radical pair for direction (cheap, <span class="math-inline">$\sim\$</span>80<span class="math-inline">$ module)
+- Use NV microdiamond for magnitude ($</span>\sim\<span class="math-inline">$80$</span> module)</li><li>Skip cold atoms (100× better physics, 1000× higher cost)</li></ul>
+<p>Fisher information provides the quantitative basis for this decision.</p>
+<hr>
+<h2 id="summary">Summary</h2>
+<table>
+<thead><tr><th>Concept</th><th>Key formula</th></tr></thead>
+<tbody><tr><td>Classical Fisher info</td><td><span class="math-inline">$\mathcal{I}_F = \mathbb{E}[(\partial_\theta\ln p)^2]$</span></td></tr>
+<tr><td>Cramér–Rao bound</td><td><span class="math-inline">$\text{Var}(\hat{\theta}) \geq 1/(n\mathcal{I}_F)$</span></td></tr>
+<tr><td>Quantum Fisher info</td><td><span class="math-inline">$\mathcal{I}_Q = 4\,\text{Var}(\hat{H})$</span> for pure states</td></tr>
+<tr><td>SQL</td><td><span class="math-inline">$\delta\theta \sim 1/\sqrt{N}$</span> (separable probes)</td></tr>
+<tr><td>Heisenberg limit</td><td><span class="math-inline">$\delta\theta \sim 1/N$</span> (entangled probes)</td></tr>
+<tr><td>RP compass</td><td><span class="math-inline">$\mathcal{I}_F = (d\Phi_S/dB)^2/[\Phi_S(1-\Phi_S)]$</span></td></tr>
+<tr><td>NV sensitivity</td><td><span class="math-inline">$\delta B = 1/(C\gamma_e\sqrt{N_{NV}T_2 t})$</span></td></tr></tbody>
+</table>
+<hr>
+<h2 id="check-your-understanding">✅ Check Your Understanding</h2>
+<ol><li>For the binomial radical pair measurement with <span class="math-inline">$N = 10^{12}$</span> molecules and <span class="math-inline">$\Phi_S = 0.35 \pm 0.02$</span> (uncertainty from Fisher bound): calculate the minimum detectable change in <span class="math-inline">$\Phi_S$</span>. If <span class="math-inline">$d\Phi_S/d\theta = 0.003\,\text{rad}^{-1}$</span> at <span class="math-inline">$\theta = 45°$</span>, what is the angular resolution?</li></ol>
+<ol><li>A Heisenberg-limited sensor with <span class="math-inline">$N = 100$</span> entangled probes achieves the same precision as an SQL sensor with how many probes? For <span class="math-inline">$N = 10^{12}$</span> (radical pairs), would entanglement be helpful at all? (Compute both limits and compare.)</li></ol>
+<ol><li>Show that the Fisher information formula <span class="math-inline">$\mathcal{I}_Q = 4\,\text{Var}(\hat{H})$</span> gives units of <span class="math-inline">$[\text{rad}^{-2}]$</span> when <span class="math-inline">$\theta$</span> is in radians. How does this relate to the CRB <span class="math-inline">$\delta\theta \geq 1/\sqrt{N\mathcal{I}_Q}$</span>?</li></ol>
+<ol><li><em>(Engineering design)</em> The QRPNS uses the radical pair module for direction sensing and the NV module for magnitude sensing. A reviewer suggests merging both functions into the NV module alone. Using Fisher information arguments, evaluate whether this is a good design choice.</li></ol>
+<hr>
+<p><em>Previous: <a href="step_06.html">Step 6</a> | Next: <a href="step_08.html">Step 8 — Earth's Magnetic Field and Navigation</a></em></p>
+      </article>
+      <nav class="step-nav">
+<a class="nav-prev" href="step_06.html">&larr; 6. NV-Centre Magnetometry</a>
+<a class="nav-next" href="step_08.html">8. Earth Field Nav &rarr;</a>
+      </nav>
+    </main>
+
+  </div>
+</body>
+</html>

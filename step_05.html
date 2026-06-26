@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Step 5 — The Avian Compass: Biology Meets Quantum Physics</title>
+  <link rel="stylesheet" href="style.css">
+  <script>
+  window.MathJax = {
+    tex: {
+      inlineMath: [['$', '$']],
+      displayMath: [['$$', '$$']],
+      processEscapes: true,
+      macros: {
+        ket:    ['{\\left|#1\\right\\rangle}', 1],
+        bra:    ['{\\left\\langle#1\\right|}', 1],
+        braket: ['{\\left\\langle#1\\middle|#2\\right\\rangle}', 2],
+        ketbra: ['{\\left|#1\\right\\rangle\\!\\left\\langle#2\\right|}', 2],
+      }
+    },
+    options: {
+      skipHtmlTags: ['script','noscript','style','textarea','pre']
+    }
+  };
+  </script>
+  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+</head>
+<body>
+  <div class="layout">
+
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <span class="sidebar-atom">&#x269B;</span>
+        <div class="sidebar-title">QRPNS<br>Learning Programme</div>
+      </div>
+      <nav>
+        <ul>
+          <li><a href="index.html">Course Overview</a></li>
+          <li><a href="step_01.html">1. Quantum Spin</a></li>
+          <li><a href="step_02.html">2. Two-Spin Systems</a></li>
+          <li><a href="step_03.html">3. Hyperfine Interaction</a></li>
+          <li><a href="step_04.html">4. Radical Pair Mechanism</a></li>
+          <li><a href="step_05.html" class="active">5. Avian Compass</a></li>
+          <li><a href="step_06.html">6. NV-Centre Magnetometry</a></li>
+          <li><a href="step_07.html">7. Quantum Fisher Info</a></li>
+          <li><a href="step_08.html">8. Earth Field Nav</a></li>
+          <li><a href="step_09.html">9. Sensor Fusion & Kalman</a></li>
+          <li><a href="step_10.html">10. QRPNS Mastery</a></li>
+        </ul>
+      </nav>
+    </aside>
+
+    <main class="main">
+      <article class="content">
+<h1 id="step-5-the-avian-compass-biology-meets-quantum-physics">Step 5 — The Avian Compass: Biology Meets Quantum Physics</h1>
+<blockquote><p><strong>Prerequisites:</strong> Steps 1–4 (spin dynamics, singlet/triplet states, hyperfine coupling, singlet yield).</p>
+<p><strong>Goal:</strong> Understand how birds implement the radical pair compass in vivo, review key experimental evidence, and translate biological constraints into engineering requirements for QRPNS.</p></blockquote>
+<hr>
+<h2 id="51-cryptochrome-the-biological-quantum-sensor">5.1 Cryptochrome — The Biological Quantum Sensor</h2>
+<p>Cryptochromes are flavoproteins found across all kingdoms of life. In migratory birds, <strong>cryptochrome-4 (CRY4)</strong> — expressed in the retinal ganglion cells — is the leading candidate for the magnetic compass receptor.</p>
+<h3 id="molecular-architecture">Molecular architecture</h3>
+<table>
+<thead><tr><th>Component</th><th>Role</th><th>Location</th></tr></thead>
+<tbody><tr><td><strong>FAD</strong> (flavin adenine dinucleotide)</td><td>Primary chromophore and electron acceptor</td><td>In the protein binding pocket</td></tr>
+<tr><td><strong>Trp tetrad</strong> (Trp369–Trp349–Trp318–Trp369<span class="math-inline">$'$</span>)</td><td>Sequential electron donor chain</td><td>Across the protein</td></tr>
+<tr><td><strong>β-barrel scaffold</strong></td><td>Controls FAD orientation, reduces decoherence</td><td>Surrounding the FAD</td></tr>
+<tr><td><strong>Photolyase homology region</strong></td><td>Structural framework</td><td>Conserved from photolyase</td></tr></tbody>
+</table>
+<h3 id="photocycle">Photocycle</h3>
+<pre><code>CRY4 (dark)          + hν (450 nm)
+    │
+    ▼
+¹FAD* (singlet excited state, 0–100 fs)
+    │  electron transfer from Trp369
+    ▼
+[FAD•⁻ ‖ Trp369•⁺]  (singlet radical pair, τ_coherence ~ μs)
+    │  spin mixing under H_HF + H_Zeeman
+    ▼
+[FAD•⁻ ‖ Trp369•⁺]  (S/T mixture, field-direction-dependent)
+    │                          │
+    ▼ singlet path              ▼ triplet path
+back electron transfer      long-lived triplet state
+(dark state restored)       (signalling state ?)
+</code></pre>
+<h3 id="why-the-protein-environment-matters">Why the protein environment matters</h3>
+<p>The β-barrel pocket:</p>
+<ol><li><strong>Fixes FAD orientation</strong> relative to the retina (and thus the body axis)</li><li><strong>Slows decoherence</strong>: the protein dielectric shields the radical pair from external spin noise, extending <span class="math-inline">$T_1$</span> to <span class="math-inline">$\sim$</span>1–10 μs</li><li><strong>Controls hyperfine coupling</strong> via the rigid binding geometry</li></ol>
+<p>This is what Step 4 identified as the "cage encapsulation" strategy — the bird's protein is the original molecular cage.</p>
+<hr>
+<h2 id="52-the-inclination-compass">5.2 The Inclination Compass</h2>
+<p>A critical property of the avian magnetic sense is that it is an <strong>inclination compass</strong>, not a polarity compass:</p>
+<table>
+<thead><tr><th>Compass type</th><th>What it detects</th><th>Can distinguish N from S?</th></tr></thead>
+<tbody><tr><td><strong>Polarity compass</strong> (classical magnetic needle)</td><td>Direction of <span class="math-inline">$\mathbf{B}$</span> along the field line</td><td>Yes</td></tr>
+<tr><td><strong>Inclination compass</strong> (radical pair)</td><td>Angle <span class="math-inline">$\theta$</span> between <span class="math-inline">$\mathbf{B}$</span> and body axis</td><td>No — symmetric in <span class="math-inline">$\theta$</span> and <span class="math-inline">$180°-\theta$</span></td></tr></tbody>
+</table>
+<p><strong>Why?</strong> The singlet yield <span class="math-inline">$\Phi_S$</span> depends on <span class="math-inline">$\hat{\mathbf{S}}\cdot\mathsf{A}
+\cdot\hat{\mathbf{I}}$</span>, which involves <span class="math-inline">$B_z = B_0\cos\theta$</span> from the Zeeman term. The yield is an even function of the angle with the molecular axis:</p>
+<div class="math-display">$$\Phi_S(\theta) = \Phi_S(180°-\theta)$$</div>
+<p>This is because <span class="math-inline">$\cos(180°-\theta) = -\cos\theta$</span>, and the Hamiltonian depends on <span class="math-inline">$B_z^2$</span> (through second-order perturbation theory) rather than <span class="math-inline">$B_z$</span> directly.</p>
+<p><strong>Consequence for navigation:</strong> The inclination angle <span class="math-inline">$I$</span> of Earth's field varies from <span class="math-inline">$0°$</span> at the magnetic equator to <span class="math-inline">$\pm 90°$</span> at the poles, providing a hemisphere-wide latitudinal gradient. The bird can determine its magnetic latitude but cannot directly distinguish magnetic north from south. (It uses sunset polarisation patterns and star maps for absolute directional calibration during development.)</p>
+<hr>
+<h2 id="53-experimental-evidence-for-the-rpm">5.3 Experimental Evidence for the RPM</h2>
+<p>Three categories of experiments support the radical pair hypothesis:</p>
+<h3 id="531-magnetic-intensity-dependence">5.3.1 Magnetic intensity dependence</h3>
+<p>Birds can only orient in fields within ~1.5× of Earth's field (<span class="math-inline">$\sim 30$</span>–<span class="math-inline">$90\,\mu\text{T}$</span>). Outside this "intensity window", they become disoriented — consistent with RPM predictions that the compass works optimally at a specific field intensity.</p>
+<p>Classical iron-particle compasses would work at any field strength.</p>
+<h3 id="532-rf-disruption-the-ritz-2004-experiment">5.3.2 RF disruption — The Ritz (2004) Experiment</h3>
+<p><strong>The key experiment:</strong> Ritz et al. (2004, <em>Nature</em> 429:177) exposed European robins (<em>Erithacus rubecula</em>) to weak oscillating RF fields (1.4 MHz — the Larmor frequency at Earth's field) superimposed on the static field.</p>
+<p><strong>Result:</strong> The robins were completely disoriented at 15 nT RF amplitude (170× weaker than Earth's field).</p>
+<p><strong>Why RF disruption is a signature of RPM:</strong></p>
+<ul><li>A static resonant RF field drives spin flips between <span class="math-inline">$|↑\rangle$</span> and <span class="math-inline">$|↓\rangle$</span>, disrupting the coherent S–T mixing</li><li>Classical magnetic particles are unaffected by such weak oscillating fields</li><li>The resonance frequency (<span class="math-inline">$\nu = \gamma_e B_0 / 2\pi$</span>) matches the electron Zeeman splitting — characteristic of electron spin physics</li></ul>
+<p>This experiment is widely considered the strongest evidence for quantum coherence in avian magnetoreception.</p>
+<h3 id="533-cryptochrome-specific-evidence">5.3.3 Cryptochrome-specific evidence</h3>
+<ul><li>Birds with surgically ablated retinas lose magnetic compass orientation (supporting retinal, not beak-magnetite-based, sensing)</li><li>CRY4 expression is highest in retinal ganglion cells in migratory seasons</li><li>Purified avian CRY4 shows magnetic field effects on its photochemistry in vitro (Maeda et al. 2012)</li><li>Molecular dynamics simulations predict the correct FAD-Trp hyperfine tensors for compass function</li></ul>
+<hr>
+<h2 id="54-from-bird-to-device-engineering-translation">5.4 From Bird to Device: Engineering Translation</h2>
+<p>The bird's compass gives us a proof-of-concept and a set of constraints. The engineering challenge is to replicate this in a controlled, manufacturable device:</p>
+<table>
+<thead><tr><th>Biological feature</th><th>Challenge</th><th>QRPNS engineering solution</th></tr></thead>
+<tbody><tr><td>FAD in protein β-barrel</td><td>FAD photobleaches; protein denatures</td><td>BODIPY–C₆₀ in β-cyclodextrin cage</td></tr>
+<tr><td>Fixed FAD orientation</td><td>Precise molecular orientation required</td><td>LB film deposition on MEMS substrate</td></tr>
+<tr><td>~10<span class="math-inline">$^5$</span> molecules/photoreceptor</td><td>High SNR from ensemble averaging</td><td>10<span class="math-inline">$^{12}$</span> molecules/mm² film</td></tr>
+<tr><td>Single field direction measurement</td><td>Only gives inclination</td><td>6 oriented patches for full vector</td></tr>
+<tr><td>Brain processing of yield ratio</td><td>Unknown signal transduction</td><td>Photodetector + lock-in amplifier</td></tr>
+<tr><td>No polarity information</td><td>Only latitude</td><td>Full vector + WMM lookup → longitude too</td></tr></tbody>
+</table>
+<hr>
+<h2 id="55-why-the-device-outperforms-the-bird">5.5 Why the Device Outperforms the Bird</h2>
+<p>Despite being bioinspired, the QRPNS can far exceed natural performance:</p>
+<p><strong>1. Molecular engineering:</strong> BODIPY has a more anisotropic A-tensor than FAD, increasing <span class="math-inline">$\Delta\Phi_S$</span>. We can also use <span class="math-inline">$^{15}$</span>N isotope labelling to eliminate the <span class="math-inline">$I=1$</span> nitrogen and simplify the HF spectrum.</p>
+<p><strong>2. Ensemble size:</strong> A 1 mm² thin film at monolayer density has <span class="math-inline">$\sim10^{12}$</span> molecules — <span class="math-inline">$10^7\times$</span> more than a single retinal photoreceptor. Shot noise scales as <span class="math-inline">$1/\sqrt{N}$</span>, giving <span class="math-inline">$3000\times$</span> better SNR.</p>
+<p><strong>3. Full vector measurement:</strong> Six oriented patches reconstruct all three components of <span class="math-inline">$\mathbf{B}$</span>, enabling 3D positioning rather than just latitude sensing.</p>
+<p><strong>4. Map-based positioning:</strong> By comparing the measured full field vector against a pre-loaded magnetic map (WMM + EMAG2), the device estimates longitude and altitude as well as latitude — capabilities the bird lacks.</p>
+<p><strong>5. Controlled readout:</strong> Lock-in detection, pulsed excitation, and differential measurement eliminate systematic errors that the bird's neural processing must handle implicitly.</p>
+<hr>
+<h2 id="56-open-questions-in-avian-magnetoreception">5.6 Open Questions in Avian Magnetoreception</h2>
+<p>Understanding these unresolved issues helps defend the QRPNS design:</p>
+<table>
+<thead><tr><th>Question</th><th>Current status</th><th>QRPNS design implication</th></tr></thead>
+<tbody><tr><td>Which Trp in the chain?</td><td>Evidence for FAD–Trp369 pair</td><td>BODIPY–C₆₀ as synthetic analogue</td></tr>
+<tr><td>How is yield signal transduced?</td><td>Unknown (conformational change?)</td><td>Lock-in fluorescence sidesteps this</td></tr>
+<tr><td>Does decoherence matter?</td><td>Debated; T₂ ~ μs may be sufficient</td><td>Protein cage in QRPNS extends T₁</td></tr>
+<tr><td>Night-migratory species vs. others</td><td>CRY4 present in day-migrants too</td><td>Platform-independent solution</td></tr>
+<tr><td>Multiple magnetite-based backup?</td><td>Evidence for dual sensing</td><td>QRPNS uses independent NV module as backup</td></tr></tbody>
+</table>
+<hr>
+<h2 id="summary">Summary</h2>
+<table>
+<thead><tr><th>Concept</th><th>Key fact</th></tr></thead>
+<tbody><tr><td>CRY4</td><td>Candidate avian magnetoreceptor, retinal ganglion cells</td></tr>
+<tr><td>Inclination compass</td><td>Responds to <span class="math-inline">$\theta$</span>, not polarity; <span class="math-inline">$\Phi_S(\theta) = \Phi_S(180°-\theta)$</span></td></tr>
+<tr><td>RF disruption (Ritz 2004)</td><td>Definitive RPM fingerprint: disruption at <span class="math-inline">$\nu_L$</span></td></tr>
+<tr><td>Bird → device</td><td>Replace FAD/protein with BODIPY/β-CD; add 5 more orientations</td></tr>
+<tr><td>Performance gain</td><td><span class="math-inline">$10^7\times$</span> more molecules, engineered A-tensor, map-based 3D positioning</td></tr></tbody>
+</table>
+<hr>
+<h2 id="check-your-understanding">✅ Check Your Understanding</h2>
+<ol><li>Explain in one paragraph why the Ritz (2004) RF disruption experiment rules out a classical iron-particle compass but is consistent with RPM. What specific quantum property makes the RPM sensitive to RF?</li></ol>
+<ol><li>The inclination angle <span class="math-inline">$I$</span> of Earth's field at a given location satisfies <span class="math-inline">$\tan I = 2\tan\lambda_{mag}$</span>, where <span class="math-inline">$\lambda_{mag}$</span> is magnetic latitude. Calculate <span class="math-inline">$I$</span> at the magnetic equator (<span class="math-inline">$\lambda_{mag}=0°$</span>) and at <span class="math-inline">$\lambda_{mag}=45°$</span>N (approximately Paris). Look up the actual value for Paris and compare with your dipole-model estimate.</li></ol>
+<ol><li>A bird photoreceptor contains <span class="math-inline">$\sim10^5$</span> CRY4 molecules. With <span class="math-inline">$\Delta\Phi_S = 2\%$</span> and <span class="math-inline">$\Phi_S \approx 0.5$</span>, calculate the shot-noise-limited angular resolution <span class="math-inline">$\delta\theta$</span> of the bird. Repeat for the QRPNS device with <span class="math-inline">$10^{12}$</span> molecules and <span class="math-inline">$\Delta\Phi_S = 18.9\%$</span>.</li></ol>
+<ol><li><em>(Design question)</em> The bird has photoreceptors oriented in the retina. How does having <em>six</em> oriented sensor patches in QRPNS improve navigation compared to a single patch? What is the minimum number of patches needed to reconstruct the full 3D field direction?</li></ol>
+<hr>
+<p><em>Previous: <a href="step_04.html">Step 4</a> | Next: <a href="step_06.html">Step 6 — NV-Centre Magnetometry</a></em></p>
+      </article>
+      <nav class="step-nav">
+<a class="nav-prev" href="step_04.html">&larr; 4. Radical Pair Mechanism</a>
+<a class="nav-next" href="step_06.html">6. NV-Centre Magnetometry &rarr;</a>
+      </nav>
+    </main>
+
+  </div>
+</body>
+</html>
