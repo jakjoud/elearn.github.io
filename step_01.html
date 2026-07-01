@@ -111,6 +111,19 @@ $$</div>
 + \sin\frac{\theta}{2}\,e^{+i\omega_L t/2}|\!\downarrow\rangle$$</div>
 <p>The expectation value <span class="math-inline">$\langle\hat{\mathbf{S}}\rangle(t)$</span> precesses around <span class="math-inline">$\hat{z}$</span> at frequency <span class="math-inline">$\omega_L$</span> — quantum Larmor precession.</p>
 <p><strong>Bloch vector representation:</strong> Any spin-<span class="math-inline">$\tfrac{1}{2}$</span> state lives on the surface of the Bloch sphere. Pure states are on the surface (<span class="math-inline">$|\mathbf{n}| = 1$</span>); mixed states are inside (<span class="math-inline">$|\mathbf{n}| < 1$</span>).</p>
+<h3 id="explicit-larmor-precession-derivation">Explicit Larmor precession derivation</h3>
+<p>The expectation values follow directly from <span class="math-inline">$\langle \hat{O} \rangle = \mathrm{Tr}[\hat{O}\hat{\rho}(t)]$</span>:</p>
+<div class="math-display">$$\langle \hat{S}_x \rangle(t) = \frac{\hbar}{2}\sin\theta\cos(\omega_L t)$$</div>
+<div class="math-display">$$\langle \hat{S}_y \rangle(t) = \frac{\hbar}{2}\sin\theta\sin(\omega_L t)$$</div>
+<div class="math-display">$$\langle \hat{S}_z \rangle(t) = \frac{\hbar}{2}\cos\theta$$</div>
+<p>This is exactly classical Larmor precession of a magnetic moment — quantum mechanics reproduces the classical result for the expectation values (Ehrenfest's theorem). The magnitude <span class="math-inline">$|\langle\hat{\mathbf{S}}\rangle| = (\hbar/2)\sin\theta$</span> is conserved, while the direction rotates in the <span class="math-inline">$xy$</span>-plane at <span class="math-inline">$\omega_L$</span>.</p>
+<h3 id="rabi-oscillations-under-a-transverse-driving-field">Rabi oscillations under a transverse driving field</h3>
+<p>If we add a rotating transverse field <span class="math-inline">$\mathbf{B}_1 = B_1(\cos\omega t\,\hat{x}
++ \sin\omega t\,\hat{y})$</span>, the full Hamiltonian is:</p>
+<div class="math-display">$$\hat{H}/\hbar = \frac{\omega_L}{2}\sigma_z + \frac{\Omega_R}{2}\sigma_x'$$</div>
+<p>where <span class="math-inline">$\Omega_R = \gamma_e B_1$</span> is the <strong>Rabi frequency</strong> and <span class="math-inline">$\sigma_x'$</span> is defined in the rotating frame. On resonance (<span class="math-inline">$\omega = \omega_L$</span>):</p>
+<div class="math-display">$$P_{\uparrow\to\downarrow}(t) = \sin^2\!\left(\frac{\Omega_R t}{2}\right)$$</div>
+<p>These <strong>Rabi oscillations</strong> allow complete population inversion with a "<span class="math-inline">$\pi$</span>-pulse" of duration <span class="math-inline">$t_\pi = \pi/\Omega_R$</span>. This is the mechanism behind both NMR (radio frequency) and electron spin resonance (microwave) spectroscopy.</p>
 <hr>
 <h2 id="15-the-density-matrix-essential-for-open-quantum-systems">1.5 The Density Matrix — Essential for Open Quantum Systems</h2>
 <p>A pure state <span class="math-inline">$|\psi\rangle$</span> is described by a wavefunction. But in the radical pair system:</p>
@@ -150,11 +163,49 @@ $$</div>
 </table>
 <hr>
 <h2 id="check-your-understanding">✅ Check Your Understanding</h2>
-<ol><li>An electron is in field <span class="math-inline">$B_0 = 1\,\text{T}$</span>. Calculate <span class="math-inline">$\omega_L$</span> in GHz. At what microwave frequency would you drive transitions between the two Zeeman levels?</li></ol>
-<ol><li>Write down the density matrix for a spin-<span class="math-inline">$\tfrac{1}{2}$</span> in the state <span class="math-inline">$|\!\rightarrow\rangle = (|\!\uparrow\rangle + |\!\downarrow\rangle)/\sqrt{2}$</span>. Compute <span class="math-inline">$\text{Tr}[\hat{\rho}^2]$</span>. Is this a pure or mixed state?</li></ol>
-<ol><li>Write the density matrix for a 50/50 <em>classical</em> mixture of <span class="math-inline">$|\!\uparrow\rangle$</span> and <span class="math-inline">$|\!\downarrow\rangle$</span>. Why does this differ from <span class="math-inline">$|\!\rightarrow\rangle$</span> even though both have <span class="math-inline">$\langle\hat{S}_z\rangle = 0$</span>?</li></ol>
-<ol><li>At Earth's field <span class="math-inline">$B_0 = 50\,\mu\text{T}$</span>, calculate the thermal energy <span class="math-inline">$k_B T$</span> at room temperature and compare it to the Zeeman splitting <span class="math-inline">$\hbar\omega_L$</span>. What does this imply for the spin polarisation at thermal equilibrium?</li></ol>
-<blockquote><p><strong>Answer to Q4 hint:</strong> <span class="math-inline">$k_BT \approx 4\times10^{-21}$</span> J at 300 K; <span class="math-inline">$\hbar\omega_L \approx 9\times10^{-27}$</span> J. The ratio is <span class="math-inline">$\sim10^{-6}$</span> — thermal polarisation is negligible. This is why we need <em>optical pumping</em> (in NV centres) or <em>photochemical initialisation</em> (in radical pairs) to create a useful spin state.</p></blockquote>
+<p><strong>1.</strong> An electron is in field <span class="math-inline">$B_0 = 1\,\text{T}$</span>. Calculate <span class="math-inline">$\omega_L$</span> in    GHz. At what microwave frequency would you drive transitions between    the two Zeeman levels?</p>
+<p><strong>Solution:</strong></p>
+<div class="math-display">$$\omega_L = \gamma_e B_0 = 1.761\times10^{11}\,\text{rad\,s}^{-1}\text{T}^{-1}
+\times 1\,\text{T} = 1.761\times10^{11}\,\text{rad/s}$$</div>
+<p>Converting to GHz: <span class="math-inline">$\nu_L = \omega_L/(2\pi) = 1.761\times10^{11}/(2\pi) \approx 28.0\,\text{GHz}$</span>. This lies in the microwave K-band. To drive transitions between <span class="math-inline">$|\!\uparrow\rangle$</span> and <span class="math-inline">$|\!\downarrow\rangle$</span> you apply a microwave field at exactly <span class="math-inline">$\nu = 28\,\text{GHz}$</span> (resonance condition). This is the basis of <strong>Electron Paramagnetic Resonance (EPR)</strong> spectroscopy.</p>
+<hr>
+<p><strong>2.</strong> Write down the density matrix for a spin-<span class="math-inline">$\tfrac{1}{2}$</span> in the state    <span class="math-inline">$|\!\rightarrow\rangle = (|\!\uparrow\rangle + |\!\downarrow\rangle)/\sqrt{2}$</span>.    Compute <span class="math-inline">$\text{Tr}[\hat{\rho}^2]$</span>. Is this a pure or mixed state?</p>
+<p><strong>Solution:</strong> The density matrix for a pure state is <span class="math-inline">$\hat{\rho} = |\!\rightarrow\rangle\langle\rightarrow\!|$</span>:</p>
+<div class="math-display">$$\hat{\rho} = \frac{1}{\sqrt{2}}\begin{pmatrix}1\\1\end{pmatrix}
+\frac{1}{\sqrt{2}}\begin{pmatrix}1 & 1\end{pmatrix}
+= \frac{1}{2}\begin{pmatrix}1 & 1 \\ 1 & 1\end{pmatrix}$$</div>
+<p>Computing <span class="math-inline">$\hat{\rho}^2$</span>:</p>
+<div class="math-display">$$\hat{\rho}^2 = \frac{1}{4}\begin{pmatrix}1 & 1 \\ 1 & 1\end{pmatrix}
+\begin{pmatrix}1 & 1 \\ 1 & 1\end{pmatrix}
+= \frac{1}{4}\begin{pmatrix}2 & 2 \\ 2 & 2\end{pmatrix}
+= \frac{1}{2}\begin{pmatrix}1 & 1 \\ 1 & 1\end{pmatrix} = \hat{\rho}$$</div>
+<p>Therefore <span class="math-inline">$\text{Tr}[\hat{\rho}^2] = \text{Tr}[\hat{\rho}] = 1$</span>. This is a <strong>pure state</strong> — the condition <span class="math-inline">$\hat{\rho}^2 = \hat{\rho}$</span> (idempotency) holds exactly.</p>
+<hr>
+<p><strong>3.</strong> Write the density matrix for a 50/50 <em>classical</em> mixture of    <span class="math-inline">$|\!\uparrow\rangle$</span> and <span class="math-inline">$|\!\downarrow\rangle$</span>. Why does this differ    from <span class="math-inline">$|\!\rightarrow\rangle$</span> even though both have <span class="math-inline">$\langle\hat{S}_z\rangle = 0$</span>?</p>
+<p><strong>Solution:</strong> The classical mixture density matrix is:</p>
+<div class="math-display">$$\hat{\rho}_{mix} = \frac{1}{2}|\!\uparrow\rangle\langle\uparrow\!|
++ \frac{1}{2}|\!\downarrow\rangle\langle\downarrow\!|
+= \frac{1}{2}\begin{pmatrix}1 & 0 \\ 0 & 1\end{pmatrix} = \frac{\hat{I}}{2}$$</div>
+<p>Compare with <span class="math-inline">$|\!\rightarrow\rangle$</span>: the difference lies in the <strong>off-diagonal elements</strong> (quantum coherences). <span class="math-inline">$\hat{\rho}_{mix}$</span> has zero off-diagonal elements — no quantum coherence. <span class="math-inline">$\hat{\rho}_{|\rightarrow\rangle}$</span> has off-diagonal elements <span class="math-inline">$= 1/2$</span>.</p>
+<p>Physically: both states give <span class="math-inline">$\langle\hat{S}_z\rangle = 0$</span>. However, for the superposition:</p>
+<div class="math-display">$$\langle\hat{S}_x\rangle = \text{Tr}[\hat{S}_x\hat{\rho}] = \frac{\hbar}{2}
+\text{Tr}\begin{pmatrix}0 & 1 \\ 1 & 0\end{pmatrix}\frac{1}{2}\begin{pmatrix}1 & 1 \\ 1 & 1\end{pmatrix}
+= \frac{\hbar}{2}$$</div>
+<p>For the mixture: <span class="math-inline">$\langle\hat{S}_x\rangle = \text{Tr}[\hat{S}_x\hat{I}/2] = 0$</span>.</p>
+<p>The superposition has definite <span class="math-inline">$S_x$</span>; the mixture has no definite spin direction at all. <span class="math-inline">$\text{Tr}[\hat{\rho}_{mix}^2] = 1/2 < 1$</span> — confirming it is a <strong>mixed state</strong>.</p>
+<hr>
+<p><strong>4.</strong> At Earth's field <span class="math-inline">$B_0 = 50\,\mu\text{T}$</span>, calculate the thermal energy    <span class="math-inline">$k_B T$</span> at room temperature and compare it to the Zeeman splitting    <span class="math-inline">$\hbar\omega_L$</span>. What does this imply for the spin polarisation at    thermal equilibrium?</p>
+<p><strong>Solution:</strong></p>
+<div class="math-display">$$k_BT = 1.381\times10^{-23}\,\text{J/K} \times 300\,\text{K} = 4.14\times10^{-21}\,\text{J}$$</div>
+<div class="math-display">$$\hbar\omega_L = 1.055\times10^{-34}\,\text{J\,s} \times 1.761\times10^{11}\,\text{rad/s}
+\times 50\times10^{-6}\,\text{T} = 9.3\times10^{-28}\,\text{J}$$</div>
+<p>The ratio <span class="math-inline">$\hbar\omega_L / k_BT \approx 2.2\times10^{-7}$</span>.</p>
+<p>The thermal polarisation (Boltzmann) is:</p>
+<div class="math-display">$$P = \tanh\!\left(\frac{\hbar\omega_L}{2k_BT}\right) \approx \frac{\hbar\omega_L}{2k_BT}
+\approx 1.1\times10^{-7}$$</div>
+<p>This is essentially zero — at thermal equilibrium in Earth's field, the spin is completely unpolarised. This is why:</p>
+<ul><li>NV centres require <strong>optical pumping</strong> to initialise into <span class="math-inline">$|m_s=0\rangle$</span></li><li>Radical pairs require <strong>photochemical initialisation</strong> via electron transfer to create the well-defined singlet state <span class="math-inline">$|S\rangle$</span></li></ul>
+<p>Without non-equilibrium initialisation, there is no spin polarisation to exploit.</p>
 <hr>
 <p><em>Next: <a href="step_02.html">Step 2 — Two-Spin Systems and Quantum Entanglement</a></em></p>
       </article>

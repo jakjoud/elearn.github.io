@@ -79,12 +79,12 @@
 <p>The <strong>total spin</strong> is <span class="math-inline">$\hat{\mathbf{J}} = \hat{\mathbf{S}}_1 + \hat{\mathbf{S}}_2$</span>. From angular momentum addition rules, two spin-<span class="math-inline">$\tfrac{1}{2}$</span> particles combine to give:</p>
 <div class="math-display">$$\frac{1}{2}\otimes\frac{1}{2} = 1\oplus 0$$</div>
 <p>i.e., a triplet manifold (<span class="math-inline">$J=1$</span>, three states) and a singlet (<span class="math-inline">$J=0$</span>, one state).</p>
-<h3 id="triplet-states-prot28endprot">Triplet states (<span class="math-inline">$J = 1$</span>)</h3>
+<h3 id="triplet-states-prot39endprot">Triplet states (<span class="math-inline">$J = 1$</span>)</h3>
 <div class="math-display">$$|T_+\rangle = |\!\uparrow\uparrow\rangle, \qquad m_J = +1$$</div>
 <div class="math-display">$$|T_0\rangle = \frac{1}{\sqrt{2}}\bigl(|\!\uparrow\downarrow\rangle
 + |\!\downarrow\uparrow\rangle\bigr), \qquad m_J = 0$$</div>
 <div class="math-display">$$|T_-\rangle = |\!\downarrow\downarrow\rangle, \qquad m_J = -1$$</div>
-<h3 id="singlet-state-prot29endprot">Singlet state (<span class="math-inline">$J = 0$</span>)</h3>
+<h3 id="singlet-state-prot40endprot">Singlet state (<span class="math-inline">$J = 0$</span>)</h3>
 <div class="math-display">$$\boxed{|S\rangle = \frac{1}{\sqrt{2}}\bigl(|\!\uparrow\downarrow\rangle
 - |\!\downarrow\uparrow\rangle\bigr), \qquad m_J = 0}$$</div>
 <p>The minus sign is not a convention — it is fixed by the requirement <span class="math-inline">$\hat{J}^2|S\rangle = 0$</span> and <span class="math-inline">$\hat{J}_z|S\rangle = 0$</span>.</p>
@@ -155,11 +155,50 @@ b|\!\downarrow\rangle)\otimes(c|\!\uparrow\rangle + d|\!\downarrow\rangle)$</spa
 </table>
 <hr>
 <h2 id="check-your-understanding">✅ Check Your Understanding</h2>
-<ol><li>Compute <span class="math-inline">$\hat{\mathbf{S}}_1\cdot\hat{\mathbf{S}}_2 =
-   \hat{S}_{1x}\hat{S}_{2x}+\hat{S}_{1y}\hat{S}_{2y}+\hat{S}_{1z}\hat{S}_{2z}$</span> as a <span class="math-inline">$4\times4$</span> matrix. Verify that its eigenvalues are <span class="math-inline">$-3\hbar^2/4$</span> (singlet) and <span class="math-inline">$+\hbar^2/4$</span> (triplet, 3-fold degenerate).</li></ol>
-<ol><li>Show that the singlet state <span class="math-inline">$|S\rangle$</span> is an eigenstate of the total <span class="math-inline">$z$</span>-angular momentum operator <span class="math-inline">$\hat{J}_z = \hat{S}_{1z}+\hat{S}_{2z}$</span> with eigenvalue zero. Is <span class="math-inline">$|T_0\rangle$</span> also an eigenstate of <span class="math-inline">$\hat{J}_z$</span>? What is the difference between <span class="math-inline">$|S\rangle$</span> and <span class="math-inline">$|T_0\rangle$</span>?</li></ol>
-<ol><li>A radical pair is in the initial state <span class="math-inline">$\hat{\rho}_0 = \hat{P}_S/3$</span>. Compute <span class="math-inline">$\text{Tr}[\hat{P}_S\,\hat{\rho}_0]$</span>, the initial singlet probability. Is your answer physically expected?</li></ol>
-<ol><li><em>(Challenge)</em> In the two-spin model with <span class="math-inline">$\hat{H}/\hbar = \omega\hat{S}_{1z}$</span> (radical 1 only), show analytically that <span class="math-inline">$P_S(t) = \cos^2(\omega t/2)$</span> starting from <span class="math-inline">$|S\rangle$</span>.</li></ol>
+<p><strong>1.</strong> Compute <span class="math-inline">$\hat{\mathbf{S}}_1\cdot\hat{\mathbf{S}}_2 =
+   \hat{S}_{1x}\hat{S}_{2x}+\hat{S}_{1y}\hat{S}_{2y}+\hat{S}_{1z}\hat{S}_{2z}$</span>    as a <span class="math-inline">$4\times4$</span> matrix. Verify that its eigenvalues are <span class="math-inline">$-3\hbar^2/4$</span>    (singlet) and <span class="math-inline">$+\hbar^2/4$</span> (triplet, 3-fold degenerate).</p>
+<p><strong>Solution:</strong> Using the explicit <span class="math-inline">$4\times4$</span> matrices in the basis <span class="math-inline">$\{|\!\uparrow\uparrow\rangle,
+|\!\uparrow\downarrow\rangle, |\!\downarrow\uparrow\rangle, |\!\downarrow\downarrow\rangle\}$</span>:</p>
+<div class="math-display">$$\hat{S}_{1z}\hat{S}_{2z} = \frac{\hbar^2}{4}\begin{pmatrix}1&0&0&0\\0&-1&0&0\\0&0&-1&0\\0&0&0&1\end{pmatrix}$$</div>
+<div class="math-display">$$\hat{S}_{1x}\hat{S}_{2x} = \frac{\hbar^2}{4}\begin{pmatrix}0&0&0&1\\0&0&1&0\\0&1&0&0\\1&0&0&0\end{pmatrix}, \quad
+\hat{S}_{1y}\hat{S}_{2y} = \frac{\hbar^2}{4}\begin{pmatrix}0&0&0&-1\\0&0&1&0\\0&1&0&0\\-1&0&0&0\end{pmatrix}$$</div>
+<p>Summing all three:</p>
+<div class="math-display">$$\hat{\mathbf{S}}_1\cdot\hat{\mathbf{S}}_2 = \frac{\hbar^2}{4}\begin{pmatrix}1&0&0&0\\0&-1&2&0\\0&2&-1&0\\0&0&0&1\end{pmatrix}$$</div>
+<p>Eigenvalues of the central <span class="math-inline">$2\times2$</span> block <span class="math-inline">$\begin{pmatrix}-1&2\\2&-1\end{pmatrix}$</span> are <span class="math-inline">$-3$</span> and <span class="math-inline">$+1$</span> (×<span class="math-inline">$\hbar^2/4$</span>). Combined with the corner entries <span class="math-inline">$+1$</span> (×<span class="math-inline">$\hbar^2/4$</span>):</p>
+<ul><li>Eigenvalue <span class="math-inline">$-3\hbar^2/4$</span>: once (for singlet <span class="math-inline">$|S\rangle$</span>)</li><li>Eigenvalue <span class="math-inline">$+\hbar^2/4$</span>: three times (for <span class="math-inline">$|T_+\rangle, |T_0\rangle, |T_-\rangle$</span>) ✓</li></ul>
+<hr>
+<p><strong>2.</strong> Show that the singlet state <span class="math-inline">$|S\rangle$</span> is an eigenstate of the    total <span class="math-inline">$z$</span>-angular momentum operator <span class="math-inline">$\hat{J}_z = \hat{S}_{1z}+\hat{S}_{2z}$</span>    with eigenvalue zero. Is <span class="math-inline">$|T_0\rangle$</span> also an eigenstate of <span class="math-inline">$\hat{J}_z$</span>?    What is the difference between <span class="math-inline">$|S\rangle$</span> and <span class="math-inline">$|T_0\rangle$</span>?</p>
+<p><strong>Solution:</strong> For <span class="math-inline">$|S\rangle = (|\!\uparrow\downarrow\rangle - |\!\downarrow\uparrow\rangle)/\sqrt{2}$</span>:</p>
+<div class="math-display">$$\hat{J}_z|S\rangle = \frac{1}{\sqrt{2}}\left[(\tfrac{\hbar}{2}-\tfrac{\hbar}{2})|\!\uparrow\downarrow\rangle
+- (-\tfrac{\hbar}{2}+\tfrac{\hbar}{2})|\!\downarrow\uparrow\rangle\right] = 0$$</div>
+<p>Yes, <span class="math-inline">$\hat{J}_z|S\rangle = 0$</span>. For <span class="math-inline">$|T_0\rangle = (|\!\uparrow\downarrow\rangle + |\!\downarrow\uparrow\rangle)/\sqrt{2}$</span>:</p>
+<div class="math-display">$$\hat{J}_z|T_0\rangle = \frac{1}{\sqrt{2}}\left[0\cdot|\!\uparrow\downarrow\rangle + 0\cdot|\!\downarrow\uparrow\rangle\right] = 0$$</div>
+<p>Both have <span class="math-inline">$m_J = 0$</span>. <strong>The key difference:</strong></p>
+<ul><li><span class="math-inline">$|S\rangle$</span>: total <span class="math-inline">$J=0$</span>, antisymmetric under particle exchange (<span class="math-inline">$1\leftrightarrow2$</span>), singlet</li><li><span class="math-inline">$|T_0\rangle$</span>: total <span class="math-inline">$J=1$</span>, symmetric under particle exchange, part of triplet manifold</li><li><span class="math-inline">$\hat{J}^2|S\rangle = 0$</span> but <span class="math-inline">$\hat{J}^2|T_0\rangle = 2\hbar^2|T_0\rangle$</span></li></ul>
+<p>The sign difference — minus in <span class="math-inline">$|S\rangle$</span>, plus in <span class="math-inline">$|T_0\rangle$</span> — is the quantum origin of the selection rule that only singlet radical pairs recombine efficiently.</p>
+<hr>
+<p><strong>3.</strong> A radical pair is in the initial state <span class="math-inline">$\hat{\rho}_0 = \hat{P}_S/3$</span>.    Compute <span class="math-inline">$\text{Tr}[\hat{P}_S\,\hat{\rho}_0]$</span>, the initial singlet probability.    Is your answer physically expected?</p>
+<p><strong>Solution:</strong></p>
+<div class="math-display">$$\text{Tr}[\hat{P}_S\hat{\rho}_0] = \text{Tr}\!\left[\hat{P}_S\cdot\frac{\hat{P}_S}{3}\right]
+= \frac{1}{3}\text{Tr}[\hat{P}_S^2]$$</div>
+<p>Since <span class="math-inline">$\hat{P}_S$</span> is a projector, <span class="math-inline">$\hat{P}_S^2 = \hat{P}_S$</span>, so:</p>
+<div class="math-display">$$= \frac{1}{3}\text{Tr}[\hat{P}_S] = \frac{1}{3}\times 3 = 1$$</div>
+<p>(The rank-3 singlet projector has <span class="math-inline">$\text{Tr}[\hat{P}_S] = 3$</span> because it projects onto the three states <span class="math-inline">$\{|S,m=-1\rangle, |S,m=0\rangle, |S,m=+1\rangle\}$</span>.)</p>
+<p><strong>Physically expected:</strong> Yes. The radical pair was born in the singlet electronic state, so the initial singlet probability must be 1. The nuclear spin is an incoherent mixture but does not affect the electronic singlet character.</p>
+<hr>
+<p><strong>4.</strong> <em>(Challenge)</em> In the two-spin model with    <span class="math-inline">$\hat{H}/\hbar = \omega\hat{S}_{1z}$</span> (radical 1 only), show    analytically that <span class="math-inline">$P_S(t) = \cos^2(\omega t/2)$</span> starting from    <span class="math-inline">$|S\rangle$</span>.</p>
+<p><strong>Solution:</strong></p>
+<p>Start from <span class="math-inline">$|S\rangle = (|\!\uparrow\downarrow\rangle - |\!\downarrow\uparrow\rangle)/\sqrt{2}$</span>.</p>
+<p>Apply time evolution <span class="math-inline">$e^{-i\hat{H}t/\hbar} = e^{-i\omega t\hat{S}_{1z}/\hbar}$</span> (acts on spin 1 only):</p>
+<div class="math-display">$$e^{-i\omega t\hat{S}_{1z}/\hbar}|\!\uparrow\rangle_1 = e^{-i\omega t/2}|\!\uparrow\rangle_1$$</div>
+<div class="math-display">$$e^{-i\omega t\hat{S}_{1z}/\hbar}|\!\downarrow\rangle_1 = e^{+i\omega t/2}|\!\downarrow\rangle_1$$</div>
+<p>Therefore:</p>
+<div class="math-display">$$|\psi(t)\rangle = \frac{1}{\sqrt{2}}\left(e^{-i\omega t/2}|\!\uparrow\downarrow\rangle
+- e^{+i\omega t/2}|\!\downarrow\uparrow\rangle\right)$$</div>
+<p>The singlet probability is:</p>
+<div class="math-display">$$P_S(t) = |\langle S|\psi(t)\rangle|^2 = \left|\frac{1}{2}\left(e^{-i\omega t/2}
++ e^{+i\omega t/2}\right)\right|^2 = \left|\cos\frac{\omega t}{2}\right|^2 = \cos^2\!\frac{\omega t}{2}$$</div>
+<p>At <span class="math-inline">$t=0$</span>: <span class="math-inline">$P_S = 1$</span> ✓. At <span class="math-inline">$t = \pi/\omega$</span>: <span class="math-inline">$P_S = 0$</span> (pure triplet). The system oscillates between singlet and <span class="math-inline">$|T_0\rangle$</span> at frequency <span class="math-inline">$\omega/2$</span>. This <strong>singlet–triplet beating</strong> is the fundamental mechanism of the radical pair compass.</p>
 <hr>
 <p><em>Previous: <a href="step_01.html">Step 1</a> | Next: <a href="step_03.html">Step 3 — Hyperfine Interaction</a></em></p>
       </article>

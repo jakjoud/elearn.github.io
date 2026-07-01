@@ -87,13 +87,13 @@ Bayes optimal fusion         ──▶  Unscented Kalman Filter
 <h3 id="step-b-electron-transfer">Step B: Electron transfer</h3>
 <p>Within <span class="math-inline">$\sim 100\,\text{fs}$</span>, an electron transfers from the C<span class="math-inline">$_{60}$</span> acceptor, creating the radical pair FAD<span class="math-inline">$^{\bullet-}$</span>–C<span class="math-inline">$_{60}^{\bullet+}$</span> in the <strong>singlet spin state</strong> <span class="math-inline">$|S\rangle = (\ket{\uparrow\downarrow}
 - \ket{\downarrow\uparrow})/\sqrt{2}$</span>.</p>
-<h3 id="step-c-spin-dynamics-prot19endprots">Step C: Spin dynamics (<span class="math-inline">$\sim 1\,\mu$</span>s)</h3>
+<h3 id="step-c-spin-dynamics-prot23endprots">Step C: Spin dynamics (<span class="math-inline">$\sim 1\,\mu$</span>s)</h3>
 <p>The radical pair evolves under:</p>
 <div class="math-display">$$\hat{H}/\hbar = A_\parallel \hat{S}_{1z}\hat{I}_{1z}
 + A_\perp(\hat{S}_{1x}\hat{I}_{1x}+\hat{S}_{1y}\hat{I}_{1y})
 + \gamma_e\mathbf{B}\cdot(\hat{\mathbf{S}}_1+\hat{\mathbf{S}}_2)$$</div>
 <p>The anisotropic HF term mixes singlet and triplet at a rate that depends on the angle <span class="math-inline">$\theta$</span> between <span class="math-inline">$\mathbf{B}$</span> and the molecular axis.</p>
-<h3 id="step-d-recombination-at-rate-prot22endprot">Step D: Recombination (at rate <span class="math-inline">$k = 10^6\,\text{s}^{-1}$</span>)</h3>
+<h3 id="step-d-recombination-at-rate-prot26endprot">Step D: Recombination (at rate <span class="math-inline">$k = 10^6\,\text{s}^{-1}$</span>)</h3>
 <ul><li><strong>Singlet product:</strong> emits fluorescence (detected by on-chip photodetector)</li><li><strong>Triplet product:</strong> non-fluorescent (dark)</li></ul>
 <p>Detected photon count <span class="math-inline">$\propto \Phi_S(\mathbf{B})$</span>.</p>
 <h3 id="step-e-lock-in-readout">Step E: Lock-in readout</h3>
@@ -259,6 +259,108 @@ Answer these questions from memory before considering the course complete:
   experiments that would address each within 2 years.
 - Write a 200-word abstract for a Nature paper reporting the first
   solid-state demonstration of the radical pair compass module.
+
+---
+
+## ✅ Level 1 Solutions
+
+**What is the singlet state $|S\rangle$ and why does it have $J = 0$?**
+
+$$</div>|S\rangle = \frac{1}{\sqrt{2}}\bigl(|\!\uparrow\downarrow\rangle - |\!\downarrow\uparrow\rangle\bigr)<div class="math-display">$$
+
+It has $J = 0$ because it satisfies $\hat{J}^2|S\rangle = (\hat{\mathbf{S}}_1 + \hat{\mathbf{S}}_2)^2|S\rangle = 0$.
+Explicitly: $\hat{J}^2 = \hat{S}_1^2 + \hat{S}_2^2 + 2\hat{\mathbf{S}}_1\cdot\hat{\mathbf{S}}_2$.
+Each $\hat{S}^2 = \tfrac{3\hbar^2}{4}$ and $\hat{\mathbf{S}}_1\cdot\hat{\mathbf{S}}_2|S\rangle = -\tfrac{3\hbar^2}{4}|S\rangle$.
+So $\hat{J}^2|S\rangle = (\tfrac{3}{4}+\tfrac{3}{4}-\tfrac{3}{2})\hbar^2|S\rangle = 0$. ✓
+The minus sign in $|S\rangle$ (vs. $|T_0\rangle$ with a plus) is what makes the total spin zero.
+
+**What is the Larmor frequency at Earth's field?**
+
+$$</div>\omega_L = \gamma_e B_0 = 1.761\times10^{11}\,\text{rad\,s}^{-1}\text{T}^{-1} \times 50\times10^{-6}\,\text{T} = 8.8\times10^6\,\text{rad/s} \approx 1.4\,\text{MHz}<div class="math-display">$$
+
+**What does ODMR stand for and what does it measure?**
+
+ODMR = **Optically Detected Magnetic Resonance**. It measures the transition frequencies between spin sublevels of the NV centre ($|m_s=0\rangle \to |m_s=\pm1\rangle$) by monitoring changes in the photoluminescence intensity under microwave irradiation. The two ODMR frequencies $\nu_\pm = D \mp \gamma_e B_z/(2\pi)$ give the magnetic field component along the NV axis.
+
+**What is the Cramér–Rao bound?**
+
+$$</div>\text{Var}(\hat\theta) \geq \frac{1}{N\,\mathcal{I}_F(\theta)}<div class="math-display">$$
+
+For any unbiased estimator $\hat\theta$ from $N$ independent measurements, the variance cannot be smaller than the reciprocal of the total Fisher information $N\mathcal{I}_F$. It is a hard lower bound, not achievable in general, but asymptotically achieved by maximum likelihood.
+
+---
+
+## ✅ Level 2 Solutions
+
+**Why does isotropic hyperfine coupling produce no compass anisotropy?**
+
+An isotropic HF coupling $\hat{H}_{HF} = A_{iso}\hat{\mathbf{S}}_1\cdot\hat{\mathbf{I}}_1$ commutes with all components of total angular momentum (see Step 3.5 proof). Combined with the fact that the singlet initial state $|S\rangle$ is rotationally invariant ($J=0$), the entire evolution — initial state, dynamics, and measurement (singlet projector $\hat{P}_S$ is also rotationally invariant) — is unchanged under any rotation of all spins together. Therefore rotating $\mathbf{B}$ to any direction gives the same $\Phi_S$: the yield depends only on $|\mathbf{B}|$, not direction.
+
+**Physical significance of the anisotropic dipole term:**
+
+The anisotropic term $\hat{\mathbf{S}}\cdot\mathsf{T}\cdot\hat{\mathbf{I}}$ breaks 3D rotational symmetry by singling out the molecular $z$-axis. It acts like an "orientational gear" — the rate of S–T mixing depends on how the external Zeeman field $\mathbf{B}$ projects onto the molecular symmetry axis vs. perpendicular to it. Physically: the dipole-dipole hyperfine interaction sees the anisotropic electron orbital (shaped like a $p$-orbital along the molecular axis), so the coupling strength depends on the relative orientation of electron spin and nuclear spin axes, which is modulated by the external field direction.
+
+**How does the UKF differ from the EKF, and why does QRPNS use the UKF?**
+
+The EKF linearises the nonlinear process/measurement model via a Jacobian computed at the current state estimate — a first-order Taylor expansion. The UKF propagates $2n+1$ deterministic sigma points through the full nonlinear functions, recovering statistics accurate to third order in the nonlinearity.
+
+QRPNS uses UKF because:
+1. The WMM measurement model $\mathbf{B}(\phi,\lambda,h)$ is highly nonlinear — especially when initial position uncertainty is large ($\pm 50\,\text{km}$).
+2. Computing the WMM Jacobian analytically is error-prone.
+3. The sigma-point method naturally handles the coordinate singularity near the poles.
+
+**Why is an inclination compass unable to distinguish North from South?**
+
+The singlet yield $\Phi_S(\theta)$ satisfies $\Phi_S(\theta) = \Phi_S(180°-\theta)$ (Step 3 Q4 solution). This means the system produces the same yield for a field pointing $\theta$ degrees from the molecular axis as for $180°-\theta$ degrees — i.e., it cannot distinguish $+B_z$ from $-B_z$. In navigation terms: the inclination $I$ uniquely gives magnetic latitude but is identical at a given latitude whether the field points "inward" (northern hemisphere) or "outward" (southern hemisphere). The bird must rely on other cues (star maps, sunset polarisation) to determine which hemisphere it is in.
+
+---
+
+## ✅ Level 3 Solutions
+
+**Given $A_\parallel$ and $A_\perp$, sketch the expected $\Phi_S(\theta)$ curve:**
+
+The key features of $\Phi_S(\theta)$:
+- $\Phi_S(0°) > \Phi_S(90°)$ when $A_\parallel > A_\perp$ (which is the physical case)
+- $\Phi_S(\theta) = \Phi_S(180°-\theta)$ — symmetric about $90°$
+- Maximum at $\theta = 0°$ (field parallel to molecular axis): Zeeman suppresses the $A_\perp$ cross-terms
+- Minimum at $\theta = 90°$ (field perpendicular): Zeeman competes differently with $A_\parallel$
+- Approximately sinusoidal: $\Phi_S(\theta) \approx \bar\Phi_S + \tfrac{\Delta\Phi_S}{2}\cos^2\theta$
+  (second-order perturbation theory gives $\cos^2\theta$ dependence)
+
+**Given $\sigma_B$ and a map gradient, calculate $\sigma_{pos}$:**
+
+$$</div>\sigma_{pos} = \frac{\sigma_B}{|\nabla F|} \qquad \text{(1D)}<div class="math-display">$$
+
+For 3D vector matching: $\sigma_{pos} = \sigma_B / \|\mathbf{J}_B\|_F$ where $\mathbf{J}_B = \partial\mathbf{B}/\partial\mathbf{r}$ is the Jacobian of the field vector w.r.t. position.
+
+Example: $\sigma_B = 3\,\text{nT}$, $|\nabla F| = 100\,\text{nT/km}$: $\sigma_{pos} = 30\,\text{m}$.
+
+**Halving the number of molecules ($N \to N/2$):**
+
+The shot-noise-limited $\sigma_{\Phi_S} = \sqrt{\Phi_S(1-\Phi_S)/N}$ increases by $\sqrt{2}$.
+Angular resolution $\delta\theta = \sigma_{\Phi_S}/|d\Phi_S/d\theta|$ worsens by $\sqrt{2}$.
+Position accuracy degrades by $\sqrt{2}$ (from the RP direction component of the error budget).
+However, if the NV module or map uncertainty dominates, the impact may be negligible.
+
+---
+
+## ✅ Level 4 Guidance
+
+**Cold-atom inertial navigator vs. QRPNS:**
+
+| Criterion | Cold-atom INS | QRPNS |
+|---|---|---|
+| Offline | ✓ (no map needed: pure inertial) | ✓ (pre-loaded map) |
+| Trustworthy | 100× better sensitivity; TRL 5–6 (lab) | TRL 6 (NV module); RP module TRL 3 |
+| Economically viable | $500k–$1M; 50 kg; 100 W | $250; 100 g; 500 mW |
+
+Prefer cold atoms: submarine/stealth navigation (no map needed), very long missions ($>100\,\text{hr}$), ultra-high precision required.
+Prefer QRPNS: UAVs, handheld devices, cost-constrained platforms, missions where map availability is acceptable.
+
+**Three weakest points and 2-year experiments:**
+1. RP module not demonstrated in solid-state: Experiment — LB film of BODIPY/β-CD, apply $B_0 = 50\,\mu\text{T}$ at variable angles, measure fluorescence anisotropy. Target: demonstrate $\Delta\Phi_S > 0.5\%$ at 300 K.
+2. Molecular orientation control: Experiment — X-ray pole figure analysis of LB films to verify BODIPY orientation degree. Target: $> 70\%$ oriented fraction.
+3. T2 in nanodiamond too short: Experiment — dynamical decoupling (XY-8 pulse sequence) to extend effective $T_2$ by $3-10\times$. Target: $T_2^{eff} > 5\,\mu\text{s}$ in 25 nm nanodiamonds.
 
 ---
 

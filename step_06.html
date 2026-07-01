@@ -172,10 +172,52 @@ S_x = \frac{\hbar}{\sqrt{2}}\begin{pmatrix}0&1&0\\1&0&1\\0&1&0\end{pmatrix}$$</d
 </table>
 <hr>
 <h2 id="check-your-understanding">✅ Check Your Understanding</h2>
-<ol><li>Compute the ODMR splitting <span class="math-inline">$\Delta\nu$</span> (in kHz) for an NV centre with its axis parallel to Earth's field (<span class="math-inline">$B_0 = 50\,\mu\text{T}$</span>). If you sweep microwave frequency from 2.869 GHz to 2.871 GHz, at what frequencies will you see the two ODMR dips?</li></ol>
-<ol><li>The NV sensitivity formula <span class="math-inline">$\delta B = 1/(\gamma_e C\sqrt{N_{NV}T_2})$</span> comes from the Cramér–Rao bound. Show that doubling <span class="math-inline">$N_{NV}$</span> (e.g., by using a thicker diamond) improves <span class="math-inline">$\delta B$</span> by <span class="math-inline">$\sqrt{2}$</span>, while doubling <span class="math-inline">$T_2$</span> also improves <span class="math-inline">$\delta B$</span> by <span class="math-inline">$\sqrt{2}$</span>. Which is easier to engineer?</li></ol>
-<ol><li>An NV sensor has contrast <span class="math-inline">$C = 0.02$</span>, photon rate <span class="math-inline">$\dot{N}_{ph} = 10^8\,\text{s}^{-1}$</span>, and measurement time <span class="math-inline">$\tau = 1\,\text{s}$</span>. Calculate the DC sensitivity <span class="math-inline">$\delta B$</span> in nT. Now apply a Hahn-echo sequence with <span class="math-inline">$T_2 = 1\,\mu\text{s}$</span> and <span class="math-inline">$N_{NV} = 10^{12}$</span>. Which is more sensitive?</li></ol>
-<ol><li><em>(Conceptual)</em> Why does the NV centre need a microwave source while the radical pair compass does not? What does this imply for the power budget of the QRPNS device?</li></ol>
+<p><strong>1.</strong> Compute the ODMR splitting <span class="math-inline">$\Delta\nu$</span> (in kHz) for an NV centre with    its axis parallel to Earth's field (<span class="math-inline">$B_0 = 50\,\mu\text{T}$</span>).    If you sweep microwave frequency from 2.869 GHz to 2.871 GHz,    at what frequencies will you see the two ODMR dips?</p>
+<p><strong>Solution:</strong> The splitting formula is <span class="math-inline">$\Delta\nu = \gamma_e B_z / \pi$</span> (noting <span class="math-inline">$\gamma_e/(2\pi) \approx 28.0\,\text{GHz/T}$</span>):</p>
+<div class="math-display">$$\Delta\nu = \frac{\gamma_e B_0}{\pi} = \frac{1.761\times10^{11}\,\text{rad\,s}^{-1}\text{T}^{-1}
+\times 50\times10^{-6}\,\text{T}}{\pi}
+= \frac{8.805\times10^6\,\text{rad/s}}{\pi} = 2.802\times10^6\,\text{rad/s}$$</div>
+<p>Converting: <span class="math-inline">$\Delta\nu = 2.802\times10^6/(2\pi) = 2.802\,\text{MHz}$</span>.  Or using the direct formula: <span class="math-inline">$\Delta\nu = 2\gamma_e B_0/(2\pi) = 2 \times 28.0\,\text{GHz/T} \times 50\times10^{-6}\,\text{T} = 2.80\,\text{MHz}$</span>.</p>
+<p>The two ODMR dips are at:</p>
+<div class="math-display">$$\nu_+ = D - \frac{\gamma_e B_z}{2\pi} = 2870.00 - 1.40 = 2868.60\,\text{MHz}$$</div>
+<div class="math-display">$$\nu_- = D + \frac{\gamma_e B_z}{2\pi} = 2870.00 + 1.40 = 2871.40\,\text{MHz}$$</div>
+<p>In your sweep from 2.869–2.871 GHz: only <span class="math-inline">$\nu_- \approx 2871.40\,\text{MHz}$</span> falls within range (just above the upper limit). You would need to extend the sweep to 2.868–2.872 GHz to capture both dips.</p>
+<hr>
+<p><strong>2.</strong> The NV sensitivity formula <span class="math-inline">$\delta B = 1/(\gamma_e C\sqrt{N_{NV}T_2})$</span>    comes from the Cramér–Rao bound. Show that doubling <span class="math-inline">$N_{NV}$</span>    (e.g., by using a thicker diamond) improves <span class="math-inline">$\delta B$</span> by <span class="math-inline">$\sqrt{2}$</span>,    while doubling <span class="math-inline">$T_2$</span> also improves <span class="math-inline">$\delta B$</span> by <span class="math-inline">$\sqrt{2}$</span>.    Which is easier to engineer?</p>
+<p><strong>Solution:</strong></p>
+<p><strong>Doubling <span class="math-inline">$N_{NV}$</span>:</strong></p>
+<div class="math-display">$$\delta B \propto \frac{1}{\sqrt{N_{NV}}} \implies \delta B(2N_{NV}) = \frac{\delta B(N_{NV})}{\sqrt{2}}$$</div>
+<p>Improvement by factor <span class="math-inline">$\sqrt{2}$</span> ✓. Physical reason: twice as many NV centres give twice as many photons per measurement; shot noise scales as <span class="math-inline">$\sqrt{\text{counts}}$</span> so SNR improves as <span class="math-inline">$\sqrt{N_{NV}}$</span>.</p>
+<p><strong>Doubling <span class="math-inline">$T_2$</span>:</strong></p>
+<div class="math-display">$$\delta B \propto \frac{1}{\sqrt{T_2}} \implies \delta B(2T_2) = \frac{\delta B(T_2)}{\sqrt{2}}$$</div>
+<p>Improvement by factor <span class="math-inline">$\sqrt{2}$</span> ✓. Physical reason: longer coherence time means the phase accumulated per echo sequence is larger, giving a steeper signal slope and better sensitivity.</p>
+<p><strong>Which is easier to engineer?</strong></p>
+<ul><li>Increasing <span class="math-inline">$N_{NV}$</span>: straightforward — use a thicker diamond or higher irradiation dose. But there is a limit: too high density causes NV–NV dipole coupling which reduces <span class="math-inline">$T_2$</span>. Optimal density is <span class="math-inline">$\sim 1\,\text{ppm}$</span> (one NV per <span class="math-inline">$10^7$</span> carbon atoms).</li><li>Increasing <span class="math-inline">$T_2$</span>: requires reducing the nuclear spin bath. Isotopically purified <span class="math-inline">$^{12}$</span>C diamond (depleted in <span class="math-inline">$^{13}$</span>C from 1.1% to 0.01%) achieves <span class="math-inline">$T_2 > 1\,\text{ms}$</span> at room temperature — 1000× improvement over natural diamond, but very expensive.</li></ul>
+<p><strong>Verdict:</strong> Increasing <span class="math-inline">$N_{NV}$</span> is easier and cheaper; extending <span class="math-inline">$T_2$</span> requires expensive isotopically purified diamond. For the QRPNS nanodiamond design, both are compromised relative to bulk crystal.</p>
+<hr>
+<p><strong>3.</strong> An NV sensor has contrast <span class="math-inline">$C = 0.02$</span>, photon rate    <span class="math-inline">$\dot{N}_{ph} = 10^8\,\text{s}^{-1}$</span>, and measurement time <span class="math-inline">$\tau = 1\,\text{s}$</span>.    Calculate the DC sensitivity <span class="math-inline">$\delta B$</span> in nT. Now apply a Hahn-echo    sequence with <span class="math-inline">$T_2 = 1\,\mu\text{s}$</span> and <span class="math-inline">$N_{NV} = 10^{12}$</span>.    Which is more sensitive?</p>
+<p><strong>Solution:</strong></p>
+<p><strong>DC (continuous-wave) sensitivity:</strong></p>
+<div class="math-display">$$\delta B_{DC} = \frac{1}{\gamma_e C\sqrt{\dot{N}_{ph}\,\tau}}
+= \frac{1}{1.761\times10^{11} \times 0.02 \times \sqrt{10^8 \times 1}}$$</div>
+<div class="math-display">$$= \frac{1}{1.761\times10^{11} \times 0.02 \times 10^4}
+= \frac{1}{3.522\times10^7} = 2.84\times10^{-8}\,\text{T} \approx 28\,\text{nT}$$</div>
+<p><strong>Hahn-echo (pulsed) sensitivity</strong> with <span class="math-inline">$N_{NV}$</span> ensemble:</p>
+<div class="math-display">$$\delta B_{echo} = \frac{1}{\gamma_e C\sqrt{N_{NV}\,T_2}}$$</div>
+<div class="math-display">$$= \frac{1}{1.761\times10^{11} \times 0.02 \times \sqrt{10^{12} \times 10^{-6}}}$$</div>
+<div class="math-display">$$= \frac{1}{1.761\times10^{11} \times 0.02 \times \sqrt{10^6}}
+= \frac{1}{1.761\times10^{11} \times 0.02 \times 10^3}
+= \frac{1}{3.522\times10^9} = 2.84\times10^{-10}\,\text{T} \approx 0.28\,\text{nT}$$</div>
+<p>Per <span class="math-inline">$\sqrt{\text{Hz}}$</span>: <span class="math-inline">$\delta B_{echo} / \sqrt{t_{meas}}$</span>. For <span class="math-inline">$t_{meas} = 1\,\text{s}$</span>, we have <span class="math-inline">$N_{seq} = 10^6$</span> sequences each of duration <span class="math-inline">$T_2 = 1\,\mu\text{s}$</span>:</p>
+<p>The Hahn-echo ensemble is <strong>100× more sensitive</strong> in this example. The key reason: the <span class="math-inline">$10^{12}$</span> ensemble gains <span class="math-inline">$\sqrt{10^{12}} \approx 10^6$</span> in sensitivity, partially offset by the short <span class="math-inline">$T_2 = 1\,\mu\text{s}$</span> compared to the 1-second integration of the DC case.</p>
+<hr>
+<p><strong>4.</strong> <em>(Conceptual)</em> Why does the NV centre need a microwave source while    the radical pair compass does not? What does this imply for the    power budget of the QRPNS device?</p>
+<p><strong>Solution:</strong></p>
+<p>The NV centre measures the <strong>magnetic field magnitude</strong> by detecting the frequency splitting of two ODMR resonances at <span class="math-inline">$\nu_\pm \approx 2.87\,\text{GHz}$</span>. To probe these spin transitions, a microwave source must actively drive the <span class="math-inline">$|m_s=0\rangle \to |m_s=\pm1\rangle$</span> transitions. Without microwave drive, the NV is always in <span class="math-inline">$|m_s=0\rangle$</span> (optically pumped) and shows no field sensitivity.</p>
+<p>The radical pair compass is <strong>passive</strong> from a microwave standpoint — it uses Earth's field to drive coherent S–T spin dynamics during the radical pair lifetime. No external microwave drive is needed. The only active element is the LED excitation source (<span class="math-inline">$\sim 450\,\text{nm}$</span>, <span class="math-inline">$\sim 50\,\text{mW}$</span>).</p>
+<p><strong>Power budget implications:</strong></p>
+<ul><li>NV module: requires a microwave oscillator at 2.87 GHz with <span class="math-inline">$\sim$</span>5–50 mW RF power, plus the lock-in readout electronics. This is the dominant power consumer in the QRPNS design.</li><li>RP module: LED (<span class="math-inline">$\sim 50\,\text{mW}$</span>) + photodetector + lock-in amplifier (<span class="math-inline">$\sim 10\,\text{mW}$</span>) — no RF source needed.</li><li>Total estimated power: <span class="math-inline">$\sim 500\,\text{mW}$</span> (mostly NV microwave + LED + ARM processor).</li></ul>
+<p>If miniaturised to chip-scale, the microwave oscillator can be implemented as an on-chip CMOS VCO at <span class="math-inline">$< 10\,\text{mW}$</span> — enabling battery-operated or energy-harvesting operation.</p>
 <hr>
 <p><em>Previous: <a href="step_05.html">Step 5</a> | Next: <a href="step_07.html">Step 7 — Quantum Fisher Information</a></em></p>
       </article>

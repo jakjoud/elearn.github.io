@@ -174,10 +174,50 @@ return H_hf + H_Z
 </table>
 <hr>
 <h2 id="check-your-understanding">✅ Check Your Understanding</h2>
-<ol><li>For the axially symmetric A-tensor: verify that <span class="math-inline">$A_{iso} = (A_{\parallel}+2A_{\perp})/3$</span> and <span class="math-inline">$T_{ax} = A_{\parallel}-A_{iso} = (2/3)(A_{\parallel}-A_{\perp})$</span>.</li></ol>
-<ol><li>If <span class="math-inline">$A_{\parallel} = A_{\perp} = A$</span> (isotropic), show that the Hamiltonian reduces to <span class="math-inline">$A\hat{\mathbf{S}}_1\cdot\hat{\mathbf{I}}_1$</span> and that this commutes with all components of the total angular momentum <span class="math-inline">$\hat{\mathbf{J}} = \hat{\mathbf{S}}_1+\hat{\mathbf{I}}_1$</span>.</li></ol>
-<ol><li>For BODIPY with <span class="math-inline">$A_{\parallel}=10^8$</span> and <span class="math-inline">$A_{\perp}=5.5\times10^7$</span> rad/s, calculate <span class="math-inline">$A_{iso}$</span> and <span class="math-inline">$T_{ax}$</span> in rad/s. Express <span class="math-inline">$T_{ax}$</span> in units of mT-equivalent (divide by <span class="math-inline">$\gamma_e$</span>).</li></ol>
-<ol><li><em>(Conceptual)</em> The bird's magnetic compass is an "inclination compass" — it responds to the angle between <span class="math-inline">$\mathbf{B}$</span> and the body axis, not to the North–South polarity. Given the axial symmetry of the A-tensor, explain why <span class="math-inline">$\Phi_S(\theta) = \Phi_S(180°-\theta)$</span>, consistent with the bird's inability to distinguish <span class="math-inline">$+B_z$</span> from <span class="math-inline">$-B_z$</span>.</li></ol>
+<p><strong>1.</strong> For the axially symmetric A-tensor: verify that <span class="math-inline">$A_{iso} = (A_{\parallel}+2A_{\perp})/3$</span>    and <span class="math-inline">$T_{ax} = A_{\parallel}-A_{iso} = (2/3)(A_{\parallel}-A_{\perp})$</span>.</p>
+<p><strong>Solution:</strong> By definition, <span class="math-inline">$\mathsf{A} = A_{iso}\mathbb{1} + \mathsf{T}$</span>, so <span class="math-inline">$A_{ii} = A_{iso} + T_{ii}$</span>. For the axially symmetric case: <span class="math-inline">$A_{xx} = A_{yy} = A_{\perp}$</span> and <span class="math-inline">$A_{zz} = A_{\parallel}$</span>.</p>
+<p>The trace gives: <span class="math-inline">$\text{Tr}[\mathsf{A}] = A_{\parallel} + 2A_{\perp} = 3A_{iso} + \text{Tr}[\mathsf{T}] = 3A_{iso} + 0$</span>.</p>
+<p>Therefore <span class="math-inline">$A_{iso} = (A_{\parallel}+2A_{\perp})/3$</span> ✓</p>
+<p>For <span class="math-inline">$T_{ax}$</span>: <span class="math-inline">$T_{zz} = A_{\parallel} - A_{iso} = A_{\parallel} - (A_{\parallel}+2A_{\perp})/3
+= (3A_{\parallel} - A_{\parallel} - 2A_{\perp})/3 = (2/3)(A_{\parallel}-A_{\perp})$</span>. ✓</p>
+<p><strong>Numerical check (BODIPY):</strong> <span class="math-inline">$A_{iso} = (10^8 + 2\times5.5\times10^7)/3
+= (10^8 + 1.1\times10^8)/3 = 2.1\times10^8/3 = 7.0\times10^7\,\text{rad/s}$</span>. <span class="math-inline">$T_{ax} = 10^8 - 7.0\times10^7 = 3.0\times10^7\,\text{rad/s}$</span>.</p>
+<hr>
+<p><strong>2.</strong> If <span class="math-inline">$A_{\parallel} = A_{\perp} = A$</span> (isotropic), show that the Hamiltonian    reduces to <span class="math-inline">$A\hat{\mathbf{S}}_1\cdot\hat{\mathbf{I}}_1$</span> and that this    commutes with all components of the total angular momentum    <span class="math-inline">$\hat{\mathbf{J}} = \hat{\mathbf{S}}_1+\hat{\mathbf{I}}_1$</span>.</p>
+<p><strong>Solution:</strong> With <span class="math-inline">$A_{\parallel} = A_{\perp} = A$</span>, the Hamiltonian becomes:</p>
+<div class="math-display">$$\hat{H}_{HF}/\hbar = A\hat{S}_z\hat{I}_z + A(\hat{S}_x\hat{I}_x + \hat{S}_y\hat{I}_y)
+= A(\hat{S}_x\hat{I}_x + \hat{S}_y\hat{I}_y + \hat{S}_z\hat{I}_z) = A\hat{\mathbf{S}}_1\cdot\hat{\mathbf{I}}_1$$</div>
+<p>This is a scalar (dot product) under rotations. Now check <span class="math-inline">$[\hat{H}_{HF}, \hat{J}_z]$</span>:</p>
+<div class="math-display">$$[\hat{\mathbf{S}}\cdot\hat{\mathbf{I}}, \hat{S}_z + \hat{I}_z]
+= [\hat{\mathbf{S}}\cdot\hat{\mathbf{I}}, \hat{S}_z] + [\hat{\mathbf{S}}\cdot\hat{\mathbf{I}}, \hat{I}_z]$$</div>
+<p>Using <span class="math-inline">$[\hat{S}_i\hat{I}_i, \hat{S}_z] = \hat{I}_i[\hat{S}_i, \hat{S}_z]$</span> and the commutation relations <span class="math-inline">$[\hat{S}_x, \hat{S}_z] = -i\hbar\hat{S}_y$</span>, <span class="math-inline">$[\hat{S}_y, \hat{S}_z] = i\hbar\hat{S}_x$</span>:</p>
+<div class="math-display">$$[\hat{\mathbf{S}}\cdot\hat{\mathbf{I}}, \hat{S}_z] = -i\hbar(\hat{S}_x\hat{I}_y - \hat{S}_y\hat{I}_x)$$</div>
+<div class="math-display">$$[\hat{\mathbf{S}}\cdot\hat{\mathbf{I}}, \hat{I}_z] = +i\hbar(\hat{S}_x\hat{I}_y - \hat{S}_y\hat{I}_x)$$</div>
+<p>These cancel: <span class="math-inline">$[\hat{H}_{HF}, \hat{J}_z] = 0$</span>. By identical reasoning, <span class="math-inline">$[\hat{H}_{HF}, \hat{J}_x] = 0$</span> and <span class="math-inline">$[\hat{H}_{HF}, \hat{J}_y] = 0$</span>. Therefore <span class="math-inline">$\hat{\mathbf{S}}\cdot\hat{\mathbf{I}}$</span> commutes with all components of total angular momentum — it is a rotational scalar, as expected.</p>
+<p><strong>Physical consequence:</strong> An isotropic hyperfine coupling conserves the total angular momentum <span class="math-inline">$\hat{\mathbf{J}} = \hat{\mathbf{S}} + \hat{\mathbf{I}}$</span>. This means the Hamiltonian commutes with any rotation, and <span class="math-inline">$\Phi_S$</span> cannot depend on the <em>direction</em> of <span class="math-inline">$\mathbf{B}$</span>.</p>
+<hr>
+<p><strong>3.</strong> For BODIPY with <span class="math-inline">$A_{\parallel}=10^8$</span> and <span class="math-inline">$A_{\perp}=5.5\times10^7$</span> rad/s,    calculate <span class="math-inline">$A_{iso}$</span> and <span class="math-inline">$T_{ax}$</span> in rad/s. Express <span class="math-inline">$T_{ax}$</span> in    units of mT-equivalent (divide by <span class="math-inline">$\gamma_e$</span>).</p>
+<p><strong>Solution:</strong></p>
+<div class="math-display">$$A_{iso} = \frac{A_{\parallel} + 2A_{\perp}}{3} = \frac{10^8 + 2\times5.5\times10^7}{3}
+= \frac{2.1\times10^8}{3} = 7.0\times10^7\,\text{rad/s}$$</div>
+<div class="math-display">$$T_{ax} = A_{\parallel} - A_{iso} = 10^8 - 7.0\times10^7 = 3.0\times10^7\,\text{rad/s}$$</div>
+<p>Converting to mT-equivalent:</p>
+<div class="math-display">$$T_{ax}^{(B)} = \frac{T_{ax}}{\gamma_e} = \frac{3.0\times10^7\,\text{rad/s}}{1.761\times10^{11}\,\text{rad\,s}^{-1}\text{T}^{-1}}
+= 1.70\times10^{-4}\,\text{T} = 0.170\,\text{mT}$$</div>
+<p>Compare with Earth's field <span class="math-inline">$B_0 = 0.050\,\text{mT}$</span>: the anisotropy is about <span class="math-inline">$3.4\times B_0$</span>. This places the system in the intermediate regime where Zeeman and HF terms compete.</p>
+<hr>
+<p><strong>4.</strong> <em>(Conceptual)</em> The bird's magnetic compass is an "inclination compass" —    it responds to the angle between <span class="math-inline">$\mathbf{B}$</span> and the body axis,    not to the North–South polarity. Given the axial symmetry of the    A-tensor, explain why <span class="math-inline">$\Phi_S(\theta) = \Phi_S(180°-\theta)$</span>,    consistent with the bird's inability to distinguish <span class="math-inline">$+B_z$</span> from <span class="math-inline">$-B_z$</span>.</p>
+<p><strong>Solution:</strong> The full Hamiltonian is:</p>
+<div class="math-display">$$\hat{H}/\hbar = A_{\parallel}\hat{S}_{1z}\hat{I}_{1z} + A_{\perp}(\hat{S}_{1x}\hat{I}_{1x}
++\hat{S}_{1y}\hat{I}_{1y}) + \gamma_e B_0(\cos\theta\,\hat{S}_z + \sin\theta\,\hat{S}_x)$$</div>
+<p>Under <span class="math-inline">$\theta \to 180°-\theta$</span>: <span class="math-inline">$\cos\theta \to -\cos\theta$</span> and <span class="math-inline">$\sin\theta \to \sin\theta$</span>.</p>
+<p>Consider the unitary transformation <span class="math-inline">$\hat{U} = e^{i\pi(\hat{S}_{1z}+\hat{S}_{2z}+\hat{I}_{1z})}$</span> (rotation by <span class="math-inline">$\pi$</span> about <span class="math-inline">$z$</span> for all spins):</p>
+<ul><li><span class="math-inline">$\hat{U}\hat{S}_z\hat{U}^\dagger = \hat{S}_z$</span> (unchanged)</li><li><span class="math-inline">$\hat{U}\hat{S}_x\hat{U}^\dagger = -\hat{S}_x$</span> (sign flip)</li><li>The HF terms <span class="math-inline">$A_{\parallel}\hat{S}_z\hat{I}_z$</span> and <span class="math-inline">$A_{\perp}(\hat{S}_x\hat{I}_x + \hat{S}_y\hat{I}_y)$</span> are unchanged under this rotation (both flips cancel)</li><li>The Zeeman term <span class="math-inline">$\gamma_e B_0\cos\theta\,\hat{S}_z$</span>: unchanged; <span class="math-inline">$\sin\theta\,\hat{S}_x$</span>: flips sign</li></ul>
+<p>So the Hamiltonian at angle <span class="math-inline">$180°-\theta$</span> is related to the Hamiltonian at <span class="math-inline">$\theta$</span> by the same unitary <span class="math-inline">$\hat{U}$</span>. Since <span class="math-inline">$\hat{\rho}_0 = \hat{P}_S/3$</span> is invariant under <span class="math-inline">$\hat{U}$</span> (the singlet is rotationally invariant), the singlet yield is:</p>
+<div class="math-display">$$\Phi_S(180°-\theta) = \text{Tr}[\hat{P}_S e^{-i\hat{H}(180°-\theta)t}\hat{\rho}_0 \ldots]
+= \text{Tr}[\hat{P}_S e^{-i\hat{U}\hat{H}(\theta)\hat{U}^\dagger t}\hat{\rho}_0 \ldots]
+= \Phi_S(\theta)$$</div>
+<p>The physical intuition: reversing <span class="math-inline">$B_z$</span> (<span class="math-inline">$\cos\theta \to -\cos\theta$</span>) is equivalent to relabelling <span class="math-inline">$|\!\uparrow\rangle \leftrightarrow |\!\downarrow\rangle$</span> for all spins simultaneously. This leaves the singlet state invariant and produces the same HF dynamics, hence the same yield. The bird is a true inclination compass — it can tell its latitude but not its hemisphere.</p>
 <hr>
 <p><em>Previous: <a href="step_02.html">Step 2</a> | Next: <a href="step_04.html">Step 4 — Radical Pair Mechanism</a></em></p>
       </article>

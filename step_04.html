@@ -81,7 +81,7 @@ FAD  ──────────────▶  ¹FAD*  ──electron trans
 <ul><li><span class="math-inline">$k_S$</span> = singlet recombination rate (s<span class="math-inline">$^{-1}$</span>)</li><li><span class="math-inline">$k_T$</span> = triplet recombination rate (s<span class="math-inline">$^{-1}$</span>)</li><li><span class="math-inline">$\hat{P}_T = \hat{I} - \hat{P}_S$</span> = triplet projector</li></ul>
 <h3 id="physical-interpretation">Physical interpretation</h3>
 <p>The anti-commutator term <span class="math-inline">$-\frac{k_S}{2}\{\hat{P}_S, \hat{\rho}\}$</span> removes population from the singlet manifold at rate <span class="math-inline">$k_S$</span>. It is not simply <span class="math-inline">$-k_S\hat{P}_S\hat{\rho}\hat{P}_S$</span> because that would violate Hermiticity and positivity. The anti-commutator form preserves both.</p>
-<h3 id="simplification-prot26endprot">Simplification: <span class="math-inline">$k_S = k_T = k$</span></h3>
+<h3 id="simplification-prot32endprot">Simplification: <span class="math-inline">$k_S = k_T = k$</span></h3>
 <p>For equal rates, <span class="math-inline">$\hat{P}_S + \hat{P}_T = \hat{I}$</span>, so:</p>
 <div class="math-display">$$\frac{k_S}{2}\{\hat{P}_S,\hat{\rho}\} + \frac{k_T}{2}\{\hat{P}_T,\hat{\rho}\}
 = \frac{k}{2}\{\hat{I},\hat{\rho}\} = k\hat{\rho}$$</div>
@@ -98,7 +98,7 @@ FAD  ──────────────▶  ¹FAD*  ──electron trans
 <div class="math-display">$$\Phi_S = k\int_0^\infty e^{-kt}\,
 \text{Tr}\!\left[\hat{P}_S\,e^{-i\hat{H}t/\hbar}\,\hat{\rho}_0\,
 e^{+i\hat{H}t/\hbar}\right] dt$$</div>
-<h3 id="step-1-eigendecompose-prot30endprot">Step 1: Eigendecompose <span class="math-inline">$\hat{H}$</span></h3>
+<h3 id="step-1-eigendecompose-prot36endprot">Step 1: Eigendecompose <span class="math-inline">$\hat{H}$</span></h3>
 <p>Let <span class="math-inline">$\hat{H}|n\rangle = E_n|n\rangle$</span>, so:</p>
 <div class="math-display">$$e^{\pm i\hat{H}t/\hbar} = \sum_n e^{\pm iE_n t/\hbar}\,|n\rangle\langle n|$$</div>
 <h3 id="step-2-expand-the-trace">Step 2: Expand the trace</h3>
@@ -140,11 +140,11 @@ Phi_S     = k_S * np.real(np.sum(integrand))
 <p>This runs in <1 ms for the 12-dimensional system.</p>
 <hr>
 <h2 id="45-physical-interpretation-of-the-formula">4.5 Physical Interpretation of the Formula</h2>
-<h3 id="zero-field-prot42endprot">Zero field: <span class="math-inline">$\mathbf{B} = 0$</span></h3>
+<h3 id="zero-field-prot48endprot">Zero field: <span class="math-inline">$\mathbf{B} = 0$</span></h3>
 <p>The Hamiltonian <span class="math-inline">$\hat{H}_{HF}$</span> has cylindrical symmetry around <span class="math-inline">$\hat{z}_{mol}$</span>. <span class="math-inline">$\Phi_S$</span> is determined purely by HF dynamics: the field cannot be inferred from <span class="math-inline">$\Phi_S(0)$</span> alone.</p>
-<h3 id="high-field-prot47endprot">High field: <span class="math-inline">$\gamma_e B_0 \gg A$</span></h3>
+<h3 id="high-field-prot53endprot">High field: <span class="math-inline">$\gamma_e B_0 \gg A$</span></h3>
 <p>The Zeeman term dominates; nuclear spins are decoupled from electron spins (secular approximation). S–T mixing is quenched: <span class="math-inline">$\Phi_S \to 1/2$</span> (triplet and singlet are degenerate and fully mixed in the <span class="math-inline">$|T_0\rangle$</span>–<span class="math-inline">$|S\rangle$</span> manifold). The compass <em>loses sensitivity</em> at high fields.</p>
-<h3 id="earths-field-regime-prot51endprot">Earth's field regime: <span class="math-inline">$\gamma_e B_0 \sim 0.1 A$</span></h3>
+<h3 id="earths-field-regime-prot57endprot">Earth's field regime: <span class="math-inline">$\gamma_e B_0 \sim 0.1 A$</span></h3>
 <p>The Zeeman and HF terms are comparable. Their interplay produces the <strong>maximum compass sensitivity</strong>. Earth's field at 50 μT gives <span class="math-inline">$\omega_L \approx 8.8\,\text{MHz}$</span>, while <span class="math-inline">$A_{\parallel}/2\pi \approx 15\,\text{MHz}$</span>, placing us in the intermediate regime.</p>
 <hr>
 <h2 id="46-the-singlet-yield-anisotropy">4.6 The Singlet Yield Anisotropy</h2>
@@ -174,11 +174,42 @@ Phi_S     = k_S * np.real(np.sum(integrand))
 </table>
 <hr>
 <h2 id="check-your-understanding">✅ Check Your Understanding</h2>
-<ol><li>From the formula <span class="math-inline">$\Phi_S = k\,\Re\{\sum_{mn}\ldots\}$</span>: what is <span class="math-inline">$\Phi_S$</span> in the special case <span class="math-inline">$\hat{H} = 0$</span>? (Hint: compute eigenvalues, then use <span class="math-inline">$\hat{\rho}_0 = \hat{P}_S/3$</span>.) Is your answer physically expected?</li></ol>
-<ol><li>In the decaying density matrix <span class="math-inline">$\hat{\rho}(t) = e^{-kt}e^{-i\hat{H}t}
-   \hat{\rho}_0 e^{i\hat{H}t}$</span>, verify that <span class="math-inline">$\text{Tr}[\hat{\rho}(t)]$</span> is not conserved. What happens to the "missing" probability?</li></ol>
-<ol><li>The singlet yield formula has a denominator <span class="math-inline">$k+i(E_n-E_m)$</span>. What happens in the limit <span class="math-inline">$k \to \infty$</span> (very fast recombination)? What about <span class="math-inline">$k \to 0$</span> (no recombination)?</li></ol>
-<ol><li><em>(Code exercise)</em> Open <code class="inline">simulations/radical_pair_dynamics.py</code> and change <span class="math-inline">$A_{\perp} = A_{\parallel}$</span> (isotropic coupling). Run the simulation and verify that <span class="math-inline">$\Delta\Phi_S = 0$</span>. Then restore the original values and observe the anisotropy return.</li></ol>
+<p><strong>1.</strong> From the formula <span class="math-inline">$\Phi_S = k\,\Re\{\sum_{mn}\ldots\}$</span>: what is <span class="math-inline">$\Phi_S$</span>    in the special case <span class="math-inline">$\hat{H} = 0$</span>? (Hint: compute eigenvalues,    then use <span class="math-inline">$\hat{\rho}_0 = \hat{P}_S/3$</span>.) Is your answer physically    expected?</p>
+<p><strong>Solution:</strong> When <span class="math-inline">$\hat{H} = 0$</span>, all eigenvalues <span class="math-inline">$E_n = 0$</span>, so <span class="math-inline">$V = \mathbb{1}$</span> (identity), and:</p>
+<div class="math-display">$$\Phi_S = k\,\Re\left\{\sum_{m,n}\frac{[\hat{P}_S]_{mn}[\hat{\rho}_0]_{nm}}{k + i(E_n - E_m)}\right\}
+= k\,\Re\left\{\sum_{m,n}\frac{[\hat{P}_S]_{mn}[\hat{\rho}_0]_{nm}}{k}\right\}
+= \text{Tr}[\hat{P}_S\hat{\rho}_0]$$</div>
+<p>With <span class="math-inline">$\hat{\rho}_0 = \hat{P}_S/3$</span>:</p>
+<div class="math-display">$$\Phi_S = \text{Tr}\!\left[\hat{P}_S\cdot\frac{\hat{P}_S}{3}\right] = \frac{\text{Tr}[\hat{P}_S^2]}{3}
+= \frac{\text{Tr}[\hat{P}_S]}{3} = \frac{3}{3} = 1$$</div>
+<p><strong>Physically expected:</strong> Yes. If there is no Hamiltonian to drive S–T mixing, the radical pair stays in the singlet state forever and 100% of pairs recombine via the singlet channel.</p>
+<hr>
+<p><strong>2.</strong> In the decaying density matrix <span class="math-inline">$\hat{\rho}(t) = e^{-kt}e^{-i\hat{H}t}
+   \hat{\rho}_0 e^{i\hat{H}t}$</span>, verify that <span class="math-inline">$\text{Tr}[\hat{\rho}(t)]$</span>    is not conserved. What happens to the "missing" probability?</p>
+<p><strong>Solution:</strong></p>
+<div class="math-display">$$\text{Tr}[\hat{\rho}(t)] = e^{-kt}\text{Tr}[e^{-i\hat{H}t}\hat{\rho}_0 e^{+i\hat{H}t}]
+= e^{-kt}\text{Tr}[\hat{\rho}_0] = e^{-kt}$$</div>
+<p>The trace decays exponentially: at <span class="math-inline">$t = 0$</span>, <span class="math-inline">$\text{Tr} = 1$</span>; at <span class="math-inline">$t \to \infty$</span>, <span class="math-inline">$\text{Tr} \to 0$</span>.</p>
+<p>The "missing" probability has been transferred to <strong>chemical products</strong>. The radical pair recombination is irreversible — once a pair reacts (either singlet or triplet channel), it leaves the radical pair state space. The Lindblad/Haberkorn formalism keeps track of the total population including products through:</p>
+<div class="math-display">$$P_{products}(t) = 1 - \text{Tr}[\hat{\rho}(t)] = 1 - e^{-kt}$$</div>
+<p>At <span class="math-inline">$t \to \infty$</span>, <span class="math-inline">$P_{products} = 1$</span> — all radical pairs have eventually reacted.</p>
+<hr>
+<p><strong>3.</strong> The singlet yield formula has a denominator <span class="math-inline">$k+i(E_n-E_m)$</span>.    What happens in the limit <span class="math-inline">$k \to \infty$</span> (very fast recombination)?    What about <span class="math-inline">$k \to 0$</span> (no recombination)?</p>
+<p><strong>Solution:</strong></p>
+<p><strong>Limit <span class="math-inline">$k \to \infty$</span> (fast recombination):</strong></p>
+<p>The denominator <span class="math-inline">$k + i\Delta E \approx k$</span> for large <span class="math-inline">$k$</span>. The sum reduces to:</p>
+<div class="math-display">$$\Phi_S \approx k\,\Re\left\{\frac{1}{k}\sum_{m,n}[\hat{P}_S]_{mn}[\hat{\rho}_0]_{nm}\right\}
+= \text{Tr}[\hat{P}_S\hat{\rho}_0] = 1$$</div>
+<p>Fast recombination "freezes" the spin state before any S–T mixing can occur. All singlet initial population gives singlet products. <span class="math-inline">$\Phi_S \to 1$</span>.</p>
+<p><strong>Limit <span class="math-inline">$k \to 0$</span> (no recombination):</strong></p>
+<p>This limit requires care — the yield integral diverges unless the spin dynamics cause complete mixing first. The physical interpretation is that the spin state has time to fully equilibrate between singlet and triplet. For the 12-dimensional system with generic Hamiltonian, the long-time average singlet population is:</p>
+<div class="math-display">$$\Phi_S \to \frac{\text{Tr}[\hat{P}_S]}{12} = \frac{3}{12} = \frac{1}{4}$$</div>
+<p>This is the <strong>high-mixing limit</strong>: 3 singlet states out of 12 total states. In practice: as <span class="math-inline">$k \to 0$</span>, the formula's Laplace integral is dominated by low-frequency poles and <span class="math-inline">$\Phi_S \to 1/4$</span>.</p>
+<hr>
+<p><strong>4.</strong> <em>(Code exercise)</em> Open <code class="inline">simulations/radical_pair_dynamics.py</code> and    change <span class="math-inline">$A_{\perp} = A_{\parallel}$</span> (isotropic coupling). Run the    simulation and verify that <span class="math-inline">$\Delta\Phi_S = 0$</span>. Then restore the    original values and observe the anisotropy return.</p>
+<p><strong>Solution and explanation:</strong> When <span class="math-inline">$A_{\perp} = A_{\parallel} = A$</span>, the Hamiltonian <span class="math-inline">$\hat{H}_{HF} = A\hat{\mathbf{S}}_1\cdot\hat{\mathbf{I}}_1$</span> becomes rotationally invariant. As proved in Step 3.5, this means <span class="math-inline">$\Phi_S(\mathbf{B})$</span> is independent of the direction of <span class="math-inline">$\mathbf{B}$</span>, only depending on <span class="math-inline">$|\mathbf{B}|$</span>.</p>
+<p>Therefore <span class="math-inline">$\Phi_S(\theta=0°) = \Phi_S(\theta=90°)$</span> for any field strength, giving <span class="math-inline">$\Delta\Phi_S = 0$</span>.</p>
+<p>When you restore <span class="math-inline">$A_\perp = 5.5\times10^7 < A_\parallel = 10^8\,\text{rad/s}$</span>, the anisotropic dipole term <span class="math-inline">$\hat{\mathbf{S}}\cdot\mathsf{T}\cdot\hat{\mathbf{I}}$</span> breaks the spherical symmetry. The field along the molecular axis creates different S–T mixing from the perpendicular field, producing the <span class="math-inline">$\Delta\Phi_S \approx 18.9\%$</span> anisotropy seen in the simulation output.</p>
 <hr>
 <p><em>Previous: <a href="step_03.html">Step 3</a> | Next: <a href="step_05.html">Step 5 — The Avian Compass</a></em></p>
       </article>

@@ -175,10 +175,55 @@
 </table>
 <hr>
 <h2 id="check-your-understanding">✅ Check Your Understanding</h2>
-<ol><li>For the binomial radical pair measurement with <span class="math-inline">$N = 10^{12}$</span> molecules and <span class="math-inline">$\Phi_S = 0.35 \pm 0.02$</span> (uncertainty from Fisher bound): calculate the minimum detectable change in <span class="math-inline">$\Phi_S$</span>. If <span class="math-inline">$d\Phi_S/d\theta = 0.003\,\text{rad}^{-1}$</span> at <span class="math-inline">$\theta = 45°$</span>, what is the angular resolution?</li></ol>
-<ol><li>A Heisenberg-limited sensor with <span class="math-inline">$N = 100$</span> entangled probes achieves the same precision as an SQL sensor with how many probes? For <span class="math-inline">$N = 10^{12}$</span> (radical pairs), would entanglement be helpful at all? (Compute both limits and compare.)</li></ol>
-<ol><li>Show that the Fisher information formula <span class="math-inline">$\mathcal{I}_Q = 4\,\text{Var}(\hat{H})$</span> gives units of <span class="math-inline">$[\text{rad}^{-2}]$</span> when <span class="math-inline">$\theta$</span> is in radians. How does this relate to the CRB <span class="math-inline">$\delta\theta \geq 1/\sqrt{N\mathcal{I}_Q}$</span>?</li></ol>
-<ol><li><em>(Engineering design)</em> The QRPNS uses the radical pair module for direction sensing and the NV module for magnitude sensing. A reviewer suggests merging both functions into the NV module alone. Using Fisher information arguments, evaluate whether this is a good design choice.</li></ol>
+<p><strong>1.</strong> For the binomial radical pair measurement with <span class="math-inline">$N = 10^{12}$</span> molecules    and <span class="math-inline">$\Phi_S = 0.35 \pm 0.02$</span> (uncertainty from Fisher bound):    calculate the minimum detectable change in <span class="math-inline">$\Phi_S$</span>. If    <span class="math-inline">$d\Phi_S/d\theta = 0.003\,\text{rad}^{-1}$</span> at <span class="math-inline">$\theta = 45°$</span>,    what is the angular resolution?</p>
+<p><strong>Solution:</strong></p>
+<p>The shot-noise-limited minimum detectable change in <span class="math-inline">$\Phi_S$</span> for <span class="math-inline">$N$</span> measurements:</p>
+<div class="math-display">$$\sigma_{\Phi_S} = \sqrt{\frac{\Phi_S(1-\Phi_S)}{N}} = \sqrt{\frac{0.35\times0.65}{10^{12}}}
+= \sqrt{\frac{0.2275}{10^{12}}} = \sqrt{2.275\times10^{-13}} = 4.77\times10^{-7}$$</div>
+<p>This is the minimum detectable change in <span class="math-inline">$\Phi_S$</span> for a single measurement cycle.</p>
+<p>Angular resolution:</p>
+<div class="math-display">$$\delta\theta = \frac{\sigma_{\Phi_S}}{|d\Phi_S/d\theta|} = \frac{4.77\times10^{-7}}{0.003\,\text{rad}^{-1}}
+= 1.59\times10^{-4}\,\text{rad} \approx 0.0091° \approx 0.55'$$</div>
+<p>This is sub-arcminute angular resolution — better than most navigation-grade gyroscopes. At <span class="math-inline">$\theta = 45°$</span> and Earth's field <span class="math-inline">$B_0 = 50\,\mu\text{T}$</span>, this corresponds to a position error of <span class="math-inline">$R_\oplus\,\delta\theta \approx 6371\,\text{km}\times 1.59\times10^{-4}\,\text{rad} \approx 1.0\,\text{km}$</span>.</p>
+<hr>
+<p><strong>2.</strong> A Heisenberg-limited sensor with <span class="math-inline">$N = 100$</span> entangled probes achieves    the same precision as an SQL sensor with how many probes?    For <span class="math-inline">$N = 10^{12}$</span> (radical pairs), would entanglement be helpful    at all? (Compute both limits and compare.)</p>
+<p><strong>Solution:</strong></p>
+<p>The SQL precision: <span class="math-inline">$\delta\theta_{SQL} = 1/\sqrt{N}$</span>. The Heisenberg precision: <span class="math-inline">$\delta\theta_{HL} = 1/N$</span>.</p>
+<p><strong>For <span class="math-inline">$N_{HL} = 100$</span> entangled probes:</strong></p>
+<div class="math-display">$$\delta\theta_{HL}(100) = 1/100$$</div>
+<p>Setting equal to SQL: <span class="math-inline">$1/\sqrt{N_{SQL}} = 1/100 \implies N_{SQL} = 10^4 = 10000$</span>.</p>
+<p>A Heisenberg sensor with 100 probes equals an SQL sensor with 10,000 probes.</p>
+<p><strong>For <span class="math-inline">$N = 10^{12}$</span> radical pairs:</strong></p>
+<div class="math-display">$$\delta\theta_{SQL} = 1/\sqrt{10^{12}} = 10^{-6}\,\text{rad}^{-1/2}$$</div>
+<div class="math-display">$$\delta\theta_{HL} = 1/10^{12} = 10^{-12}\,\text{rad}$$</div>
+<p>The Heisenberg limit would be <span class="math-inline">$10^6\times$</span> better than SQL. However:</p>
+<ol><li>Creating entanglement among <span class="math-inline">$10^{12}$</span> molecules at room temperature is currently impossible</li><li>The practical limit is already <strong>far above the SQL</strong> due to readout noise and decoherence</li><li>The position-accuracy bottleneck is the map uncertainty (<span class="math-inline">$\sim 100\,\text{nT}$</span>, not sensor noise (<span class="math-inline">$\sim 1\,\text{nT}$</span>)</li></ol>
+<p><strong>Conclusion:</strong> For the QRPNS device, entanglement offers no practical benefit — the system is already limited by map quality, not quantum shot noise. The <span class="math-inline">$10^{12}$</span> molecule count ensures the SQL is far below all other noise sources.</p>
+<hr>
+<p><strong>3.</strong> Show that the Fisher information formula <span class="math-inline">$\mathcal{I}_Q = 4\,\text{Var}(\hat{H})$</span>    gives units of <span class="math-inline">$[\text{rad}^{-2}]$</span> when <span class="math-inline">$\theta$</span> is in radians.    How does this relate to the CRB <span class="math-inline">$\delta\theta \geq 1/\sqrt{N\mathcal{I}_Q}$</span>?</p>
+<p><strong>Solution:</strong></p>
+<p>For <span class="math-inline">$|\psi(\theta)\rangle = e^{-i\hat{H}\theta}|\psi_0\rangle$</span>, the generator <span class="math-inline">$\hat{H}$</span> has units of [rad/s × s] = [dimensionless] when <span class="math-inline">$\theta$</span> is measured in radians and <span class="math-inline">$\hat{H}$</span> is in natural units where <span class="math-inline">$\hbar = 1$</span>. More precisely, if <span class="math-inline">$\theta$</span> has units of radians:</p>
+<div class="math-display">$$[\mathcal{I}_Q] = [4\,\text{Var}(\hat{H})] = [\hat{H}^2] = \left[\left(\frac{d\hat{H}}{d\theta}\cdot\theta_0\right)^2\right]$$</div>
+<p>If <span class="math-inline">$\hat{H}$</span> is a phase generator (unitless in <span class="math-inline">$\hbar = 1$</span> units), then <span class="math-inline">$\mathcal{I}_Q$</span> has units of rad<span class="math-inline">$^{-2}$</span>.</p>
+<p>Checking the CRB: <span class="math-inline">$\delta\theta \geq 1/\sqrt{N\mathcal{I}_Q}$</span> gives:</p>
+<div class="math-display">$$[\delta\theta] = \frac{1}{\sqrt{N\,[\text{rad}^{-2}]}} = \frac{1}{\sqrt{\text{rad}^{-2}}} = \text{rad} \checkmark$$</div>
+<p>For the radical pair compass with <span class="math-inline">$\theta$</span> = field direction (radians):</p>
+<div class="math-display">$$\mathcal{I}_F(\theta) = \frac{N}{\Phi_S(1-\Phi_S)}\left(\frac{d\Phi_S}{d\theta}\right)^2 \quad [\text{rad}^{-2}]$$</div>
+<p>The CRB gives <span class="math-inline">$\delta\theta \geq 1/\sqrt{\mathcal{I}_F}$</span> in radians.</p>
+<hr>
+<p><strong>4.</strong> <em>(Engineering design)</em> The QRPNS uses the radical pair module for    direction sensing and the NV module for magnitude sensing.    A reviewer suggests merging both functions into the NV module alone.    Using Fisher information arguments, evaluate whether this is a    good design choice.</p>
+<p><strong>Solution:</strong></p>
+<p><strong>Can NV measure direction?</strong> An NV centre with axis <span class="math-inline">$\hat{n}$</span> measures <span class="math-inline">$B_\parallel = \mathbf{B}\cdot\hat{n}$</span>. From one axis, <span class="math-inline">$\mathcal{I}_F(\theta)$</span> for the direction <span class="math-inline">$\theta$</span> is:</p>
+<div class="math-display">$$\mathcal{I}_F^{NV}(\theta) = \frac{1}{\delta B_{NV}^2}\left(\frac{dB_\parallel}{d\theta}\right)^2
+= \frac{B_0^2\sin^2\theta}{\delta B^2}$$</div>
+<p>With <span class="math-inline">$\delta B = 3\,\text{nT}$</span>, <span class="math-inline">$B_0 = 50\,\mu\text{T}$</span>, and <span class="math-inline">$\theta = 45°$</span>:</p>
+<div class="math-display">$$\mathcal{I}_F^{NV} = \frac{(50\times10^{-6})^2\times 0.5}{(3\times10^{-9})^2}
+= \frac{1.25\times10^{-9}}{9\times10^{-18}} = 1.39\times10^8\,\text{rad}^{-2}$$</div>
+<p>Angular resolution: <span class="math-inline">$\delta\theta_{NV} = 1/\sqrt{\mathcal{I}_F^{NV}} = 1/\sqrt{1.39\times10^8} = 8.5\times10^{-5}\,\text{rad} \approx 0.005°$</span>.</p>
+<p><strong>Comparison with RP module</strong> (<span class="math-inline">$\mathcal{I}_F^{RP} = N\times10^{13}\,\text{T}^{-2}$</span> for field magnitude, or <span class="math-inline">$\sim 10^{12}\,\text{rad}^{-2}$</span> for direction):</p>
+<p>NV-only direction measurement: <span class="math-inline">$\delta\theta \approx 0.005°$</span> per axis. This is worse than the RP module (<span class="math-inline">$\delta\theta \sim 0.0003°$</span>) by about 17×.</p>
+<p><strong>Recommendation: keep the two-module design.</strong></p>
+<ol><li>The RP module has higher angular Fisher information (due to <span class="math-inline">$N = 10^{12}$</span> molecules with anisotropic sensitivity)</li><li>The NV module excels at <strong>magnitude</strong> sensing (absolute calibration, not relative changes)</li><li>The two modules are complementary and their combination gives a more robust full-vector measurement</li><li>Merging functions would require many more NV centres to match RP angular sensitivity, increasing cost and power</li></ol>
 <hr>
 <p><em>Previous: <a href="step_06.html">Step 6</a> | Next: <a href="step_08.html">Step 8 — Earth's Magnetic Field and Navigation</a></em></p>
       </article>
